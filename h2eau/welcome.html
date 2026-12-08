@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome · H2Eau</title>
+<meta name="description" content="A quick hello from Maddie, one question, and the one video that fits where you are. Free water report, honest answers, no pressure.">
+<meta property="og:title" content="Welcome · H2Eau">
+<meta property="og:description" content="One question, one video, everything you need. From Maddie G.">
+<meta property="og:image" content="img/maddie-water.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  section{padding:56px 0}
+  .welcome-hero{background:linear-gradient(180deg,var(--paper),var(--sand));padding:40px 0 56px}
+  .welcome-hero h1{font-size:clamp(2.1rem,5.4vw,3.3rem)}
+  .vid{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:var(--deep);aspect-ratio:16/9;margin-top:26px}
+  .vid.tall{aspect-ratio:9/16;max-width:380px;margin-left:auto;margin-right:auto}
+  .vid iframe,.vid video{width:100%;height:100%;border:0;object-fit:cover}
+  .vid .soon{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;background:linear-gradient(180deg,rgba(11,59,58,0) 35%,rgba(11,59,58,.85))}
+  .vid .soon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+  .vid .soon b{font-family:var(--serif);font-size:1.5rem;font-weight:600}
+  .vid .soon span{font-size:.92rem;opacity:.9}
+
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px 22px;box-shadow:var(--shadow)}
+  .opts{display:grid;gap:12px;margin-top:22px}
+  @media(min-width:700px){.opts{grid-template-columns:1fr 1fr}}
+  .opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--sand);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font:700 1rem var(--sans);color:var(--deep);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+  .opt:hover{border-color:var(--sea);transform:translateY(-1px)}
+  .opt[aria-pressed=true]{border-color:var(--teal);background:var(--mist)}
+  .opt .i{font-size:1.6rem;flex:none}
+  .opt small{display:block;font-weight:400;color:var(--muted);font-size:.86rem;margin-top:2px}
+
+  #result{display:none}
+  #result.show{display:block}
+  .res-list{display:grid;gap:12px;margin-top:22px}
+  @media(min-width:700px){.res-list{grid-template-columns:1fr 1fr}}
+  .res{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:border-color .15s}
+  .res:hover{border-color:var(--sea)}
+  .res b{display:block;color:var(--deep);font-size:1.02rem}
+  .res span{font-size:.92rem;color:var(--muted)}
+
+  .talk{background:var(--deep);color:#fff;border-radius:24px;padding:32px 24px}
+  .talk h2,.talk h3{color:#fff}
+  .talk p{color:rgba(255,255,255,.85)}
+  .talk .btn-ghost{border-color:#fff;color:#fff}
+  .form{display:grid;gap:10px;margin-top:20px}
+  @media(min-width:700px){.form{grid-template-columns:1fr 1fr auto}}
+  .form input{font:1rem var(--sans);padding:14px 16px;border-radius:999px;border:0;width:100%}
+  .form button{border:0;cursor:pointer}
+  .hp{position:absolute;left:-9999px}
+  .thanks{display:none;margin-top:14px;font-weight:700;color:var(--aqua)}
+
+  .tools{display:grid;gap:16px}
+  @media(min-width:800px){.tools{grid-template-columns:1fr 1fr}}
+  .tool{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .zip{display:flex;gap:10px;margin-top:14px}
+  .zip input{flex:1;min-width:0;font:1rem var(--sans);padding:13px 16px;border-radius:999px;border:1.5px solid var(--line)}
+  .zip button{border:0;cursor:pointer;padding:13px 20px}
+  .note{background:#FFF6EC;border-left:4px solid var(--peach);border-radius:10px;padding:12px 14px;font-size:.9rem;color:var(--ink);margin-top:14px}
+
+  .more{border-top:1px solid var(--line)}
+  .slim-head .wrap{height:60px}
+  .slim-head a.full{font-size:.9rem;font-weight:700;text-decoration:none}
+  footer.mini{padding:28px 0 40px;text-align:center;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site-head slim-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="">H2Eau</a>
+    <a class="full" href="index.html">Explore the full site →</a>
+  </div>
+</header>
+
+<!-- 1 · WELCOME -->
+<section class="welcome-hero">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Hi, I'm so glad you're here</p>
+    <h1>Let's find what <em class="soft">you</em> need.</h1>
+    <p class="lead">Watch my quick hello, answer one question, and I'll show you the one video that fits where you are right now. That's it.</p>
+    <div class="vid" id="welcomeVid"></div>
+    <div class="btn-row"><a class="btn btn-main" href="#quiz">Answer one question ↓</a></div>
+  </div>
+</section>
+
+<!-- 2 · ONE QUESTION -->
+<section id="quiz" style="padding-top:8px">
+  <div class="wrap narrow">
+    <div class="quiz">
+      <p class="eyebrow center">One question</p>
+      <h2 class="center">What brought you here today?</h2>
+      <div class="opts" id="opts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · YOUR VIDEO + RESOURCES -->
+<section id="result" aria-live="polite" style="padding-top:8px">
+  <div class="wrap narrow">
+    <p class="eyebrow center" id="rEyebrow">Your deep dive</p>
+    <h2 class="center" id="rTitle"></h2>
+    <p class="lead center" id="rLead"></p>
+    <div class="vid" id="rVid"></div>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-main" href="#talk">Talk with me</a>
+      <a class="btn btn-ghost" href="https://maddiegalloway.buysite.cc" target="_blank" rel="noopener">I'm ready, take me to the shop</a>
+    </div>
+    <h3 style="margin-top:44px">Want more? Scroll, read, watch.</h3>
+    <div class="res-list" id="rList"></div>
+    <p class="small-note center" style="margin-top:20px"><a href="#quiz" id="retake">Pick a different answer</a></p>
+  </div>
+</section>
+
+<!-- 4 · TALK WITH ME -->
+<section id="talk" style="padding-top:8px">
+  <div class="wrap narrow">
+    <div class="talk">
+      <p class="eyebrow" style="color:var(--aqua)">Real person, real answers</p>
+      <h2>Questions? Let's just talk.</h2>
+      <p style="margin-top:12px">Grab a time for a relaxed call, or leave your email and I'll reach out myself with the resources that fit what you told me. No pressure, ever. Just help deciding if it's right for you.</p>
+      <div class="btn-row">
+        <a class="btn btn-warm" href="https://calendar.app.google/dQDghh8oNdiUKoUd8" target="_blank" rel="noopener">Book a 30-minute call</a>
+        <a class="btn btn-ghost" href="https://ig.me/m/h2eau.co" target="_blank" rel="noopener">Message me on Instagram</a>
+      </div>
+      <form class="form" id="leadForm" autocomplete="on">
+        <input type="text" name="name" placeholder="First name" aria-label="First name">
+        <input type="email" name="email" placeholder="Email" aria-label="Email" required>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-warm" type="submit">Reach out to me</button>
+      </form>
+      <p class="thanks" id="thanks">Got it! I'll be in touch personally, usually within a day. 💧</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · FREE TOOLS -->
+<section class="band-paper" id="tools">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Free tools</p><h2>Know what's in your water.</h2></div>
+    <div class="tools" style="margin-top:30px">
+      <div class="tool">
+        <h3>🚰 Your free tap water report</h3>
+        <p>Every city is different. Pop in your zip code to see what's been found in your local water, using the EWG Tap Water Database.</p>
+        <form class="zip" id="zipForm">
+          <input id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Zip code" aria-label="Zip code" required>
+          <button class="btn btn-main" type="submit">See my report</button>
+        </form>
+        <p class="small-note">Not sure how to read it? Send me a screenshot and I'll walk you through it.</p>
+      </div>
+      <div class="tool">
+        <h3>🏞️ Find a spring near you</h3>
+        <p>Love the idea of spring water? FindASpring maps natural springs people have shared around the world.</p>
+        <div class="btn-row" style="margin-top:14px"><a class="btn btn-ghost" href="https://www.findaspring.com/" target="_blank" rel="noopener">Find a spring</a></div>
+        <p class="note"><b>Good to know:</b> springs aren't regulated or tested by anyone. Many pick up agricultural runoff, pesticides, heavy metals, bacteria and airborne pollutants on the way. If you collect spring water, test it before you drink it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · THE FULL COURSE (for the deep-divers) -->
+<section class="more">
+  <div class="wrap narrow center">
+    <p class="eyebrow">For the deep-divers</p>
+    <h2>Want the whole course?</h2>
+    <p class="lead">If you love to go all in, my friend Lacey's water hub walks you through everything, step by step.</p>
+    <div class="btn-row"><a class="btn btn-ghost" id="laceyLink" href="#" target="_blank" rel="noopener">Go to the full water hub</a></div>
+  </div>
+</section>
+
+<footer class="mini">
+  <div class="wrap">H2Eau · Maddie G · <a href="index.html">Full site</a> · <a href="https://maddiegalloway.buysite.cc" target="_blank" rel="noopener">Shop</a><br>
+  <span class="small-note">Information here is for education, not medical advice. Testimonials are individual experiences.</span></div>
+</footer>
+
+<script>
+/* ===== EDIT HERE =====
+   Video formats: {vimeo:"https://player.vimeo.com/video/ID?h=HASH"} · {youtube:"VIDEO_ID"} · {mp4:"media/file.mp4"}
+   Leave video as null to show your photo with "video coming soon". */
+var WELCOME_VIDEO = null;   // ← your hello / water story video
+var LACEY_URL = '';         // ← Lacey's water hub link
+
+var PATHS = {
+  feel: {
+    icon:'🌱', label:'I want to feel better', sub:'Energy, gut, skin, recovery',
+    title:'Start with the water inside you.',
+    lead:'Your body is mostly water, so what you drink every day matters. This short clip shows what I mean.',
+    video:{mp4:'media/live-blood-analysis.mp4'}, tall:true,
+    res:[
+      ['Real stories','Carrie and Relyssa share their experience','water.html#stories'],
+      ['How your cells use water','The simple science, in plain words','learn/how-cells-work.html'],
+      ['Energy & recovery','What the research looks at','learn/energy.html'],
+      ['Gut & skin','Where hydration shows up first','learn/gut-skin.html']
+    ]
+  },
+  water: {
+    icon:'🚰', label:"I'm worried about what's in my water", sub:'Tap, bottled, filtered',
+    title:'"Clean" isn\'t always clean.',
+    lead:'Tap, bottled and filtered water are all different. Start with your free report below, then see what your options are.',
+    video:null,
+    res:[
+      ['Your free water report','Look up your zip code','#tools'],
+      ['Tap vs bottled vs filtered','What each one really gives you','water.html#whats-in-it'],
+      ['What bottled is costing you','A 30-second calculator','water.html#calculator'],
+      ['The planet side','Plastic, waste and better habits','learn/planet.html']
+    ]
+  },
+  worth: {
+    icon:'💸', label:'Is it worth the investment?', sub:'Cost, value, options',
+    title:'Is it actually worth it?',
+    lead:'Fair question. Here is an honest breakdown of what you are really paying for.',
+    video:{youtube:'CYlzPpI62BI'},
+    res:[
+      ['Bottled water calculator','See what you spend now, and the payback','water.html#calculator'],
+      ['Free eBook','The Story of Living Water','https://maddiegalloway.yourbodyiswater.info/ebook/livingwater.pdf?lang=en-us&ref=9nKOkOFd'],
+      ['Explore the machines','The full Enagic lineup','https://maddiegalloway.yourbodyiswater.info'],
+      ['Common questions','The things people usually ask','water.html#faq']
+    ]
+  },
+  home: {
+    icon:'🏡', label:'A healthier home & family', sub:'Less plastic, fewer chemicals',
+    title:'One small swap at a time.',
+    lead:'It starts with what you drink, then cleaning, cooking and beauty. My free guide makes it simple, starting at $0.',
+    video:null,
+    res:[
+      ['Free 1% Swap Guide','Easy swaps, starting at $0','home.html#guide'],
+      ['85 everyday uses','One machine, a whole cabinet of swaps','https://zippy-dolphin-aeb7d4.netlify.app'],
+      ['A greener home','Cleaning and home products I trust','https://maddiegalloway.ecokangen.com/'],
+      ['Check off your swaps','Track what you have done','home.html#swaps']
+    ]
+  },
+  earn: {
+    icon:'✨', label:'Sharing it & extra income', sub:'For you or your business',
+    title:'Water + Wealth.',
+    lead:'The full overview of how people share this water and build income around it. Watch, no pressure.',
+    video:{vimeo:'https://player.vimeo.com/video/1026313911?h=8a7f288e73&badge=0&autopause=0'},
+    res:[
+      ['Earn With It','How it works, step by step','earn.html'],
+      ['For your business','Coffee, salon, spa, wellness','business.html'],
+      ['Book a Business Blueprint call','Talk it through with me','https://calendar.app.google/dQDghh8oNdiUKoUd8']
+    ]
+  }
+};
+/* ===== END EDIT ===== */
+
+var SUBSCRIBE_URL = 'https://script.google.com/macros/s/AKfycbzypiKu4i9EZmUjIr6ENoaAPHTk4wkh9y68FUV-vfqkUEpcNsd50qCD49e8dI6he5wN_g/exec';
+var chosen = '';
+
+function renderVideo(el, v, tall){
+  el.classList.toggle('tall', !!tall);
+  if(!v){
+    el.innerHTML = '<div class="soon"><img src="img/maddie-water.jpg" alt=""><b>My video on this is coming soon</b><span>For now, everything you need is right below.</span></div>';
+    return;
+  }
+  if(v.vimeo) el.innerHTML = '<iframe src="'+v.vimeo+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>';
+  else if(v.youtube) el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+v.youtube+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>';
+  else if(v.mp4) el.innerHTML = '<video controls playsinline preload="metadata" poster="img/video-poster.jpg"><source src="'+v.mp4+'" type="video/mp4"></video>';
+}
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function choose(key){
+  chosen = key; var p = PATHS[key];
+  document.querySelectorAll('.opt').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.k===key);});
+  document.getElementById('rTitle').textContent = p.title;
+  document.getElementById('rLead').textContent = p.lead;
+  renderVideo(document.getElementById('rVid'), p.video, p.tall);
+  document.getElementById('rList').innerHTML = p.res.map(function(r){
+    var ext = /^https?:/.test(r[2]);
+    return '<a class="res" href="'+esc(r[2])+'"'+(ext?' target="_blank" rel="noopener"':'')+'><b>'+esc(r[0])+' →</b><span>'+esc(r[1])+'</span></a>';
+  }).join('');
+  var res = document.getElementById('result');
+  res.classList.add('show');
+  res.scrollIntoView({behavior:'smooth'});
+  try{ localStorage.setItem('h2eauPath', key); }catch(e){}
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  renderVideo(document.getElementById('welcomeVid'), WELCOME_VIDEO);
+  var lacey = document.getElementById('laceyLink');
+  if(LACEY_URL) lacey.href = LACEY_URL; else lacey.closest('section').style.display='none';
+
+  document.getElementById('opts').innerHTML = Object.keys(PATHS).map(function(k){
+    var p = PATHS[k];
+    return '<button class="opt" type="button" data-k="'+k+'" aria-pressed="false"><span class="i">'+p.icon+'</span><span>'+esc(p.label)+'<small>'+esc(p.sub)+'</small></span></button>';
+  }).join('');
+  document.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click', function(){ choose(b.dataset.k); }); });
+  document.getElementById('retake').addEventListener('click', function(){ document.getElementById('result').classList.remove('show'); });
+
+  document.getElementById('zipForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var z = document.getElementById('zip').value.trim();
+    if(!/^\d{5}$/.test(z)) return;
+    window.open('https://www.ewg.org/tapwater/search-results.php?zip5='+z+'&searchtype=zip','_blank','noopener');
+  });
+
+  document.getElementById('leadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, email = f.email.value.trim();
+    if(!email) return;
+    var interest = chosen ? PATHS[chosen].label : 'not answered';
+    var body = new URLSearchParams({ email: email, name: f.name.value.trim(), page: 'Welcome page', interest: interest, website: f.website.value });
+    fetch(SUBSCRIBE_URL, { method:'POST', mode:'no-cors', body: body }).catch(function(){});
+    f.style.display='none';
+    document.getElementById('thanks').style.display='block';
+  });
+});
+</script>
+</body>
+</html>

@@ -189,6 +189,9 @@ footer a { color:#066664; text-decoration:none; }
 .cert-badge { font-size:18px; margin-bottom:6px; }
 .cert-name { font-size:10px; font-weight:900; color:#1a2240; margin-bottom:3px; }
 .cert-desc { font-size:10px; color:#aaa; line-height:1.4; }
+.cert-seal { display:block; width:100%; max-width:118px; height:auto; margin:0 auto 10px; }
+.seal-row { display:flex; justify-content:center; gap:14px; margin-bottom:14px; }
+.seal-row img { width:76px; height:76px; }
 </style>
 </head>
 <body>
@@ -208,11 +211,13 @@ footer a { color:#066664; text-decoration:none; }
 
 <!-- CREDENTIAL BAR -->
 <div class="cred-bar">
-  <div class="cred-bar-inner">
-    <span class="cred-badge">ISO 13485 Medical Device Certified</span>
+  <div class="cred-bar-inner" style="flex-direction:column;align-items:center;">
+    <div class="seal-row"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-13485.svg" alt="ISO 13485 certified" class=""><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-9001.svg" alt="ISO 9001 certified" class=""><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-14001.svg" alt="ISO 14001 certified" class=""></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
     <span class="cred-badge">1,000+ Peer-Reviewed Studies</span>
     <span class="cred-badge">FDA / EPA Approved Sanitation</span>
     <span class="cred-badge">Used in 6,000+ Clinics Worldwide</span>
+    </div><!-- seal-row-closed -->
   </div>
 </div>
 
@@ -483,7 +488,7 @@ footer a { color:#066664; text-decoration:none; }
       <div class="math-row"><div class="math-row-label">1 machine sale/month (commission varies)</div><div class="math-row-val">$350–1,800+</div></div>
       <div class="math-total">
         <div class="math-total-label">Monthly income alongside your practice</div>
-        <div class="math-total-val">$1,160+</div>
+        <div class="math-total-val">$1,225+</div>
       </div>
       <div class="math-note">Wellness clients are your fastest path to paid memberships — they're already spending on health. 15 members is a slow start. Most practices grow faster because their clients refer it to people they know.</div>
     </div>
@@ -495,7 +500,7 @@ footer a { color:#066664; text-decoration:none; }
   <div class="container">
     <span class="label">What you get — already built</span>
     <h2>The whole system<br>is live and ready.</h2>
-    <p class="sect-sub" style="margin-top:8px;">Running live right now at Two Hounds Coffee in Kenai, Alaska. You plug in and it's yours.</p>
+    <p class="sect-sub" style="margin-top:8px;">Already built and ready to go. You plug in and it's yours.</p>
     <div class="demo-grid">
       <a href="https://healingh2eau.co/watershare" target="_blank" class="demo-card">
         <div class="demo-icon">📱</div>
@@ -526,23 +531,6 @@ footer a { color:#066664; text-decoration:none; }
   </div>
 </div>
 
-<!-- PROOF -->
-<div class="sect alt">
-  <div class="container">
-    <span class="label">Already running</span>
-    <h2>See it live<br>in Kenai, Alaska.</h2>
-    <div class="proof-card">
-      <div class="proof-card-label">Live Location — The Living Water Bar at Two Hounds Coffee</div>
-      <h4>Two Hounds Coffee & Wellness Bar, Kenai AK</h4>
-      <p>The system is live. Members sign up via QR code, get their digital card, and come in daily to fill up. Staff pulls their name on a phone to verify their tier. The café earns membership income automatically. Clients who love it ask about getting their own machine — and the owner earns that commission too.</p>
-      <div class="proof-stats">
-        <div class="ps"><div class="ps-num">3</div><div class="ps-lbl">Membership tiers live</div></div>
-        <div class="ps"><div class="ps-num">Jul 1</div><div class="ps-lbl">Official launch</div></div>
-        <div class="ps"><div class="ps-num">✓</div><div class="ps-lbl">Full system running</div></div>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- CERTIFICATIONS -->
 <div class="sect">
@@ -551,9 +539,9 @@ footer a { color:#066664; text-decoration:none; }
     <h2>Certified.<br>Documented.<br>Global standard.</h2>
     <p class="sect-sub" style="margin-top:8px;">Enagic has been making water ionizers for 50+ years, and is certified to three international ISO standards, including the standard for medical device quality management.</p>
     <div class="certs">
-      <div class="cert-box"><div class="cert-badge">🏥</div><div class="cert-name">ISO 13485</div><div class="cert-desc">Medical device quality management certification</div></div>
-      <div class="cert-box"><div class="cert-badge">✅</div><div class="cert-name">ISO 9001</div><div class="cert-desc">Quality management system, audited and certified</div></div>
-      <div class="cert-box"><div class="cert-badge">🌿</div><div class="cert-name">ISO 14001</div><div class="cert-desc">Environmental management, recognized globally</div></div>
+      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-13485.svg" alt="ISO 13485 certified" class="cert-seal"><div class="cert-desc">Medical device quality management certification</div></div>
+      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-9001.svg" alt="ISO 9001 certified" class="cert-seal"><div class="cert-desc">Quality management system, audited and certified</div></div>
+      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-14001.svg" alt="ISO 14001 certified" class="cert-seal"><div class="cert-desc">Environmental management, recognized globally</div></div>
     </div>
   </div>
 </div>

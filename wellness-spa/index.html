@@ -192,6 +192,40 @@ footer a { color:#066664; text-decoration:none; }
 .cert-seal { display:block; width:100%; max-width:118px; height:auto; margin:0 auto 10px; }
 .seal-row { display:flex; justify-content:center; gap:14px; margin-bottom:14px; }
 .seal-row img { width:76px; height:76px; }
+
+.blood-wrap { background:#FAF8F4; padding:20px 24px 4px; }
+.blood-drop { max-width:640px; margin:0 auto; background:#fff; border:1px solid #EAE6DF; border-radius:12px; overflow:hidden; }
+.blood-drop summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 20px; font-size:14px; font-weight:900; color:#066664; }
+.blood-drop summary::-webkit-details-marker { display:none; }
+.blood-drop[open] summary .arr { transform:rotate(45deg); }
+.blood-drop summary .arr { transition:transform .2s; font-size:18px; }
+.blood-body { padding:0 20px 20px; }
+.blood-body p { font-size:13px; color:#555; line-height:1.7; }
+.blood-pics { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+.blood-pics figure { margin:0; }
+.blood-pics img { width:100%; border-radius:8px; display:block; }
+.blood-pics figcaption { font-size:11px; color:#777; margin-top:6px; line-height:1.5; }
+.blood-pics figcaption b { display:block; color:#1a2240; font-size:12px; }
+.blood-vid { max-width:320px; margin:10px auto 0; border-radius:10px; overflow:hidden; background:#000; }
+.blood-vid video { width:100%; display:block; }
+.blood-cap { text-align:center; font-size:11px !important; color:#999 !important; margin-top:6px; }
+.blood-note { font-size:11px !important; color:#999 !important; font-style:italic; margin-top:10px; }
+
+.focus-note { max-width:560px; margin:0 auto; text-align:center; }
+.focus-eyebrow { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#FDBB89; margin-bottom:10px; }
+.focus-note p { font-size:14px; line-height:1.75; color:rgba(250,248,244,0.88); margin:0; }
+.cert-link { display:block; }
+.cert-view { display:inline-block; margin-top:6px; font-size:10px; font-weight:700; color:#066664; text-decoration:underline; }
+.tier-box { margin-top:22px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.1); }
+.tier-label { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(177,233,232,0.6); margin-bottom:12px; }
+.tiers { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.tier { background:rgba(255,255,255,0.07); border-radius:8px; padding:12px 6px; text-align:center; }
+.tier b { display:block; font-size:16px; font-weight:900; color:#FDBB89; }
+.tier span { display:block; font-size:10px; color:rgba(177,233,232,0.7); margin-top:3px; }
+.tier-note { font-size:12px; color:rgba(177,233,232,0.75); margin-top:12px; line-height:1.6; }
+.tier-note a { color:#FDBB89; font-weight:700; }
+.earn-disc { font-size:11px; color:#999; line-height:1.6; margin-top:14px; text-align:center; }
+@media (max-width:420px){ .tiers { grid-template-columns:repeat(2,1fr); } }
 </style>
 </head>
 <body>
@@ -212,24 +246,38 @@ footer a { color:#066664; text-decoration:none; }
 <!-- CREDENTIAL BAR -->
 <div class="cred-bar">
   <div class="cred-bar-inner" style="flex-direction:column;align-items:center;">
-    <div class="seal-row"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-13485.svg" alt="ISO 13485 certified" class=""><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-9001.svg" alt="ISO 9001 certified" class=""><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-14001.svg" alt="ISO 14001 certified" class=""></div>
+    <div class="seal-row"><a href="https://www.enagic.com/pdf/1131/ISO_13485.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-13485.png" alt="ISO 13485 certified, view Enagic's certificate"></a><a href="https://www.enagic.com/pdf/1129/ISO_9001.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-9001.png" alt="ISO 9001 certified, view Enagic's certificate"></a><a href="https://www.enagic.com/pdf/1130/ISO_14001.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-14001.png" alt="ISO 14001 certified, view Enagic's certificate"></a></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
     <span class="cred-badge">1,000+ Peer-Reviewed Studies</span>
-    <span class="cred-badge">FDA / EPA Approved Sanitation</span>
-    <span class="cred-badge">Used in 6,000+ Clinics Worldwide</span>
+    <span class="cred-badge">Recommended by 10,000+ Practitioners Internationally</span>
+    <span class="cred-badge">Listed as a Medical Device in Japan</span>
+    <span class="cred-badge">Hospital-Grade Sanitation Water</span>
     </div><!-- seal-row-closed -->
   </div>
 </div>
 
-<!-- INCOME BAR -->
-<div class="income-bar">
-  <div class="income-bar-inner">
-    <div class="income-bar-label">What you earn alongside your core services</div>
-    <div class="income-grid">
-      <div class="income-box"><div class="income-num">$50–75</div><div class="income-lbl">per member/month<br>recurring</div></div>
-      <div class="income-box"><div class="income-num">$350+</div><div class="income-lbl">per machine sale<br>commission</div></div>
-      <div class="income-box"><div class="income-num">Daily</div><div class="income-lbl">members returning<br>to your space</div></div>
+<!-- BLOOD ANALYSIS -->
+<div class="blood-wrap">
+  <details class="blood-drop">
+    <summary><span>See it under a microscope: live blood analysis</span><span class="arr">+</span></summary>
+    <div class="blood-body">
+      <p>Live blood analysis shows red blood cells under a microscope in real time. These two images are the same person, five weeks apart, after drinking the water on a loaner.</p>
+      <div class="blood-pics">
+        <figure><img src="https://eauco-mads.github.io/living-water-pages/h2eau/img/blood-before.jpg" alt="Live blood analysis before drinking the water" loading="lazy"><figcaption><b>Before</b>Cells stacking and clumping together</figcaption></figure>
+        <figure><img src="https://eauco-mads.github.io/living-water-pages/h2eau/img/blood-after.jpg" alt="Live blood analysis after five weeks" loading="lazy"><figcaption><b>After 5 weeks</b>Cells round, separated and moving freely</figcaption></figure>
+      </div>
+      <div class="blood-vid"><video controls preload="metadata" playsinline poster="https://eauco-mads.github.io/living-water-pages/h2eau/img/video-poster.jpg"><source src="https://eauco-mads.github.io/living-water-pages/h2eau/media/live-blood-analysis.mp4" type="video/mp4"></video></div>
+      <p class="blood-cap">Live blood analysis, before and after 8 weeks on the water</p>
+      <p class="blood-note">Live blood analysis is a visual, educational tool, not a diagnostic test. Results are individual and these images aren't a promise of any health outcome.</p>
     </div>
+  </details>
+</div>
+
+<!-- YOUR FOCUS -->
+<div class="income-bar">
+  <div class="focus-note">
+    <div class="focus-eyebrow">Your business comes first</div>
+    <p>Your focus is on your business, and I completely understand that. I'll bring the resources and the support so this never feels like one more thing on your plate. And if the extra commission stream ever interests you, we can talk through what that could look like in a way that fits how you already work.</p>
   </div>
 </div>
 
@@ -306,8 +354,8 @@ footer a { color:#066664; text-decoration:none; }
         <div class="wrow-div"></div>
         <div class="wrow-body">
           <h5>🛡️ Strong Acidic — hospital-grade sanitation</h5>
-          <p>Electrolyzed oxidizing water kills bacteria and viruses on contact in under 30 seconds. FDA and EPA recognized. No fumes, no residue, safe for skin contact. Replaces chemical sanitizing sprays entirely. Already used in hospitals, dental offices, and medical clinics.</p>
-          <div class="wrow-tags"><span class="wrow-tag">Surface sanitation</span><span class="wrow-tag">Equipment sterilization</span><span class="wrow-tag">Replaces chemical spray</span><span class="wrow-tag">FDA recognized</span></div>
+          <p>Electrolyzed oxidizing water kills bacteria and viruses on contact in under 30 seconds. Hospital-grade. No fumes, no residue, safe for skin contact. Replaces chemical sanitizing sprays entirely. Already used in hospitals, dental offices, and medical clinics.</p>
+          <div class="wrow-tags"><span class="wrow-tag">Surface sanitation</span><span class="wrow-tag">Equipment sterilization</span><span class="wrow-tag">Replaces chemical spray</span><span class="wrow-tag">Hospital-grade</span></div>
         </div>
       </div>
       <div class="wrow">
@@ -469,7 +517,7 @@ footer a { color:#066664; text-decoration:none; }
         </div>
         <h4>Machine Sales Commission</h4>
         <p>Your clients in a wellness space are already spending money on their health. When they try the water and want it at home, you earn the commission. Your space is the demo room.</p>
-        <span class="stream-eg">$350–1,800+ per sale depending on model</span>
+        <span class="stream-eg">$350 a sale to start, growing to $1,400 as you go</span>
       </div>
       <div class="stream">
         <div class="stream-top">
@@ -485,13 +533,24 @@ footer a { color:#066664; text-decoration:none; }
       <div class="math-box-label">The math — conservative example</div>
       <div class="math-row"><div class="math-row-label">10 Hydration Club members ($50/mo)</div><div class="math-row-val">$500/mo</div></div>
       <div class="math-row"><div class="math-row-label">5 Total Wellness members ($75/mo)</div><div class="math-row-val">$375/mo</div></div>
-      <div class="math-row"><div class="math-row-label">1 machine sale/month (commission varies)</div><div class="math-row-val">$350–1,800+</div></div>
+      <div class="math-row"><div class="math-row-label">1 machine sale/month (commission varies)</div><div class="math-row-val">$350+</div></div>
       <div class="math-total">
         <div class="math-total-label">Monthly income alongside your practice</div>
         <div class="math-total-val">$1,225+</div>
       </div>
       <div class="math-note">Wellness clients are your fastest path to paid memberships — they're already spending on health. 15 members is a slow start. Most practices grow faster because their clients refer it to people they know.</div>
+      <div class="tier-box">
+        <div class="tier-label">How machine commission grows</div>
+        <div class="tiers">
+          <div class="tier"><b>$350</b><span>sales 1–2</span></div>
+          <div class="tier"><b>$700</b><span>sales 3–10</span></div>
+          <div class="tier"><b>$1,050</b><span>sales 11–20</span></div>
+          <div class="tier"><b>$1,400</b><span>sales 21–50</span></div>
+        </div>
+        <p class="tier-note">The full breakdown is in the commission video inside the <a href="https://members.eaucohub.com/courses/products/574ec1f5-4141-43a8-9bde-da9e6f2fff60" target="_blank" rel="noopener">Discovery Process</a> (free with code FREE).</p>
+      </div>
     </div>
+    <p class="earn-disc">Earnings disclaimer: these numbers are examples, not promises or typical results. Income depends on individual effort, skill and circumstance, and there's no guarantee you'll earn any money. Commission amounts follow Enagic's compensation plan and can vary by model.</p>
   </div>
 </div>
 
@@ -539,9 +598,9 @@ footer a { color:#066664; text-decoration:none; }
     <h2>Certified.<br>Documented.<br>Global standard.</h2>
     <p class="sect-sub" style="margin-top:8px;">Enagic has been making water ionizers for 50+ years, and is certified to three international ISO standards, including the standard for medical device quality management.</p>
     <div class="certs">
-      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-13485.svg" alt="ISO 13485 certified" class="cert-seal"><div class="cert-desc">Medical device quality management certification</div></div>
-      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-9001.svg" alt="ISO 9001 certified" class="cert-seal"><div class="cert-desc">Quality management system, audited and certified</div></div>
-      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-14001.svg" alt="ISO 14001 certified" class="cert-seal"><div class="cert-desc">Environmental management, recognized globally</div></div>
+      <div class="cert-box"><a href="https://www.enagic.com/pdf/1131/ISO_13485.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-13485.png" alt="ISO 13485 certified, view Enagic's certificate" class="cert-seal"></a><div class="cert-desc">Medical device quality management certification<br><span class="cert-view">View certificate</span></div></div>
+      <div class="cert-box"><a href="https://www.enagic.com/pdf/1129/ISO_9001.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-9001.png" alt="ISO 9001 certified, view Enagic's certificate" class="cert-seal"></a><div class="cert-desc">Quality management system, audited and certified<br><span class="cert-view">View certificate</span></div></div>
+      <div class="cert-box"><a href="https://www.enagic.com/pdf/1130/ISO_14001.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-14001.png" alt="ISO 14001 certified, view Enagic's certificate" class="cert-seal"></a><div class="cert-desc">Environmental management, recognized globally<br><span class="cert-view">View certificate</span></div></div>
     </div>
   </div>
 </div>
@@ -565,7 +624,7 @@ footer a { color:#066664; text-decoration:none; }
 
     <details>
       <summary>Is the pH 2.5 sanitation water safe for a clinical setting? <span class="arr">+</span></summary>
-      <div class="det-body">Yes. Electrolyzed oxidizing water at pH 2.5 (containing hypochlorous acid, HOCl) is recognized by the FDA and EPA as safe and effective for surface disinfection. It kills bacteria, viruses, and fungi on contact — in under 30 seconds. It's used in hospitals, dental offices, food processing facilities, and medical clinics. Unlike bleach or quaternary ammonium compounds, it leaves no chemical residue, has no fumes, and is safe for skin contact. It reverts to regular water within hours of production.</div>
+      <div class="det-body">Yes. Electrolyzed oxidizing water at pH 2.5 (containing hypochlorous acid, HOCl) is a hospital-grade option for surface disinfection. It kills bacteria, viruses, and fungi on contact — in under 30 seconds. It's used in hospitals, dental offices, food processing facilities, and medical clinics. Unlike bleach or quaternary ammonium compounds, it leaves no chemical residue, has no fumes, and is safe for skin contact. It reverts to regular water within hours of production.</div>
     </details>
 
     <details>

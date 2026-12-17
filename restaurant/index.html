@@ -157,6 +157,22 @@ footer a { color:#066664; text-decoration:none; }
 .cert-seal { display:block; width:100%; max-width:118px; height:auto; margin:0 auto 10px; }
 .seal-row { display:flex; justify-content:center; gap:14px; margin-bottom:14px; }
 .seal-row img { width:76px; height:76px; }
+
+.focus-note { max-width:560px; margin:0 auto; text-align:center; }
+.focus-eyebrow { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#FDBB89; margin-bottom:10px; }
+.focus-note p { font-size:14px; line-height:1.75; color:rgba(250,248,244,0.88); margin:0; }
+.cert-link { display:block; }
+.cert-view { display:inline-block; margin-top:6px; font-size:10px; font-weight:700; color:#066664; text-decoration:underline; }
+.tier-box { margin-top:22px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.1); }
+.tier-label { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(177,233,232,0.6); margin-bottom:12px; }
+.tiers { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.tier { background:rgba(255,255,255,0.07); border-radius:8px; padding:12px 6px; text-align:center; }
+.tier b { display:block; font-size:16px; font-weight:900; color:#FDBB89; }
+.tier span { display:block; font-size:10px; color:rgba(177,233,232,0.7); margin-top:3px; }
+.tier-note { font-size:12px; color:rgba(177,233,232,0.75); margin-top:12px; line-height:1.6; }
+.tier-note a { color:#FDBB89; font-weight:700; }
+.earn-disc { font-size:11px; color:#999; line-height:1.6; margin-top:14px; text-align:center; }
+@media (max-width:420px){ .tiers { grid-template-columns:repeat(2,1fr); } }
 </style>
 </head>
 <body>
@@ -212,7 +228,7 @@ footer a { color:#066664; text-decoration:none; }
         <div class="step-body">
           <span class="step-tag">Save</span>
           <h4>Cut your chemical budget</h4>
-          <p>pH 2.5 replaces bleach and disinfecting sprays. pH 11.5 replaces your degreaser and laundry detergent. FDA, EPA, and USDA approved for food handling, sanitation, and chemical-free cleaning. The machine pays for itself.</p>
+          <p>pH 2.5 replaces bleach and disinfecting sprays. pH 11.5 replaces your degreaser and laundry detergent. The same hypochlorous acid used for sanitation in hospitals and food processing. The machine pays for itself.</p>
         </div>
       </div>
       <div class="step">
@@ -250,7 +266,7 @@ footer a { color:#066664; text-decoration:none; }
         <div class="use-icon">🧼</div>
         <div class="use-ph">2.5 pH</div>
         <h5>Surface Sanitation</h5>
-        <p>Hypochlorous acid at 2.5 pH is 100x more effective at killing pathogens than chlorine bleach. FDA/EPA/USDA approved for food handling. No fumes, no protective gear, no residue.</p>
+        <p>Hypochlorous acid at 2.5 pH is 100x more effective at killing pathogens than chlorine bleach. Used for sanitation in hospitals and food processing. No fumes, no protective gear, no residue.</p>
       </div>
       <div class="use-card">
         <div class="use-icon">👕</div>
@@ -372,7 +388,7 @@ footer a { color:#066664; text-decoration:none; }
       <div class="wrow">
         <div class="wrow-ph"><div class="wrow-ph-num">11.5</div><div class="wrow-ph-lbl">pH</div></div>
         <div class="wrow-div"></div>
-        <div class="wrow-body"><h5>Strong Alkaline — The Degreaser</h5><p>Emulsifies oil-based pesticides, grease, and stains. Replaces degreaser, produce spray, detergent, and floor cleaner. FDA/USDA approved for food handling and food surface cleaning.</p><div class="wrow-tags"><span class="wrow-tag">Produce wash</span><span class="wrow-tag">Laundry</span><span class="wrow-tag">Floor cleaning</span><span class="wrow-tag">Degreaser</span></div></div>
+        <div class="wrow-body"><h5>Strong Alkaline — The Degreaser</h5><p>Emulsifies oil-based pesticides, grease, and stains. Replaces degreaser, produce spray, detergent, and floor cleaner.</p><div class="wrow-tags"><span class="wrow-tag">Produce wash</span><span class="wrow-tag">Laundry</span><span class="wrow-tag">Floor cleaning</span><span class="wrow-tag">Degreaser</span></div></div>
       </div>
       <div class="wrow">
         <div class="wrow-ph"><div class="wrow-ph-num">9.5</div><div class="wrow-ph-lbl">pH</div></div>
@@ -397,7 +413,7 @@ footer a { color:#066664; text-decoration:none; }
       <div class="wrow">
         <div class="wrow-ph"><div class="wrow-ph-num">2.5</div><div class="wrow-ph-lbl">pH</div></div>
         <div class="wrow-div"></div>
-        <div class="wrow-body"><h5>Strong Acidic — The Sanitizer</h5><p>Hypochlorous acid (HOCl) — 100x more effective at killing pathogens than bleach. FDA/EPA/USDA approved. Non-toxic, no fumes, no protective gear. Replaces your bleach bucket, Windex, cutting board spray, and table sanitizer.</p><div class="wrow-tags"><span class="wrow-tag">Cutting boards</span><span class="wrow-tag">Tables</span><span class="wrow-tag">Knives</span><span class="wrow-tag">Replaces bleach</span></div></div>
+        <div class="wrow-body"><h5>Strong Acidic — The Sanitizer</h5><p>Hypochlorous acid (HOCl) — 100x more effective at killing pathogens than bleach. Hospital-grade sanitation. Non-toxic, no fumes, no protective gear. Replaces your bleach bucket, Windex, cutting board spray, and table sanitizer.</p><div class="wrow-tags"><span class="wrow-tag">Cutting boards</span><span class="wrow-tag">Tables</span><span class="wrow-tag">Knives</span><span class="wrow-tag">Replaces bleach</span></div></div>
       </div>
     </div>
   </div>
@@ -410,11 +426,11 @@ footer a { color:#066664; text-decoration:none; }
     <h2>Certified.<br>Documented.<br>Global standard.</h2>
     <p class="sect-sub" style="margin-top:8px;">Enagic has been manufacturing water ionizers for 50+ years. The machine carries medical device certification and three ISO quality standards.</p>
     <div class="certs">
-      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-13485.svg" alt="ISO 13485 certified" class="cert-seal"><div class="cert-desc">Medical device quality management certification</div></div>
-      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-9001.svg" alt="ISO 9001 certified" class="cert-seal"><div class="cert-desc">Quality management system — audited and certified</div></div>
-      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-14001.svg" alt="ISO 14001 certified" class="cert-seal"><div class="cert-desc">Environmental management — recognized globally</div></div>
+      <div class="cert-box"><a href="https://www.enagic.com/pdf/1131/ISO_13485.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-13485.png" alt="ISO 13485 certified, view Enagic's certificate" class="cert-seal"></a><div class="cert-desc">Medical device quality management certification<br><span class="cert-view">View certificate</span></div></div>
+      <div class="cert-box"><a href="https://www.enagic.com/pdf/1129/ISO_9001.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-9001.png" alt="ISO 9001 certified, view Enagic's certificate" class="cert-seal"></a><div class="cert-desc">Quality management system — audited and certified<br><span class="cert-view">View certificate</span></div></div>
+      <div class="cert-box"><a href="https://www.enagic.com/pdf/1130/ISO_14001.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-14001.png" alt="ISO 14001 certified, view Enagic's certificate" class="cert-seal"></a><div class="cert-desc">Environmental management — recognized globally<br><span class="cert-view">View certificate</span></div></div>
     </div>
-    <div style="margin-top:12px; font-size:12px; color:#aaa; text-align:center;">FDA, EPA, and USDA approved for food handling, food surface sanitation, and chemical-free cleaning.</div>
+    <div style="margin-top:12px; font-size:12px; color:#aaa; text-align:center;">Hypochlorous acid is the same compound used for sanitation in hospitals and food processing facilities.</div>
   </div>
 </div>
 
@@ -432,7 +448,7 @@ footer a { color:#066664; text-decoration:none; }
 
       <details>
         <summary>Is the pH 2.5 sanitizer actually legal for food service? <span class="arr">+</span></summary>
-        <div class="det-body">Yes. The FDA, EPA, and USDA have all approved pH 2.5 hypochlorous acid (HOCl) for food handling and food contact surface sanitation. It's the same compound used in hospital sanitation and food processing facilities. It's 100x more effective at killing microbial pathogens than chlorine bleach — and produces no toxic fumes, no residue, and requires no protective equipment.</div>
+        <div class="det-body">Yes. pH 2.5 water contains hypochlorous acid (HOCl), the same compound used in hospital sanitation and food processing facilities. It's 100x more effective at killing microbial pathogens than chlorine bleach — and produces no toxic fumes, no residue, and requires no protective equipment.</div>
       </details>
 
       <details>

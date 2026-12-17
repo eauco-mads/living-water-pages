@@ -183,6 +183,22 @@ footer a { color:#066664; text-decoration:none; }
 .cert-seal { display:block; width:100%; max-width:118px; height:auto; margin:0 auto 10px; }
 .seal-row { display:flex; justify-content:center; gap:14px; margin-bottom:14px; }
 .seal-row img { width:76px; height:76px; }
+
+.focus-note { max-width:560px; margin:0 auto; text-align:center; }
+.focus-eyebrow { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#FDBB89; margin-bottom:10px; }
+.focus-note p { font-size:14px; line-height:1.75; color:rgba(250,248,244,0.88); margin:0; }
+.cert-link { display:block; }
+.cert-view { display:inline-block; margin-top:6px; font-size:10px; font-weight:700; color:#066664; text-decoration:underline; }
+.tier-box { margin-top:22px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.1); }
+.tier-label { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(177,233,232,0.6); margin-bottom:12px; }
+.tiers { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.tier { background:rgba(255,255,255,0.07); border-radius:8px; padding:12px 6px; text-align:center; }
+.tier b { display:block; font-size:16px; font-weight:900; color:#FDBB89; }
+.tier span { display:block; font-size:10px; color:rgba(177,233,232,0.7); margin-top:3px; }
+.tier-note { font-size:12px; color:rgba(177,233,232,0.75); margin-top:12px; line-height:1.6; }
+.tier-note a { color:#FDBB89; font-weight:700; }
+.earn-disc { font-size:11px; color:#999; line-height:1.6; margin-top:14px; text-align:center; }
+@media (max-width:420px){ .tiers { grid-template-columns:repeat(2,1fr); } }
 </style>
 </head>
 <body>
@@ -200,15 +216,11 @@ footer a { color:#066664; text-decoration:none; }
   </div>
 </div>
 
-<!-- INCOME BAR -->
+<!-- YOUR FOCUS -->
 <div class="income-bar">
-  <div class="income-bar-inner">
-    <div class="income-bar-label">What you earn on top of every service</div>
-    <div class="income-grid">
-      <div class="income-box"><div class="income-num">$50–75</div><div class="income-lbl">per member/month<br>recurring</div></div>
-      <div class="income-box"><div class="income-num">$350+</div><div class="income-lbl">per machine sale<br>commission</div></div>
-      <div class="income-box"><div class="income-num">Daily</div><div class="income-lbl">members returning<br>between appointments</div></div>
-    </div>
+  <div class="focus-note">
+    <div class="focus-eyebrow">Your business comes first</div>
+    <p>Your focus is on your business, and I completely understand that. I'll bring the resources and the support so this never feels like one more thing on your plate. And if the extra commission stream ever interests you, we can talk through what that could look like in a way that fits how you already work.</p>
   </div>
 </div>
 
@@ -276,8 +288,8 @@ footer a { color:#066664; text-decoration:none; }
         <div class="wrow-div"></div>
         <div class="wrow-body">
           <h5>🛡️ Strong Acidic — hospital-grade sanitation with no chemicals</h5>
-          <p>Kills bacteria, viruses, and fungi on contact in under 30 seconds. FDA and EPA recognized. No fumes, no residue, safe for skin contact. Replace your chemical sanitizing spray at nail stations, shampoo bowls, combs, clippers, and surfaces. Cleaner air. Cleaner tools. Lower costs.</p>
-          <div class="wrow-tags"><span class="wrow-tag">Nail station sanitation</span><span class="wrow-tag">Clippers & combs</span><span class="wrow-tag">Surface spray</span><span class="wrow-tag">No fumes</span><span class="wrow-tag">FDA recognized</span></div>
+          <p>Kills bacteria, viruses, and fungi on contact in under 30 seconds. Hospital-grade. No fumes, no residue, safe for skin contact. Replace your chemical sanitizing spray at nail stations, shampoo bowls, combs, clippers, and surfaces. Cleaner air. Cleaner tools. Lower costs.</p>
+          <div class="wrow-tags"><span class="wrow-tag">Nail station sanitation</span><span class="wrow-tag">Clippers & combs</span><span class="wrow-tag">Surface spray</span><span class="wrow-tag">No fumes</span><span class="wrow-tag">Hospital-grade</span></div>
         </div>
       </div>
       <div class="wrow">
@@ -431,7 +443,7 @@ footer a { color:#066664; text-decoration:none; }
         </div>
         <h4>Machine Sales Commission</h4>
         <p>Clients who use pH 6.0 on their hair every visit want it at home. When they ask — you earn the commission as their distributor. Your chair is the best demo room in the world.</p>
-        <span class="stream-eg">$350–1,800+ per machine sale</span>
+        <span class="stream-eg">$350 a sale to start, growing to $1,400 as you go</span>
       </div>
       <div class="stream">
         <div class="stream-top">
@@ -447,13 +459,24 @@ footer a { color:#066664; text-decoration:none; }
       <div class="math-box-label">The math — conservative example</div>
       <div class="math-row"><div class="math-row-label">10 Hydration Club members ($50/mo)</div><div class="math-row-val">$500/mo</div></div>
       <div class="math-row"><div class="math-row-label">5 Total Wellness members ($75/mo)</div><div class="math-row-val">$375/mo</div></div>
-      <div class="math-row"><div class="math-row-label">1 machine sale referral/month</div><div class="math-row-val">$350–1,800+</div></div>
+      <div class="math-row"><div class="math-row-label">1 machine sale referral/month</div><div class="math-row-val">$350+</div></div>
       <div class="math-total">
         <div class="math-total-label">Monthly income from water</div>
         <div class="math-total-val">$1,225+</div>
       </div>
       <div class="math-note">Salon clients are loyal — the same people sit in your chair every 4–8 weeks. Once they taste the water and feel the rinse, the membership is an easy yes. 15 members is a slow month. Growth is word-of-mouth.</div>
+      <div class="tier-box">
+        <div class="tier-label">How machine commission grows</div>
+        <div class="tiers">
+          <div class="tier"><b>$350</b><span>sales 1–2</span></div>
+          <div class="tier"><b>$700</b><span>sales 3–10</span></div>
+          <div class="tier"><b>$1,050</b><span>sales 11–20</span></div>
+          <div class="tier"><b>$1,400</b><span>sales 21–50</span></div>
+        </div>
+        <p class="tier-note">The full breakdown is in the commission video inside the <a href="https://members.eaucohub.com/courses/products/574ec1f5-4141-43a8-9bde-da9e6f2fff60" target="_blank" rel="noopener">Discovery Process</a> (free with code FREE).</p>
+      </div>
     </div>
+    <p class="earn-disc">Earnings disclaimer: these numbers are examples, not promises or typical results. Income depends on individual effort, skill and circumstance, and there's no guarantee you'll earn any money. Commission amounts follow Enagic's compensation plan and can vary by model.</p>
   </div>
 </div>
 
@@ -501,9 +524,9 @@ footer a { color:#066664; text-decoration:none; }
     <h2>Certified.<br>Documented.<br>Global standard.</h2>
     <p class="sect-sub" style="margin-top:8px;">Enagic has been making water ionizers for 50+ years, and is certified to three international ISO standards, including the standard for medical device quality management.</p>
     <div class="certs">
-      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-13485.svg" alt="ISO 13485 certified" class="cert-seal"><div class="cert-desc">Medical device quality management certification</div></div>
-      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-9001.svg" alt="ISO 9001 certified" class="cert-seal"><div class="cert-desc">Quality management system, audited and certified</div></div>
-      <div class="cert-box"><img src="https://eauco-mads.github.io/living-water-pages/badges/iso-14001.svg" alt="ISO 14001 certified" class="cert-seal"><div class="cert-desc">Environmental management, recognized globally</div></div>
+      <div class="cert-box"><a href="https://www.enagic.com/pdf/1131/ISO_13485.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-13485.png" alt="ISO 13485 certified, view Enagic's certificate" class="cert-seal"></a><div class="cert-desc">Medical device quality management certification<br><span class="cert-view">View certificate</span></div></div>
+      <div class="cert-box"><a href="https://www.enagic.com/pdf/1129/ISO_9001.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-9001.png" alt="ISO 9001 certified, view Enagic's certificate" class="cert-seal"></a><div class="cert-desc">Quality management system, audited and certified<br><span class="cert-view">View certificate</span></div></div>
+      <div class="cert-box"><a href="https://www.enagic.com/pdf/1130/ISO_14001.pdf" target="_blank" rel="noopener" class="cert-link"><img src="https://eauco-mads.github.io/living-water-pages/badges/enagic-iso-14001.png" alt="ISO 14001 certified, view Enagic's certificate" class="cert-seal"></a><div class="cert-desc">Environmental management, recognized globally<br><span class="cert-view">View certificate</span></div></div>
     </div>
   </div>
 </div>
@@ -522,7 +545,7 @@ footer a { color:#066664; text-decoration:none; }
 
     <details>
       <summary>Is pH 2.5 actually safe to use at nail stations? <span class="arr">+</span></summary>
-      <div class="det-body">Yes. Electrolyzed water at pH 2.5 contains hypochlorous acid (HOCl) — the same compound your immune system produces to kill pathogens. It's recognized by the FDA and EPA as safe and effective for surface disinfection, kills bacteria, fungi, and viruses in under 30 seconds, leaves no chemical residue, has no harmful fumes, and is safe for skin contact. It's already used in hospitals, dental offices, and food prep facilities. For a nail salon, it replaces quats and bleach-based sanitizers entirely — same or better kill rate, none of the chemical exposure for clients or techs.</div>
+      <div class="det-body">Yes. Electrolyzed water at pH 2.5 contains hypochlorous acid (HOCl) — the same compound your immune system produces to kill pathogens. It's used for surface disinfection in hospitals and clinics, kills bacteria, fungi, and viruses in under 30 seconds, leaves no chemical residue, has no harmful fumes, and is safe for skin contact. It's already used in hospitals, dental offices, and food prep facilities. For a nail salon, it replaces quats and bleach-based sanitizers entirely — same or better kill rate, none of the chemical exposure for clients or techs.</div>
     </details>
 
     <details>

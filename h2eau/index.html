@@ -4,16 +4,272 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>H2Eau · Feel Good First</title>
-<meta name="description" content="Start with what you drink. Free water education, a free 1% swap guide for a healthier home, and honest options for every budget, from Maddie G.">
+<meta name="description" content="A guided, interactive walk through your water: absorption, communication, free radicals, antioxidants, molecular hydrogen and reduction. Take your time and connect the pieces yourself.">
 <meta property="og:title" content="H2Eau · Feel Good First">
-<meta property="og:description" content="Your water, your home, one small swap at a time. Free guides from Maddie G.">
-<meta property="og:image" content="img/maddie-water.jpg">
+<meta property="og:description" content="Your body is mostly water. Take a guided walk through what that means, one piece at a time.">
+<meta property="og:image" content="img/logo.png">
 <link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#066664">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script src="learn/save.js" defer></script>
+<style>
+  /* ---------- page-scoped: guided journey ---------- */
+  .ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  button.btn{border:0;cursor:pointer;font-family:var(--sans)}
+  .j-hero{background:radial-gradient(120% 90% at 80% 10%,#0d7a77 0%,var(--teal) 40%,var(--deep) 100%);color:#fff;padding:64px 0 72px;overflow:hidden;position:relative}
+  .j-hero .wrap{display:grid;gap:36px;align-items:center}
+  @media(min-width:860px){.j-hero .wrap{grid-template-columns:1.15fr .85fr}}
+  .j-hero h1{color:#fff}
+  .j-hero h1 em{color:var(--peach);font-style:italic}
+  .j-hero .lead{color:rgba(255,255,255,.86)}
+  .j-hero .eyebrow{color:var(--aqua)}
+  .hero-art{max-width:340px;margin:0 auto;width:100%}
+  .hero-art .bub{animation:rise 7s linear infinite;opacity:0}
+  @keyframes rise{0%{transform:translateY(40px);opacity:0}15%{opacity:.9}100%{transform:translateY(-160px);opacity:0}}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .hero-stats span{background:rgba(177,233,232,.13);border:1px solid rgba(177,233,232,.25);color:var(--aqua);font-size:.82rem;font-weight:700;padding:8px 14px;border-radius:999px}
+  .btn-peach{background:var(--peach);color:var(--deep)}
+  .btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+
+  /* journey rail */
+  .rail{position:sticky;top:68px;z-index:15;background:rgba(255,253,249,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .rail .wrap{display:flex;align-items:center;gap:14px;height:58px;overflow-x:auto;scrollbar-width:none}
+  .rail .wrap::-webkit-scrollbar{display:none}
+  .rail-label{font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--sea);white-space:nowrap}
+  .rail-steps{display:flex;gap:6px}
+  .rail-steps a{display:flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap;font-size:.8rem;font-weight:700;color:var(--muted);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;transition:all .2s}
+  .rail-steps a i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.68rem}
+  .rail-steps a.seen{color:var(--teal);border-color:var(--aqua)}
+  .rail-steps a.seen i{background:var(--teal);border-color:var(--teal);color:#fff}
+  .rail-steps a.here{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .rail-steps a.here i{border-color:#fff}
+  @media(max-width:700px){.rail-steps a span{display:none}.rail-steps a.here span{display:inline}}
+
+  /* chapters */
+  .ch{padding:76px 0;scroll-margin-top:126px}
+  .ch.alt{background:var(--paper)}
+  .ch.mist{background:var(--mist)}
+  .ch.deep{background:var(--deep);color:#fff}
+  .ch.deep h2,.ch.deep h3{color:#fff}
+  .ch.deep .lead{color:rgba(255,255,255,.8)}
+  .ch-num{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--sea);margin-bottom:12px}
+  .ch-num b{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;letter-spacing:0;font-size:.9rem}
+  .ch.deep .ch-num{color:var(--aqua)}
+  .ch.deep .ch-num b{background:var(--peach);color:var(--deep)}
+  .two{display:grid;gap:34px;align-items:center;margin-top:30px}
+  @media(min-width:860px){.two{grid-template-columns:1fr 1fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+  .ch.deep .panel{background:rgba(255,255,255,.06);border-color:rgba(177,233,232,.18);box-shadow:none}
+  .hint{font-size:.85rem;color:var(--sea);font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:12px}
+  .ch.deep .hint{color:var(--aqua)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:700 .88rem var(--sans);padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--sand);color:var(--deep);cursor:pointer;transition:all .15s}
+  .chip:hover{border-color:var(--sea)}
+  .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .reveal{margin-top:16px;background:var(--mist);border-radius:14px;padding:16px 18px;font-size:.98rem;min-height:84px}
+  .reveal b{color:var(--deep)}
+  .ch.deep .reveal{background:rgba(177,233,232,.1);color:rgba(255,255,255,.9)}
+  .ch.deep .reveal b{color:var(--peach)}
+
+  /* takeaway piece */
+  .piece{margin-top:40px;display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,#FFF6EC,#FDEBDD);border:1px solid #F6D3B8;border-radius:18px;padding:20px 22px}
+  .piece .pi{flex:none;width:46px;height:46px;border-radius:12px;background:var(--peach);color:var(--deep);display:flex;align-items:center;justify-content:center;font-size:24px}
+  .piece small{display:block;font-size:.72rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--clay)}
+  .piece p{margin-top:2px;color:var(--ink);font-size:1.02rem}
+  .next{margin-top:22px;display:flex;justify-content:flex-end}
+  .next a{display:inline-flex;align-items:center;gap:8px;font-weight:900;text-decoration:none;color:var(--teal);font-size:.95rem;text-align:right}
+  .ch.deep .next a{color:var(--peach)}
+
+  /* body water drop */
+  .drop-box{display:grid;grid-template-columns:140px 1fr;gap:22px;align-items:center}
+  @media(max-width:480px){.drop-box{grid-template-columns:104px 1fr}}
+  #dropFill{transition:y .8s ease,height .8s ease}
+  .drop-pct{font:600 2.6rem var(--serif);color:var(--teal);line-height:1}
+  .drop-lbl{color:var(--muted);font-size:.92rem;margin-top:4px}
+  .src{font-size:.8rem;color:var(--muted);margin-top:10px;font-style:italic}
+  .ch.deep .src{color:rgba(255,255,255,.55)}
+
+  /* two pillars */
+  .pillars{display:grid;gap:18px;margin-top:30px;align-items:start}
+  @media(min-width:760px){.pillars{grid-template-columns:1fr 1fr}}
+  .pillar{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;cursor:pointer;transition:border-color .2s,transform .2s;text-align:left;font:inherit;color:inherit;width:100%}
+  .pillar:hover{border-color:var(--sea);transform:translateY(-2px)}
+  .pillar .pic{width:54px;height:54px;border-radius:16px;background:var(--mist);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:14px}
+  .pillar h3{margin-bottom:6px}
+  .pillar .more{max-height:0;overflow:hidden;transition:max-height .45s ease;color:var(--muted)}
+  .pillar[aria-expanded=true] .more{max-height:600px}
+  .pillar .more p{margin-top:12px}
+  .pillar .tap{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:.85rem;font-weight:900;color:var(--teal)}
+  .pillar[aria-expanded=true] .tap{display:none}
+
+  /* stepper visuals */
+  .stage-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .stage-btns button{font:700 .85rem var(--sans);padding:9px 14px;border-radius:999px;border:1.5px solid rgba(177,233,232,.35);background:transparent;color:#fff;cursor:pointer}
+  .stage-btns button[aria-pressed=true]{background:var(--peach);border-color:var(--peach);color:var(--deep)}
+  .viz{width:100%;height:auto;display:block}
+  .viz .fade{transition:opacity .6s ease,transform .8s ease}
+
+  /* scale */
+  .scale-wrap{display:grid;gap:22px}
+  @media(min-width:860px){.scale-wrap{grid-template-columns:1fr 1fr;align-items:center}}
+  #beam{transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-origin:200px 70px}
+  .scale-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .scale-cols h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  .scale-cols .chips{flex-direction:column;align-items:stretch}
+  .scale-cols .chip{text-align:left;font-size:.84rem;padding:9px 13px}
+  #loadChips .chip[aria-pressed=true]{background:var(--clay);border-color:var(--clay)}
+  .scale-read{font:600 1.3rem var(--serif);text-align:center;margin-top:6px;color:var(--deep)}
+
+  /* hydrogen facts */
+  .facts{display:grid;gap:14px}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .fact .fi{font-size:26px;color:var(--teal);margin-bottom:8px}
+  .fact h3{font-size:1.25rem;margin-bottom:6px}
+  .fact p{font-size:.95rem;color:var(--muted)}
+  .research details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:10px}
+  .research summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:900;color:var(--deep);display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .research summary::-webkit-details-marker{display:none}
+  .research summary .ico{transition:transform .25s;color:var(--sea);flex:none}
+  .research details[open] summary .ico{transform:rotate(45deg)}
+  .research .rb{padding:0 18px 18px;color:var(--muted);font-size:.96rem}
+
+  /* ORP meter */
+  .orp{display:grid;gap:24px;align-items:center}
+  @media(min-width:860px){.orp{grid-template-columns:1fr 1fr}}
+  #needle{transition:transform 1s cubic-bezier(.3,1.3,.5,1);transform-origin:160px 160px}
+  .orp-read{text-align:center;font:600 2rem var(--serif);color:var(--deep);margin-top:-6px}
+  .orp-read small{display:block;font:700 .8rem var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+  /* electrolysis */
+  .flow{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  .fstep{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:all .2s}
+  .fstep .fi{font-size:24px;color:var(--teal)}
+  .fstep b{display:block;margin-top:6px;color:var(--deep)}
+  .fstep small{color:var(--muted)}
+  .fstep[aria-pressed=true]{border-color:var(--teal);background:var(--mist)}
+  #cellBubbles circle{animation:rise2 3s linear infinite}
+  @keyframes rise2{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+
+  /* compare */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+  .tab{font:700 .9rem var(--sans);padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--deep);cursor:pointer}
+  .tab[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .opt-card{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+  .opt-card h3{display:flex;align-items:center;gap:10px}
+  .opt-card h3 .ico{color:var(--teal);flex:none}
+  .pc{display:grid;gap:18px;margin-top:16px}
+  @media(min-width:700px){.pc{grid-template-columns:1fr 1fr}}
+  .pc h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  .pc ul{list-style:none;display:grid;gap:8px}
+  .pc li{display:flex;gap:9px;align-items:flex-start;font-size:.96rem}
+  .pc li .ico{flex:none;margin-top:4px}
+  .pros h4,.pros .ico{color:var(--teal)}
+  .cons h4,.cons .ico{color:var(--clay)}
+  .opt-cost{margin-top:16px;font-size:.92rem;background:var(--sand);border-radius:12px;padding:12px 14px}
+  .calc{margin-top:34px}
+  .sliders{display:grid;gap:16px;margin:14px 0 20px}
+  @media(min-width:700px){.sliders{grid-template-columns:1fr 1fr}}
+  .sliders label{font-weight:700;font-size:.92rem;color:var(--deep);display:flex;justify-content:space-between}
+  .sliders input{width:100%;accent-color:var(--teal);margin-top:8px}
+  .bars{display:grid;gap:12px}
+  .bar-row{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;font-size:.9rem;font-weight:700;color:var(--deep)}
+  @media(max-width:480px){.bar-row{grid-template-columns:92px 1fr;font-size:.8rem}}
+  .bar-track{background:var(--sand);border-radius:999px;height:34px;position:relative;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:var(--sea);transition:width .6s ease;min-width:6px}
+  .bar-fill.k8{background:var(--teal)}
+  .bar-fill.warm{background:#E7B89A}
+  .bar-val{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:900;color:var(--deep);font-size:.88rem}
+  .assume{font-size:.8rem;color:var(--muted);margin-top:14px}
+
+  /* connect the pieces */
+  .chain{display:grid;gap:10px;margin-top:30px;grid-template-columns:1fr 1fr}
+  @media(min-width:860px){.chain{grid-template-columns:repeat(4,1fr)}}
+  .link{background:rgba(255,255,255,.07);border:1px solid rgba(177,233,232,.22);border-radius:16px;padding:16px;opacity:.35;transition:opacity .5s,transform .5s,border-color .5s;transform:translateY(6px)}
+  .link.on{opacity:1;transform:none;border-color:var(--peach)}
+  .link .fi{font-size:22px;color:var(--peach)}
+  .link b{display:block;color:#fff;margin-top:6px}
+  .link span{font-size:.88rem;color:rgba(255,255,255,.72)}
+  .collected{margin-top:18px;text-align:center;color:var(--aqua);font-weight:700}
+  .steps-end{display:grid;gap:14px;margin-top:34px}
+  @media(min-width:760px){.steps-end{grid-template-columns:repeat(3,1fr)}}
+  .endcard{background:#fff;border-radius:20px;padding:24px;color:var(--ink);text-decoration:none;display:block;transition:transform .2s}
+  .endcard:hover{transform:translateY(-3px)}
+  .endcard .fi{font-size:26px;color:var(--teal)}
+  .endcard b{display:block;font:600 1.35rem var(--serif);color:var(--deep);margin:8px 0 4px}
+  .endcard span{color:var(--muted);font-size:.94rem}
+
+  /* video slot */
+  .vslot{display:none;margin-top:26px}
+  .vslot.on{display:block}
+  .vcover{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,var(--teal),var(--deep));display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;width:100%;color:#fff;font:700 1rem var(--sans)}
+  .vcover .play{width:64px;height:64px;border-radius:50%;background:var(--peach);color:var(--deep);display:flex;align-items:center;justify-content:center;margin-right:12px;font-size:26px}
+  .vslot iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:20px}
+
+  /* welcome popup */
+  .wl{position:fixed;inset:0;z-index:100;background:rgba(11,59,58,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+  .wl.show{display:flex;animation:fadein .35s ease}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .wl-card{background:var(--paper);border-radius:26px;max-width:430px;width:100%;padding:34px 28px 28px;text-align:center;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:pop .45s cubic-bezier(.3,1.4,.5,1);max-height:92vh;overflow:auto}
+  @keyframes pop{from{transform:scale(.92) translateY(12px)}to{transform:none}}
+  .wl-x{position:absolute;top:14px;right:14px;background:none;border:0;font-size:24px;color:var(--muted);cursor:pointer;width:38px;height:38px;border-radius:50%}
+  .wl-x:hover{background:var(--mist)}
+  .wl-art{width:86px;margin:0 auto 10px}
+  .wl-card h2{font-size:1.9rem}
+  .wl-card p{color:var(--muted);margin-top:10px}
+  .wl-btns{display:grid;gap:10px;margin-top:22px}
+  .wl-btns .btn{width:100%}
+  .save-how{display:none;text-align:left;background:var(--mist);border-radius:14px;padding:14px 16px;font-size:.92rem;margin-top:12px;color:var(--ink)}
+  .save-how.show{display:block}
+
+  /* end save/subscribe */
+  .keep{display:grid;gap:16px;margin-top:28px;text-align:left}
+  @media(min-width:760px){.keep{grid-template-columns:1fr 1fr}}
+  .keep .panel h3{display:flex;gap:10px;align-items:center}
+  .keep .panel h3 .ico{color:var(--teal)}
+  .sub-form{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .sub-form input[type=email],.sub-form input[type=text]{flex:1;min-width:150px;font:1rem var(--sans);padding:13px 16px;border-radius:999px;border:1.5px solid var(--line)}
+  .sub-done{display:none;margin-top:12px;font-weight:700;color:var(--teal)}
+  .gentle{margin-top:30px;text-align:center;color:var(--muted);font-size:.95rem}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+
+<!-- one shared set of line icons drawn for this site (no emojis anywhere on this page) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.6 6-11z"/><path d="M9.5 15.5a2.6 2.6 0 0 0 2.5 2"/></symbol>
+    <symbol id="i-cell" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="13" cy="11" r="3"/><circle cx="7.5" cy="15" r=".9"/><circle cx="16.5" cy="16.5" r=".9"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="4" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 12h2.5l1.5-4 3 8 1.5-4H18"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-h2" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="4"/><circle cx="15.5" cy="12" r="4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5a1.5 1.5 0 0 1 3 0V12a1.5 1.5 0 0 1 3 0v3.5a5.5 5.5 0 0 1-5.5 5.5h-1A5.5 5.5 0 0 1 7 17.6L5.2 14a1.5 1.5 0 0 1 2.6-1.5L9 14"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path d="M6 3h12l-1.6 16.2A2 2 0 0 1 14.4 21H9.6a2 2 0 0 1-2-1.8z"/><path d="M6.6 9h10.8"/></symbol>
+    <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2.5h4V5l1.5 2.5V20a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 8.5 20V7.5L10 5z"/><path d="M8.5 11h7M8.5 16h7"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M8 9.5h8"/></symbol>
+    <symbol id="i-machine" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 10h6"/><circle cx="12" cy="15.5" r="2"/></symbol>
+    <symbol id="i-portable" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="2.5"/><path d="M8 7h8M10.5 17h3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 1.5z"/><path d="M20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 1.5z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 8h16"/><path d="M4 8l-2.5 5a2.5 2.5 0 0 0 5 0zM20 8l-2.5 5a2.5 2.5 0 0 0 5 0z"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M5 8h3.5a2 2 0 1 1 4 0H16v3.5a2 2 0 1 1 0 4V19H5v-3.5a2 2 0 1 0 0-4z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
 
 <header class="site-head">
   <div class="wrap">
@@ -30,90 +286,429 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-grid">
+<!-- HERO -->
+<section class="j-hero">
+  <div class="wrap">
     <div>
       <p class="eyebrow">Feel good first</p>
-      <h1>Start with what you <em class="soft">drink.</em></h1>
-      <p class="lead">Your body is mostly water, and it's the thing you put in it most, every single day. So it's the simplest place to begin. Then your home, one small swap at a time.</p>
-      <p class="lead">No pressure, no perfect. Just awareness, and a few free tools to help you do better when you know better.</p>
+      <h1>Your body is mostly water. <em>Let's start there.</em></h1>
+      <p class="lead">This is a guided walk, not a research paper. Eight short stops, each one a piece of the puzzle. Tap, play, and connect the pieces yourself. There's no test at the end, just clarity.</p>
       <div class="btn-row">
-        <a class="btn btn-main" href="water.html">Start with your water</a>
-        <a class="btn btn-warm" href="home.html#guide">Get the free swap guide</a>
+        <a class="btn btn-peach" href="#c1">Begin the walk <svg class="ico"><use href="#i-down"/></svg></a>
+        <a class="btn btn-line" href="#connect">Skip to the big picture</a>
+      </div>
+      <div class="hero-stats"><span>8 short stops</span><span>About 10 minutes</span><span>Free, no sign up</span></div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 300 330" aria-hidden="true">
+      <defs>
+        <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B1E9E8" stop-opacity=".95"/><stop offset="1" stop-color="#50A19F" stop-opacity=".55"/></linearGradient>
+        <clipPath id="hclip"><path d="M150 18c58 72 100 124 100 180a100 100 0 0 1-200 0c0-56 42-108 100-180z"/></clipPath>
+      </defs>
+      <path d="M150 18c58 72 100 124 100 180a100 100 0 0 1-200 0c0-56 42-108 100-180z" fill="url(#hg)" stroke="#B1E9E8" stroke-width="2"/>
+      <g clip-path="url(#hclip)">
+        <path d="M30 215q30-14 60 0t60 0 60 0 60 0v120H30z" fill="#066664" opacity=".35"/>
+        <g fill="#fff">
+          <g class="bub" style="animation-delay:0s"><circle cx="110" cy="280" r="7"/><circle cx="122" cy="280" r="7"/></g>
+          <g class="bub" style="animation-delay:2.2s"><circle cx="170" cy="290" r="6"/><circle cx="181" cy="290" r="6"/></g>
+          <g class="bub" style="animation-delay:4.1s"><circle cx="140" cy="300" r="5"/><circle cx="150" cy="300" r="5"/></g>
+          <g class="bub" style="animation-delay:5.5s"><circle cx="195" cy="270" r="4"/><circle cx="203" cy="270" r="4"/></g>
+        </g>
+      </g>
+      <path d="M108 170a48 48 0 0 0 20 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- JOURNEY RAIL -->
+<nav class="rail" aria-label="Your progress">
+  <div class="wrap">
+    <span class="rail-label">Your walk</span>
+    <div class="rail-steps" id="rail">
+      <a href="#c1"><i>1</i><span>You are water</span></a>
+      <a href="#c2"><i>2</i><span>Absorb + communicate</span></a>
+      <a href="#c3"><i>3</i><span>Free radicals</span></a>
+      <a href="#c4"><i>4</i><span>Oxidative stress</span></a>
+      <a href="#c5"><i>5</i><span>Hydrogen</span></a>
+      <a href="#c6"><i>6</i><span>Reduction</span></a>
+      <a href="#c7"><i>7</i><span>How it's made</span></a>
+      <a href="#c8"><i>8</i><span>Compare</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- 1 · YOU ARE WATER -->
+<section class="ch" id="c1">
+  <div class="wrap">
+    <p class="ch-num"><b>1</b> Stop one</p>
+    <h2>You are mostly <em class="soft">water.</em></h2>
+    <p class="lead">Before anything else, it helps to see just how much of you is water. Tap a part of your body.</p>
+    <div class="two">
+      <div class="panel">
+        <p class="hint"><svg class="ico"><use href="#i-tap"/></svg> Tap to fill the drop</p>
+        <div class="chips" id="bodyChips">
+          <button class="chip" data-p="73" data-t="Your brain and heart are">Brain + heart</button>
+          <button class="chip" data-p="83" data-t="Your lungs are">Lungs</button>
+          <button class="chip" data-p="79" data-t="Your muscles and kidneys are">Muscles + kidneys</button>
+          <button class="chip" data-p="64" data-t="Your skin is">Skin</button>
+          <button class="chip" data-p="31" data-t="Even your bones are">Bones</button>
+          <button class="chip" data-p="60" data-t="All of you, as an adult, is">All of you</button>
+        </div>
+        <div class="drop-box" style="margin-top:22px">
+          <svg viewBox="0 0 120 150" aria-hidden="true">
+            <defs><clipPath id="dclip"><path d="M60 6c26 32 48 56 48 82a48 48 0 0 1-96 0c0-26 22-50 48-82z"/></clipPath></defs>
+            <path d="M60 6c26 32 48 56 48 82a48 48 0 0 1-96 0c0-26 22-50 48-82z" fill="#E6F4F3" stroke="#50A19F" stroke-width="2.5"/>
+            <rect id="dropFill" clip-path="url(#dclip)" x="0" y="150" width="120" height="0" fill="#066664" opacity=".85"/>
+          </svg>
+          <div><div class="drop-pct" id="dropPct">?</div><div class="drop-lbl" id="dropLbl">Pick one to see</div></div>
+        </div>
+        <p class="src">Source: USGS Water Science School, from Mitchell et al., Journal of Biological Chemistry, 1945.</p>
+      </div>
+      <div>
+        <h3>So the water you drink matters.</h3>
+        <p class="lead">It's the thing you put into your body most, every single day. And water isn't just water. Depending on where it comes from, it can carry chlorine and its byproducts, traces of metals, "forever chemicals" (PFAS) and microplastics.</p>
+        <p class="lead">Legal limits are a floor, not a goal. Curious what's in yours?</p>
+        <form class="sub-form" id="zipForm" style="margin-top:18px">
+          <input id="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Your zip code" aria-label="Zip code" required>
+          <button class="btn btn-main" type="submit">See my tap water</button>
+        </form>
+        <p class="src">Opens the free EWG Tap Water Database in a new tab.</p>
       </div>
     </div>
-    <div class="hero-photo"><img src="img/maddie-water.jpg" alt="Maddie drinking a glass of water"></div>
+    <div class="vslot" data-video="c1"></div>
+    <div class="piece"><div class="pi"><svg class="ico"><use href="#i-puzzle"/></svg></div><div><small>Piece 1 of 8</small><p>You're mostly water, so the quality of your water touches every part of you.</p></div></div>
+    <div class="next"><a href="#c2">Next: what water actually does <svg class="ico"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
-<section class="band-paper">
+<!-- 2 · ABSORPTION + COMMUNICATION -->
+<section class="ch alt" id="c2">
   <div class="wrap">
-    <div class="center">
-      <p class="eyebrow">Where would you like to start?</p>
-      <h2>Pick the door that feels like you.</h2>
-      <p class="lead">Everything here is free to explore. Take what helps and leave the rest.</p>
+    <p class="ch-num"><b>2</b> Stop two</p>
+    <h2>The two things your health depends on most.</h2>
+    <p class="lead">Your body can only use what it can <b>absorb</b>, and it only works well when its cells can <b>communicate</b>. Water plays a crucial role in both. Tap each one.</p>
+    <div class="pillars">
+      <button class="pillar" aria-expanded="false">
+        <div class="pic"><svg class="ico"><use href="#i-cell"/></svg></div>
+        <h3>Absorption</h3>
+        <p>Getting what you need into your cells, and what you don't need out.</p>
+        <span class="tap"><svg class="ico"><use href="#i-plus"/></svg> Tap to open</span>
+        <div class="more">
+          <p>Water is the carrier. It dissolves minerals and nutrients so they can travel through your blood, which is mostly water, and move into your cells through tiny water channels in each cell wall.</p>
+          <p>It also carries waste back out. When you're under-hydrated, or your water carries things your body has to filter, that delivery system has to work harder.</p>
+        </div>
+      </button>
+      <button class="pillar" aria-expanded="false">
+        <div class="pic"><svg class="ico"><use href="#i-signal"/></svg></div>
+        <h3>Communication</h3>
+        <p>Your cells talking to each other, every second of every day.</p>
+        <span class="tap"><svg class="ico"><use href="#i-plus"/></svg> Tap to open</span>
+        <div class="more">
+          <p>Every heartbeat, thought and muscle movement is an electrical signal. Those signals happen because charged minerals (electrolytes) dissolved in water move in and out of your cells.</p>
+          <p>Hormones and immune messengers travel in your blood plasma, which is about 90% water. Water is the medium your whole body uses to send and receive messages.</p>
+        </div>
+      </button>
     </div>
-    <div class="grid g4" style="margin-top:36px">
-      <a class="card door" href="water.html">
-        <span class="icon">💧</span>
-        <h3>Your Water</h3>
-        <p>What's actually in your tap and bottled water, why not all water is the same, and real stories from people who made the switch.</p>
-        <span class="go">Explore your water →</span>
-      </a>
-      <a class="card door home" href="home.html">
-        <span class="icon">🌿</span>
-        <h3>A Healthier Home</h3>
-        <p>My free 1% Swap Guide. Simple ways to get the plastic and harsh chemicals out of everyday life, starting at $0.</p>
-        <span class="go">See the swaps →</span>
-      </a>
-      <a class="card door" href="business.html" style="border-top-color:var(--deep)">
-        <span class="icon">☕</span>
-        <h3>For Your Business</h3>
-        <p>Coffee shop, salon, spa, wellness or IV clinic? See how living water fits your space and brings clients back daily.</p>
-        <span class="go">Find your business →</span>
-      </a>
-      <a class="card door earn" href="earn.html">
-        <span class="icon">✨</span>
-        <h3>Earn With It</h3>
-        <p>Curious how people share this water and build an income around it? Watch the full overview, no pressure.</p>
-        <span class="go">Watch the overview →</span>
-      </a>
-    </div>
+    <div class="vslot" data-video="c2"></div>
+    <div class="piece"><div class="pi"><svg class="ico"><use href="#i-puzzle"/></svg></div><div><small>Piece 2 of 8</small><p>Absorption and communication both run through water. Better water supports both.</p></div></div>
+    <div class="next"><a href="#c3">Next: meet the free radical <svg class="ico"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
-<section class="band-mist">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Want the science?</p>
-      <h2>Learn how your cells actually work.</h2>
-      <p class="lead">The full story of your cells, the water inside them and molecular hydrogen, plus research by topic: energy, inflammation, gut and skin, athletes, fertility and the planet.</p>
+<!-- 3 · FREE RADICALS -->
+<section class="ch deep" id="c3">
+  <div class="wrap">
+    <p class="ch-num"><b>3</b> Stop three</p>
+    <h2>Meet the free radical.</h2>
+    <p class="lead">Think about how a sliced apple turns brown, or metal rusts. That's oxidation. A version of the same thing happens inside you. Play it out step by step.</p>
+    <div class="two">
+      <div class="panel">
+        <svg class="viz" viewBox="0 0 400 220" aria-hidden="true">
+          <g id="frStable">
+            <circle id="sRing" cx="290" cy="110" r="44" fill="none" stroke="#B1E9E8" stroke-width="2"/>
+            <circle id="sCore" cx="290" cy="110" r="14" fill="#50A19F"/>
+            <circle cx="334" cy="110" r="7" fill="#B1E9E8"/>
+            <circle id="sTaken" class="fade" cx="246" cy="110" r="7" fill="#B1E9E8"/>
+            <circle cx="290" cy="66" r="7" fill="#B1E9E8"/>
+            <circle cx="290" cy="154" r="7" fill="#B1E9E8"/>
+          </g>
+          <g>
+            <circle id="rRing" cx="110" cy="110" r="44" fill="none" stroke="#FDBB89" stroke-width="2" stroke-dasharray="5 5"/>
+            <circle id="rCore" cx="110" cy="110" r="14" fill="#B5705A"/>
+            <circle cx="110" cy="66" r="7" fill="#FDBB89"/>
+            <circle cx="66" cy="110" r="7" fill="#FDBB89"/>
+            <circle cx="110" cy="154" r="7" fill="#FDBB89"/>
+            <circle id="gap" class="fade" cx="154" cy="110" r="7" fill="none" stroke="#FDBB89" stroke-width="2" stroke-dasharray="3 3"/>
+          </g>
+          <circle id="stolen" class="fade" cx="246" cy="110" r="7" fill="#FDBB89" style="opacity:0"/>
+          <text id="frLabelL" x="110" y="200" text-anchor="middle" fill="#FDBB89" font-family="Lato" font-size="14" font-weight="700">free radical</text>
+          <text id="frLabelR" x="290" y="200" text-anchor="middle" fill="#B1E9E8" font-family="Lato" font-size="14" font-weight="700">healthy molecule</text>
+        </svg>
+        <div class="stage-btns" id="frBtns">
+          <button aria-pressed="true" data-s="0">1 · Missing a piece</button>
+          <button aria-pressed="false" data-s="1">2 · It steals</button>
+          <button aria-pressed="false" data-s="2">3 · Chain reaction</button>
+        </div>
+        <div class="reveal" id="frText"></div>
+      </div>
+      <div>
+        <h3>Not all bad. Just too many.</h3>
+        <p class="lead">Your body makes free radicals all the time, just from breathing, moving and fighting off germs. Some of them are useful messengers. The trouble starts when there are more than your body can keep up with.</p>
+        <p class="lead">Everyday life adds to the pile: stress, poor sleep, pollution, smoke, processed food, chemicals, intense exercise and too much sun.</p>
+      </div>
     </div>
-    <div class="center"><a class="btn btn-main" href="learn/index.html">Explore the science</a></div>
+    <div class="vslot" data-video="c3"></div>
+    <div class="piece"><div class="pi"><svg class="ico"><use href="#i-puzzle"/></svg></div><div><small>Piece 3 of 8</small><p>A free radical is missing an electron, so it steals one, and that can set off a chain reaction.</p></div></div>
+    <div class="next"><a href="#c4">Next: when the balance tips <svg class="ico"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
-<section>
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Free, right now</p>
-      <h2>Three gifts to start with.</h2>
-      <p class="lead">Awareness is the key. Each of these takes a few minutes and costs nothing.</p>
+<!-- 4 · OXIDATIVE STRESS + ANTIOXIDANTS -->
+<section class="ch" id="c4">
+  <div class="wrap">
+    <p class="ch-num"><b>4</b> Stop four</p>
+    <h2>Oxidative stress is a <em class="soft">balance.</em></h2>
+    <p class="lead">On one side, free radicals. On the other, antioxidants: molecules that can give up an electron and calm a free radical down without becoming one themselves. When the free radical side wins for too long, that's oxidative stress. Try it.</p>
+    <div class="scale-wrap" style="margin-top:28px">
+      <div class="panel">
+        <svg class="viz" viewBox="0 0 400 230" aria-hidden="true">
+          <path d="M200 70 L200 200 M150 205 H250" stroke="#0B3B3A" stroke-width="5" stroke-linecap="round"/>
+          <g id="beam">
+            <path d="M60 70 H340" stroke="#0B3B3A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M60 70 L30 140 M60 70 L90 140" stroke="#5B6B6A" stroke-width="1.5"/>
+            <path d="M340 70 L310 140 M340 70 L370 140" stroke="#5B6B6A" stroke-width="1.5"/>
+            <path d="M22 140 H98 a38 16 0 0 1 -76 0z" fill="#B5705A" opacity=".85"/>
+            <path d="M302 140 H378 a38 16 0 0 1 -76 0z" fill="#066664" opacity=".85"/>
+            <text x="60" y="186" text-anchor="middle" font-family="Lato" font-size="13" font-weight="700" fill="#B5705A">free radicals</text>
+            <text x="340" y="186" text-anchor="middle" font-family="Lato" font-size="13" font-weight="700" fill="#066664">antioxidants</text>
+          </g>
+          <circle cx="200" cy="70" r="9" fill="#FDBB89" stroke="#0B3B3A" stroke-width="3"/>
+        </svg>
+        <p class="scale-read" id="scaleRead">Balanced</p>
+      </div>
+      <div class="scale-cols">
+        <div>
+          <h4 style="color:var(--clay)">Add to the load</h4>
+          <div class="chips" id="loadChips">
+            <button class="chip" aria-pressed="false">Stress</button>
+            <button class="chip" aria-pressed="false">Poor sleep</button>
+            <button class="chip" aria-pressed="false">Processed food</button>
+            <button class="chip" aria-pressed="false">Pollution + chemicals</button>
+            <button class="chip" aria-pressed="false">Contaminated water</button>
+          </div>
+        </div>
+        <div>
+          <h4 style="color:var(--teal)">Add support</h4>
+          <div class="chips" id="helpChips">
+            <button class="chip" aria-pressed="false">Colorful whole foods</button>
+            <button class="chip" aria-pressed="false">Rest + sunlight</button>
+            <button class="chip" aria-pressed="false">Gentle movement</button>
+            <button class="chip" aria-pressed="false">Clean water</button>
+            <button class="chip" aria-pressed="false">Molecular hydrogen</button>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="grid" style="gap:14px">
-      <div class="card gift"><div class="tag">📍</div><div><h3>Your free water report</h3><p>Message me your zip code and I'll send you what's in your local water, plus options for every budget.</p><p style="margin-top:10px"><a href="https://ig.me/m/h2eau.co" target="_blank" rel="noopener"><b>DM me your zip →</b></a></p></div></div>
-      <div class="card gift"><div class="tag">🌿</div><div><h3>The 1% Swap Guide</h3><p>Every swap shows the problem, what the research found, and exactly what to do, in order from $0 up.</p><p style="margin-top:10px"><a href="files/1-percent-swap-guide.pdf" target="_blank"><b>Download the guide →</b></a></p></div></div>
-      <div class="card gift"><div class="tag">📖</div><div><h3>The Story of Living Water</h3><p>A short, beautiful eBook on what this water is, how it's made, and how to find the right fit for your home.</p><p style="margin-top:10px"><a href="https://maddiegalloway.yourbodyiswater.info/ebook/livingwater.pdf?lang=en-us&amp;ref=9nKOkOFd" target="_blank" rel="noopener"><b>Read the eBook →</b></a></p></div></div>
-    </div>
+    <div class="reveal" id="scaleText" style="margin-top:22px"></div>
+    <p class="lead" style="margin-top:22px">Over time, oxidative stress can damage cell walls, proteins and even DNA. Researchers link it with aging and with many of the long-term health struggles people deal with today. That's why antioxidants matter so much.</p>
+    <div class="vslot" data-video="c4"></div>
+    <div class="piece"><div class="pi"><svg class="ico"><use href="#i-puzzle"/></svg></div><div><small>Piece 4 of 8</small><p>Oxidative stress happens when free radicals outweigh antioxidants. Antioxidants help bring things back into balance.</p></div></div>
+    <div class="next"><a href="#c5">Next: the smallest antioxidant there is <svg class="ico"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
-<section class="band-deep">
+<!-- 5 · MOLECULAR HYDROGEN -->
+<section class="ch mist" id="c5">
+  <div class="wrap">
+    <p class="ch-num"><b>5</b> Stop five</p>
+    <h2>Molecular hydrogen: the <em class="soft">selective</em> antioxidant.</h2>
+    <p class="lead">Molecular hydrogen (H<sub>2</sub>) is two hydrogen atoms bonded together, a gas that can dissolve into water. Here's what makes it so interesting to researchers.</p>
+    <div class="two">
+      <div class="panel" style="background:var(--deep);border:0">
+        <svg class="viz" viewBox="0 0 400 200" aria-hidden="true">
+          <g id="h2mol" class="fade">
+            <circle cx="70" cy="100" r="18" fill="#B1E9E8"/><circle cx="96" cy="100" r="18" fill="#B1E9E8"/>
+            <text x="83" y="150" text-anchor="middle" font-family="Lato" font-size="13" font-weight="700" fill="#B1E9E8">hydrogen</text>
+          </g>
+          <g id="ohmol" class="fade">
+            <circle cx="300" cy="100" r="24" fill="#B5705A"/><circle cx="330" cy="82" r="13" fill="#FDBB89"/>
+            <text x="310" y="150" text-anchor="middle" font-family="Lato" font-size="13" font-weight="700" fill="#FDBB89">hydroxyl radical</text>
+          </g>
+          <g id="h2o" class="fade" style="opacity:0">
+            <circle cx="200" cy="100" r="24" fill="#50A19F"/><circle cx="176" cy="80" r="13" fill="#B1E9E8"/><circle cx="224" cy="80" r="13" fill="#B1E9E8"/>
+            <text x="200" y="150" text-anchor="middle" font-family="Lato" font-size="14" font-weight="700" fill="#fff">water</text>
+          </g>
+        </svg>
+        <div class="stage-btns" id="hBtns">
+          <button aria-pressed="true" data-s="0">Before</button>
+          <button aria-pressed="false" data-s="1">They meet</button>
+        </div>
+        <div class="reveal" id="hText"></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="fi"><svg class="ico"><use href="#i-h2"/></svg></div><h3>The smallest molecule</h3><p>It's small enough to move through cell walls and reach places bigger antioxidants struggle to get to, including the mitochondria (your cells' energy makers) and the cell nucleus.</p></div>
+        <div class="fact"><div class="fi"><svg class="ico"><use href="#i-shield"/></svg></div><h3>Selective</h3><p>In a well-known 2007 study, hydrogen calmed the most harmful free radicals while leaving the useful messenger ones alone. Many antioxidants can't make that distinction.</p></div>
+        <div class="fact"><div class="fi"><svg class="ico"><use href="#i-drop"/></svg></div><h3>Leaves only water</h3><p>When hydrogen neutralizes a hydroxyl radical, what's left over is water. No residue, nothing left to clean up.</p></div>
+      </div>
+    </div>
+    <div class="research">
+      <p class="hint" style="margin-top:30px"><svg class="ico"><use href="#i-tap"/></svg> What the research is exploring</p>
+      <details><summary>Neutralizing free radicals <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb">Hydrogen reacts with the hydroxyl radical, one of the most reactive and damaging free radicals, turning it into water. Studies also suggest hydrogen may support your body's own built-in antioxidant defenses rather than only acting on its own.<p class="src">Ohsawa et al., Nature Medicine, 2007. Ohta, Pharmacology &amp; Therapeutics, 2014.</p></div></details>
+      <details><summary>Supporting immune balance <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb">Researchers are studying how hydrogen may help regulate inflammation and immune signaling, so the immune system can respond in a more balanced way. Much of this research is still early, and more human studies are underway.<p class="src">Review: Ichihara et al., Medical Gas Research, 2015 (321 original articles reviewed).</p></div></details>
+      <details><summary>Stabilizing cells and protecting DNA <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb">Because hydrogen can reach the nucleus and mitochondria, studies have looked at whether it helps protect cells and DNA from oxidative damage. Several have measured lower markers of oxidative damage after hydrogen intake.<p class="src">The Molecular Hydrogen Institute keeps a free library of study summaries.</p></div></details>
+    </div>
+    <div class="vslot" data-video="c5"></div>
+    <div class="piece"><div class="pi"><svg class="ico"><use href="#i-puzzle"/></svg></div><div><small>Piece 5 of 8</small><p>Hydrogen is tiny, selective and leaves only water behind. That's what makes it such a gentle antioxidant.</p></div></div>
+    <div class="next"><a href="#c6">Next: reduction and negative ORP <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 6 · REDUCTION + ORP -->
+<section class="ch" id="c6">
+  <div class="wrap">
+    <p class="ch-num"><b>6</b> Stop six</p>
+    <h2>Oxidation takes. <em class="soft">Reduction gives.</em></h2>
+    <p class="lead">Oxidation means losing electrons (rust, browning, free radicals). Reduction is the opposite: gaining them. ORP, or oxidation reduction potential, measures which way a liquid leans. A positive number leans toward taking electrons. A negative number leans toward giving them.</p>
+    <div class="orp" style="margin-top:28px">
+      <div class="panel">
+        <svg class="viz" viewBox="0 0 320 195" aria-hidden="true">
+          <defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#066664"/><stop offset=".5" stop-color="#E3DDD3"/><stop offset="1" stop-color="#B5705A"/></linearGradient></defs>
+          <path d="M30 160 A130 130 0 0 1 290 160" fill="none" stroke="url(#og)" stroke-width="22" stroke-linecap="round"/>
+          <text x="30" y="190" text-anchor="middle" font-family="Lato" font-size="12" font-weight="700" fill="#066664">-600</text>
+          <text x="160" y="18" text-anchor="middle" font-family="Lato" font-size="12" font-weight="700" fill="#5B6B6A">0</text>
+          <text x="290" y="190" text-anchor="middle" font-family="Lato" font-size="12" font-weight="700" fill="#B5705A">+600</text>
+          <text x="66" y="124" font-family="Lato" font-size="12" font-weight="700" fill="#066664">gives</text>
+          <text x="222" y="124" font-family="Lato" font-size="12" font-weight="700" fill="#B5705A">takes</text>
+          <g id="needle"><path d="M160 160 L160 50" stroke="#0B3B3A" stroke-width="4" stroke-linecap="round"/></g>
+          <circle cx="160" cy="160" r="10" fill="#0B3B3A"/>
+        </svg>
+        <p class="orp-read" id="orpRead"><small>ORP</small>Pick a water</p>
+      </div>
+      <div>
+        <p class="hint"><svg class="ico"><use href="#i-tap"/></svg> Tap a water to test it</p>
+        <div class="chips" id="orpChips">
+          <button class="chip" data-v="400" data-t="Most tap water reads somewhere around +200 to +600 mV. It leans toward taking electrons.">Tap water</button>
+          <button class="chip" data-v="300" data-t="Bottled water usually reads positive too, often around +100 to +400 mV.">Bottled water</button>
+          <button class="chip" data-v="250" data-t="A filter can clean water up a lot, but on its own it doesn't usually make the ORP negative.">Filtered water</button>
+          <button class="chip" data-v="-450" data-t="Fresh electrolyzed reduced water (ERW) commonly reads around -200 to -600 mV, thanks to the dissolved hydrogen. It's best fresh, since the hydrogen slowly escapes over time.">Fresh ERW</button>
+        </div>
+        <div class="reveal" id="orpText">Readings vary by source, temperature and how fresh the water is. These are typical ranges, not exact values.</div>
+      </div>
+    </div>
+    <div class="vslot" data-video="c6"></div>
+    <div class="piece"><div class="pi"><svg class="ico"><use href="#i-puzzle"/></svg></div><div><small>Piece 6 of 8</small><p>Negative ORP water leans toward giving electrons, the opposite of what free radicals do.</p></div></div>
+    <div class="next"><a href="#c7">Next: how this water is made <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 7 · ELECTROLYSIS -->
+<section class="ch alt" id="c7">
+  <div class="wrap">
+    <p class="ch-num"><b>7</b> Stop seven</p>
+    <h2>How electrolysis makes <em class="soft">hydrogen water.</em></h2>
+    <p class="lead">No tablets, no additives. Just clean water, electricity and a little chemistry. Tap each stage.</p>
+    <div class="two">
+      <div class="panel">
+        <svg class="viz" viewBox="0 0 400 245" aria-hidden="true">
+          <rect x="60" y="30" width="280" height="180" rx="18" fill="#E6F4F3" stroke="#50A19F" stroke-width="2"/>
+          <path d="M200 40 V200" stroke="#50A19F" stroke-width="2" stroke-dasharray="6 6"/>
+          <rect x="110" y="60" width="14" height="120" rx="4" fill="#066664"/>
+          <rect x="276" y="60" width="14" height="120" rx="4" fill="#B5705A"/>
+          <text x="117" y="52" text-anchor="middle" font-family="Lato" font-size="18" font-weight="900" fill="#066664">−</text>
+          <text x="283" y="52" text-anchor="middle" font-family="Lato" font-size="18" font-weight="900" fill="#B5705A">+</text>
+          <g id="cellBubbles" fill="#066664" opacity=".75">
+            <circle cx="140" cy="180" r="4" style="animation-delay:0s"/><circle cx="160" cy="185" r="3" style="animation-delay:.7s"/><circle cx="150" cy="175" r="5" style="animation-delay:1.4s"/><circle cx="172" cy="182" r="3.5" style="animation-delay:2.1s"/>
+          </g>
+          <text x="130" y="234" text-anchor="middle" font-family="Lato" font-size="12" font-weight="700" fill="#066664">hydrogen-rich, for drinking</text>
+          <text x="280" y="234" text-anchor="middle" font-family="Lato" font-size="12" font-weight="700" fill="#B5705A">acidic, for beauty + cleaning</text>
+        </svg>
+      </div>
+      <div>
+        <div class="flow" id="flow">
+          <button class="fstep" aria-pressed="true" data-t="Tap water flows through a filter first, so the water going into the chamber starts clean. This matters: you want to add hydrogen to clean water, not to whatever is already in it."><span class="fi"><svg class="ico"><use href="#i-filter"/></svg></span><b>1 · Filter</b><small>Start clean</small></button>
+          <button class="fstep" aria-pressed="false" data-t="The water enters a chamber with coated plates on each side and a thin membrane down the middle. Electricity runs between the plates."><span class="fi"><svg class="ico"><use href="#i-bolt"/></svg></span><b>2 · Charge</b><small>Electricity in</small></button>
+          <button class="fstep" aria-pressed="false" data-t="At the negative plate, water molecules gain electrons and split. That makes dissolved hydrogen gas (H₂) and leaves the water reduced, with a negative ORP. This is the water you drink."><span class="fi"><svg class="ico"><use href="#i-h2"/></svg></span><b>3 · Split</b><small>Hydrogen forms</small></button>
+          <button class="fstep" aria-pressed="false" data-t="At the positive plate, the opposite happens. That side becomes acidic water, used for skin, beauty and cleaning rather than drinking. The membrane keeps the two streams separate."><span class="fi"><svg class="ico"><use href="#i-drop"/></svg></span><b>4 · Separate</b><small>Two waters out</small></button>
+        </div>
+        <div class="reveal" id="flowText"></div>
+      </div>
+    </div>
+    <div class="vslot" data-video="c7"></div>
+    <div class="piece"><div class="pi"><svg class="ico"><use href="#i-puzzle"/></svg></div><div><small>Piece 7 of 8</small><p>Electrolysis makes the hydrogen right inside clean, filtered water, so nothing is added after.</p></div></div>
+    <div class="next"><a href="#c8">Last stop: compare your options <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 8 · COMPARE -->
+<section class="ch" id="c8">
+  <div class="wrap">
+    <p class="ch-num"><b>8</b> Last stop</p>
+    <h2>Every option, side by side.</h2>
+    <p class="lead">There's no shame in any of these. Most of us have used all of them. Here are the honest pros and cons, so you can choose what fits your life.</p>
+    <div class="tabs" role="tablist" id="optTabs"></div>
+    <div class="opt-card" id="optCard" role="tabpanel"></div>
+
+    <div class="panel calc">
+      <h3>What does it cost over time?</h3>
+      <p style="color:var(--muted);margin-top:6px">Move the sliders to match your home.</p>
+      <div class="sliders">
+        <div><label for="ppl">People in your home <b id="pplV">3</b></label><input type="range" id="ppl" min="1" max="6" value="3"></div>
+        <div><label for="yrs">Years <b id="yrsV">10</b></label><input type="range" id="yrs" min="1" max="20" value="10"></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <p class="assume">Estimates, not quotes. Bottled: about $1.25 per person per day. Hydrogen tablets: two a day per person at about $1 each, not counting the water you dissolve them in. Portable hydrogen bottles: about $150 each, replaced every two years. Enagic K8: about $4,980 once, plus about $120 a year in filters for the whole home. Payment plans are available, so ask me about current pricing.</p>
+    </div>
+    <div class="piece"><div class="pi"><svg class="ico"><use href="#i-puzzle"/></svg></div><div><small>Piece 8 of 8</small><p>Every option has trade-offs. The right one is the one that fits your life, your budget and what you want your water to do.</p></div></div>
+  </div>
+</section>
+
+<!-- CONNECT THE PIECES -->
+<section class="ch deep" id="connect">
+  <div class="wrap">
+    <p class="ch-num"><b><svg class="ico"><use href="#i-puzzle"/></svg></b> Your big picture</p>
+    <h2>Now put the pieces together.</h2>
+    <p class="lead">You did the work. Here's how it all connects.</p>
+    <div class="chain" id="chain">
+      <div class="link" data-c="c1"><span class="fi"><svg class="ico"><use href="#i-drop"/></svg></span><b>You are water</b><span>So your water touches everything.</span></div>
+      <div class="link" data-c="c2"><span class="fi"><svg class="ico"><use href="#i-signal"/></svg></span><b>Absorb + communicate</b><span>Both run through water.</span></div>
+      <div class="link" data-c="c3"><span class="fi"><svg class="ico"><use href="#i-spark"/></svg></span><b>Free radicals</b><span>They steal electrons.</span></div>
+      <div class="link" data-c="c4"><span class="fi"><svg class="ico"><use href="#i-scale"/></svg></span><b>Oxidative stress</b><span>Too many, not enough antioxidants.</span></div>
+      <div class="link" data-c="c5"><span class="fi"><svg class="ico"><use href="#i-h2"/></svg></span><b>Molecular hydrogen</b><span>Tiny, selective, leaves only water.</span></div>
+      <div class="link" data-c="c6"><span class="fi"><svg class="ico"><use href="#i-gauge"/></svg></span><b>Reduction</b><span>Negative ORP gives electrons.</span></div>
+      <div class="link" data-c="c7"><span class="fi"><svg class="ico"><use href="#i-bolt"/></svg></span><b>Electrolysis</b><span>Hydrogen made inside clean water.</span></div>
+      <div class="link" data-c="c8"><span class="fi"><svg class="ico"><use href="#i-check"/></svg></span><b>Your choice</b><span>What fits your life and budget.</span></div>
+    </div>
+    <p class="collected" id="collected"></p>
+
+    <div class="steps-end">
+      <a class="endcard" href="learn/how-cells-work.html"><span class="fi"><svg class="ico"><use href="#i-book"/></svg></span><b>Go deeper</b><span>The full story of your cells, plus research by topic.</span></a>
+      <a class="endcard" href="https://calendar.app.google/dQDghh8oNdiUKoUd8" target="_blank" rel="noopener"><span class="fi"><svg class="ico"><use href="#i-chat"/></svg></span><b>Talk it through</b><span>A relaxed 30-minute call with me. No pressure, just answers.</span></a>
+      <a class="endcard" href="https://maddiegalloway.buysite.cc" target="_blank" rel="noopener"><span class="fi"><svg class="ico"><use href="#i-machine"/></svg></span><b>I'm ready</b><span>See the machines and payment options.</span></a>
+    </div>
+    <div class="vslot" data-video="end"></div>
+    <p class="gentle" id="docLink" style="display:none;color:rgba(255,255,255,.75)"></p>
+  </div>
+</section>
+
+<!-- KEEP IT CLOSE -->
+<section class="ch alt" id="keep">
   <div class="wrap narrow center">
-    <p class="eyebrow">Why water first</p>
-    <p class="quote">"The single biggest thing I wish someone had told me when I started: you don't have to change everything. Start with the water. Everything else gets easier from there."</p>
-    <p class="quote-by">Maddie G.</p>
-    <div class="btn-row"><a class="btn btn-warm" href="water.html">See why I chose my water</a></div>
+    <p class="eyebrow">Come back anytime</p>
+    <h2>Keep this close.</h2>
+    <div class="keep">
+      <div class="panel">
+        <h3><svg class="ico"><use href="#i-bookmark"/></svg> Save this page</h3>
+        <p style="color:var(--muted);margin-top:8px">Put it on your home screen like an app, so it's here whenever you want to revisit a piece.</p>
+        <button class="btn btn-main" data-save="saveHow2" style="margin-top:14px">Show me how</button>
+        <div class="save-how" id="saveHow2"></div>
+      </div>
+      <div class="panel">
+        <h3><svg class="ico"><use href="#i-mail"/></svg> Get updates</h3>
+        <p style="color:var(--muted);margin-top:8px">New videos and pieces as I add them. Gentle, not often.</p>
+        <form class="sub-form" data-interest="Start Here updates"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" required placeholder="Your email" aria-label="Your email" autocomplete="email"><button class="btn btn-main" type="submit">Subscribe</button></form>
+        <p class="sub-done">You're in. Thank you for being here.</p>
+      </div>
+    </div>
+    <p class="gentle">When you're ready, your home is a lovely next step. <a href="home.html">See the gentle swaps</a>.</p>
   </div>
 </section>
 
@@ -127,8 +722,152 @@
         <a href="mailto:maddie@elevatealign.com">Email</a>
       </div>
     </div>
-    <p class="disclaim">These statements have not been evaluated by the FDA. Products and information on this site are not intended to diagnose, treat, cure, or prevent any disease. This site is for education only and isn't medical advice. Talk to your healthcare provider about your own health. Results and experiences are individual.<br><br>Maddie Galloway / ElevateAlign is an independent distributor of Enagic USA, Inc. and is not employed by or acting on behalf of Enagic USA, Inc. © 2026 Eau Co · Elevate. Align. Unlock.</p>
+    <p class="disclaim">These statements have not been evaluated by the FDA. Products and information on this site are not intended to diagnose, treat, cure, or prevent any disease. This site is for education only and isn't medical advice. Talk to your healthcare provider about your own health. Results and experiences are individual. ORP readings and costs shown are typical ranges and estimates.<br><br>Maddie Galloway / ElevateAlign is an independent distributor of Enagic USA, Inc. and is not employed by or acting on behalf of Enagic USA, Inc. © 2026 Eau Co · Elevate. Align. Unlock.</p>
   </div>
 </footer>
+
+<!-- WELCOME POPUP -->
+<div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
+  <div class="wl-card">
+    <button class="wl-x" id="wlX" aria-label="Close">&times;</button>
+    <svg class="wl-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#E6F4F3"/><path d="M60 22c17 21 30 37 30 54a30 30 0 0 1-60 0c0-17 13-33 30-54z" fill="#50A19F"/><path d="M48 80a13 13 0 0 0 9 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M22 34l4 4M98 34l-4 4M60 6v6M14 64h6M100 64h6" stroke="#FDBB89" stroke-width="3" stroke-linecap="round"/></svg>
+    <h2 id="wlTitle">Celebrating you</h2>
+    <p>for looking further into your water. That's a beautiful act of care for yourself.</p>
+    <p>Take your time going through everything. There's no rush and nothing to memorize.</p>
+    <div class="wl-btns">
+      <button class="btn btn-main" id="wlGo">Start exploring</button>
+      <button class="btn btn-ghost" data-save="saveHow1">Bookmark this page so you can come back</button>
+    </div>
+    <div class="save-how" id="saveHow1"></div>
+  </div>
+</div>
+
+<script>
+/* ===== Add videos or your full doc later: paste links here and they appear automatically ===== */
+var VIDEOS = { c1:'', c2:'', c3:'', c4:'', c5:'', c6:'', c7:'', end:'' }; // Vimeo or YouTube links
+var DOC_URL = ''; // link to your full guide doc
+
+(function(){
+  function $(id){return document.getElementById(id)}
+  function pick(group,btn){group.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')})}
+  var I=function(n){return '<svg class="ico"><use href="#i-'+n+'"/></svg>'};
+
+  /* welcome popup, first visit only */
+  var wl=$('wl');
+  function closeWl(){wl.classList.remove('show');try{localStorage.setItem('h2eau_welcomed','1')}catch(e){}}
+  var seen=null;try{seen=localStorage.getItem('h2eau_welcomed')}catch(e){}
+  if(!seen&&!location.hash){setTimeout(function(){wl.classList.add('show')},700)}
+  $('wlX').onclick=closeWl;
+  $('wlGo').onclick=function(){closeWl();$('c1').scrollIntoView({behavior:'smooth'})};
+  wl.addEventListener('click',function(e){if(e.target===wl)closeWl()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWl()});
+
+  /* 1 · body water drop */
+  var bc=$('bodyChips'),fill=$('dropFill');
+  bc.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pick(bc,b);
+    var p=+b.dataset.p,h=144*p/100+4;fill.setAttribute('y',150-h);fill.setAttribute('height',h);
+    $('dropPct').textContent='~'+p+'%';$('dropLbl').textContent=b.dataset.t+' about '+p+'% water';});
+  $('zipForm').addEventListener('submit',function(e){e.preventDefault();var z=$('zip').value.trim();
+    if(/^\d{5}$/.test(z))window.open('https://www.ewg.org/tapwater/search-results.php?zip5='+z+'&searchtype=zip','_blank','noopener');});
+
+  /* 2 · pillars */
+  document.querySelectorAll('.pillar').forEach(function(p){p.addEventListener('click',function(){p.setAttribute('aria-expanded',p.getAttribute('aria-expanded')==='true'?'false':'true')})});
+
+  /* 3 · free radical stepper */
+  var frT=['<b>Missing a piece.</b> Electrons like to travel in pairs. A free radical has lost one, so it\'s unstable and on the hunt for a replacement.',
+           '<b>It steals.</b> The free radical grabs an electron from a healthy molecule nearby, often part of a cell wall, a protein or DNA. Now it\'s settled.',
+           '<b>Chain reaction.</b> But the molecule that was robbed is now missing an electron, so it becomes a free radical too, and goes looking for its own replacement. One becomes many.'];
+  var frB=$('frBtns');
+  function fr(s){pick(frB,frB.querySelector('[data-s="'+s+'"]'));$('frText').innerHTML=frT[s];
+    $('stolen').style.opacity=s>=1?1:0;$('stolen').style.transform=s>=1?'translateX(-92px)':'none';
+    $('sTaken').style.opacity=s>=1?0:1;$('gap').style.opacity=s>=1?0:1;
+    var bad=s===2;$('sRing').setAttribute('stroke',bad?'#FDBB89':'#B1E9E8');$('sRing').setAttribute('stroke-dasharray',bad?'5 5':'0');$('sCore').setAttribute('fill',bad?'#B5705A':'#50A19F');
+    $('rRing').setAttribute('stroke',s>=1?'#B1E9E8':'#FDBB89');$('rRing').setAttribute('stroke-dasharray',s>=1?'0':'5 5');$('rCore').setAttribute('fill',s>=1?'#50A19F':'#B5705A');
+    var L=$('frLabelL'),R=$('frLabelR');L.textContent=s>=1?'settled':'free radical';L.setAttribute('fill',s>=1?'#B1E9E8':'#FDBB89');
+    R.textContent=bad?'new free radical':(s===1?'robbed':'healthy molecule');R.setAttribute('fill',bad?'#FDBB89':'#B1E9E8');}
+  frB.addEventListener('click',function(e){var b=e.target.closest('button');if(b)fr(+b.dataset.s)});fr(0);
+
+  /* 4 · balance scale */
+  var load=0,help=0;
+  function scale(){var d=Math.max(-5,Math.min(5,load-help));$('beam').style.transform='rotate('+(-d*4)+'deg)';
+    var r=$('scaleRead'),t=$('scaleText');
+    if(load===0&&help===0){r.textContent='Balanced';t.textContent='Tap the things in your life on each side and watch the balance shift.';}
+    else if(d>0){r.textContent='Tipping toward oxidative stress';t.innerHTML='More free radicals than your antioxidants can handle. This is <b>oxidative stress</b>. Try adding some support on the other side.';}
+    else if(d<0){r.textContent='Well supported';t.innerHTML='Your antioxidant side is carrying the load. This is the balance your body is always working toward.';}
+    else{r.textContent='Holding steady';t.innerHTML='Even, for now. Life keeps adding to one side, which is why steady, daily support matters.';}}
+  [['loadChips',1],['helpChips',-1]].forEach(function(g){var el=$(g[0]);el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');if(g[1]>0)load+=on?1:-1;else help+=on?1:-1;scale();})});
+  scale();
+
+  /* 5 · hydrogen meets hydroxyl */
+  var hT=['A hydroxyl radical is one of the most reactive, damaging free radicals. Hydrogen is drifting nearby.',
+          '<b>They meet, and what\'s left is water.</b> Hydrogen gives the radical what it\'s missing, and the result is H₂O. That\'s it.'];
+  var hB=$('hBtns');
+  function hs(s){pick(hB,hB.querySelector('[data-s="'+s+'"]'));$('hText').innerHTML=hT[s];
+    $('h2mol').style.opacity=s?0:1;$('h2mol').style.transform=s?'translateX(110px)':'none';
+    $('ohmol').style.opacity=s?0:1;$('ohmol').style.transform=s?'translateX(-100px)':'none';
+    $('h2o').style.opacity=s?1:0;}
+  hB.addEventListener('click',function(e){var b=e.target.closest('button');if(b)hs(+b.dataset.s)});hs(0);
+
+  /* 6 · ORP meter */
+  var oc=$('orpChips');
+  oc.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pick(oc,b);var v=+b.dataset.v;
+    $('needle').style.transform='rotate('+(v/600*90)+'deg)';
+    $('orpRead').innerHTML='<small>Typical ORP</small>'+(v>0?'+':'')+v+' mV';$('orpText').textContent=b.dataset.t;});
+
+  /* 7 · electrolysis flow */
+  var fl=$('flow');
+  function flow(b){pick(fl,b);$('flowText').textContent=b.dataset.t;}
+  fl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)flow(b)});flow(fl.querySelector('button'));
+
+  /* 8 · compare options */
+  var OPTS=[
+    {k:'Tap',i:'glass',t:'Tap water',pro:['Inexpensive and always there','Treated and regulated for safety'],con:['Can carry chlorine and its byproducts','May contain PFAS, metals or microplastics depending on where you live','Usually a positive ORP'],c:'Cost: pennies a day. A good filter is the minimum upgrade.'},
+    {k:'Bottled',i:'bottle',t:'Bottled water',pro:['Convenient on the go','Often filtered'],con:['Many brands are filtered tap water','A 2024 Columbia University study found an average of about 240,000 plastic particles per liter','Plastic waste, and a cost that adds up every week','No dissolved hydrogen, and usually a positive ORP'],c:'Cost: commonly $1,200 to $2,400 a year for a household.'},
+    {k:'Filtered',i:'filter',t:'Pitcher filters and reverse osmosis',pro:['Removes many contaminants','Affordable to start','A great foundation for any home'],con:['No hydrogen, and ORP usually stays positive','Reverse osmosis strips out minerals too, so remineralizing helps','Ongoing filter changes'],c:'Cost: about $30 to $600 to start, plus filters.'},
+    {k:'H2 tablets',i:'tablet',t:'Hydrogen tablets',pro:['Real dissolved hydrogen','Portable and easy to try'],con:['You pay for every single glass, forever','Only as clean as the water you drop them in, so whatever is in your bottled or tap water comes along too','Hydrogen fades quickly, so you have to drink it right away'],c:'Cost: often about $1 a tablet. Two a day is roughly $730 a year per person.'},
+    {k:'Portable bottles',i:'portable',t:'Portable hydrogen bottles',pro:['Affordable to start','Take it anywhere'],con:['One small glass at a time','Quality varies a lot, and cheaper units without a membrane can carry byproducts','Batteries and parts wear out in a few years','No filtration, and no other water types'],c:'Cost: about $50 to $300 each, usually replaced every few years.'},
+    {k:'Other machines',i:'machine',t:'Other countertop ionizers',pro:['Hydrogen-rich water at home','Lower upfront price on some models'],con:['Quality varies widely: plate material, hydrogen output and lifespan','A high pH reading doesn\'t guarantee much dissolved hydrogen','Check the warranty, certifications and who services it'],c:'Cost: roughly $1,000 to $4,000 upfront.'},
+    {k:'Enagic K8',i:'shield',t:'Enagic Kangen K8 (what I use)',pro:['Filters first, then makes hydrogen-rich reduced water for the whole household','Several water types: drinking, cooking, beauty and cleaning','Eight platinum-coated titanium plates, built to last for many years','Made by a company certified to ISO 9001, 14001 and 13485'],con:['A bigger upfront investment (payment plans help)','Takes counter space','Filter changes once or twice a year'],c:'Cost: about $4,980 once, plus about $120 a year in filters. Ask me about current pricing and payment plans.'}
+  ];
+  var tabs=$('optTabs'),card=$('optCard');
+  OPTS.forEach(function(o,n){var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=o.k;b.onclick=function(){showOpt(n)};tabs.appendChild(b)});
+  function showOpt(n){var o=OPTS[n];tabs.querySelectorAll('.tab').forEach(function(t,i){t.setAttribute('aria-selected',i===n?'true':'false')});
+    card.innerHTML='<h3>'+I(o.i)+o.t+'</h3><div class="pc"><div class="pros"><h4>What\'s good</h4><ul>'+o.pro.map(function(x){return '<li>'+I('check')+'<span>'+x+'</span></li>'}).join('')+
+    '</ul></div><div class="cons"><h4>What to know</h4><ul>'+o.con.map(function(x){return '<li>'+I('minus')+'<span>'+x+'</span></li>'}).join('')+'</ul></div></div><p class="opt-cost">'+o.c+'</p>';}
+  showOpt(0);
+
+  /* cost calculator */
+  var K8=4980,FILT=120;
+  function money(v){return '$'+Math.round(v).toLocaleString('en-US')}
+  function calc(){var p=+$('ppl').value,y=+$('yrs').value;
+    $('pplV').textContent=p;$('yrsV').textContent=y;
+    var rows=[['Bottled water',1.25*365*p*y,'warm'],['H2 tablets',2*365*p*y,'warm'],['Portable bottles',150*p*Math.ceil(y/2),''],['Enagic K8',K8+FILT*y,'k8']];
+    var max=Math.max.apply(null,rows.map(function(r){return r[1]}));
+    $('bars').innerHTML=rows.map(function(r){return '<div class="bar-row"><span>'+r[0]+'</span><div class="bar-track"><div class="bar-fill '+r[2]+'" style="width:'+(r[1]/max*100)+'%"></div><span class="bar-val">'+money(r[1])+'</span></div></div>'}).join('');}
+  ['ppl','yrs'].forEach(function(id){$(id).addEventListener('input',calc)});calc();
+
+  /* progress rail + connect-the-pieces */
+  var ids=['c1','c2','c3','c4','c5','c6','c7','c8'],got={};
+  try{JSON.parse(localStorage.getItem('h2eau_pieces')||'[]').forEach(function(i){got[i]=1})}catch(e){}
+  var rail=$('rail'),links=rail.querySelectorAll('a');
+  function paint(here){links.forEach(function(a,n){var id=ids[n];a.classList.toggle('seen',!!got[id]);a.classList.toggle('here',id===here);
+      if(id===here){var w=rail.parentNode;w.scrollLeft=Math.max(0,a.offsetLeft-80)}});
+    var n=0;document.querySelectorAll('#chain .link').forEach(function(l){var on=!!got[l.dataset.c];l.classList.toggle('on',on);if(on)n++});
+    $('collected').textContent=n===8?'Every piece collected. You connected it all yourself.':n+' of 8 pieces collected so far. Visit any stop to light up the rest.';}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){got[e.target.id]=1;try{localStorage.setItem('h2eau_pieces',JSON.stringify(Object.keys(got)))}catch(x){}paint(e.target.id)}})},{rootMargin:'-40% 0px -55% 0px'});
+    ids.forEach(function(id){io.observe($(id))});}
+  else{ids.forEach(function(i){got[i]=1})}
+  paint('');
+
+  /* video slots + doc link */
+  function embed(u){var m;if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/))return 'https://player.vimeo.com/video/'+m[1]+(m[2]?'?h='+m[2]+'&':'?')+'autoplay=1&playsinline=1';
+    if(m=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/))return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&playsinline=1';return u;}
+  document.querySelectorAll('.vslot').forEach(function(s){var u=VIDEOS[s.dataset.video];if(!u)return;s.classList.add('on');
+    var b=document.createElement('button');b.className='vcover';b.innerHTML='<span class="play">'+I('play')+'</span>Tap to play';
+    b.onclick=function(){s.innerHTML='<iframe src="'+embed(u)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'};s.appendChild(b);});
+  if(DOC_URL){var d=$('docLink');d.style.display='block';d.innerHTML='Prefer to read it all in one place? <a style="color:var(--peach)" href="'+DOC_URL+'" target="_blank" rel="noopener">Open my full guide</a>.';}
+})();
+</script>
 </body>
 </html>

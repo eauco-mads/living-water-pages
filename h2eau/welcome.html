@@ -7,7 +7,7 @@
 <meta name="description" content="A quick hello from Maddie, one question, and the one video that fits where you are. Free water report, honest answers, no pressure.">
 <meta property="og:title" content="Welcome · H2Eau">
 <meta property="og:description" content="One question, one video, everything you need. From Maddie G.">
-<meta property="og:image" content="img/maddie-water.jpg">
+<meta property="og:image" content="img/logo.png">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
@@ -132,7 +132,7 @@
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-warm" type="submit">Reach out to me</button>
       </form>
-      <p class="thanks" id="thanks">Got it! I'll be in touch personally, usually within a day. 💧</p>
+      <p class="thanks" id="thanks">Got it! I'll be in touch personally, usually within a day.</p>
     </div>
   </div>
 </section>
@@ -143,7 +143,7 @@
     <div class="center"><p class="eyebrow">Free tools</p><h2>Know what's in your water.</h2></div>
     <div class="tools" style="margin-top:30px">
       <div class="tool">
-        <h3>🚰 Your free tap water report</h3>
+        <h3>Your free tap water report</h3>
         <p>Every city is different. Pop in your zip code to see what's been found in your local water, using the EWG Tap Water Database.</p>
         <form class="zip" id="zipForm">
           <input id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Zip code" aria-label="Zip code" required>
@@ -152,7 +152,7 @@
         <p class="small-note">Not sure how to read it? Send me a screenshot and I'll walk you through it.</p>
       </div>
       <div class="tool">
-        <h3>🏞️ Find a spring near you</h3>
+        <h3>Find a spring near you</h3>
         <p>Love the idea of spring water? FindASpring maps natural springs people have shared around the world.</p>
         <div class="btn-row" style="margin-top:14px"><a class="btn btn-ghost" href="https://www.findaspring.com/" target="_blank" rel="noopener">Find a spring</a></div>
         <p class="note"><b>Good to know:</b> springs aren't regulated or tested by anyone. Many pick up agricultural runoff, pesticides, heavy metals, bacteria and airborne pollutants on the way. If you collect spring water, test it before you drink it.</p>
@@ -185,7 +185,7 @@ var LACEY_URL = '';         // ← Lacey's water hub link
 
 var PATHS = {
   feel: {
-    icon:'🌱', label:'I want to feel better', sub:'Energy, gut, skin, recovery',
+    icon:'<svg class="eico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.125em"><path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 10c0-3.5 2.5-5.5 6.5-5.5 0 3.5-2.5 5.5-6.5 5.5z"/></svg>', label:'I want to feel better', sub:'Energy, gut, skin, recovery',
     title:'Start with the water inside you.',
     lead:'Your body is mostly water, so what you drink every day matters. This short clip shows what I mean.',
     video:{mp4:'media/live-blood-analysis.mp4'}, tall:true,
@@ -197,7 +197,7 @@ var PATHS = {
     ]
   },
   water: {
-    icon:'🚰', label:"I'm worried about what's in my water", sub:'Tap, bottled, filtered',
+    icon:'<svg class="eico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.125em"><path d="M12 3c3.5 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.6 6-11z"/></svg>', label:"I'm worried about what's in my water", sub:'Tap, bottled, filtered',
     title:'"Clean" isn\'t always clean.',
     lead:'Tap, bottled and filtered water are all different. Start with your free report below, then see what your options are.',
     video:null,
@@ -209,7 +209,7 @@ var PATHS = {
     ]
   },
   worth: {
-    icon:'💸', label:'Is it worth the investment?', sub:'Cost, value, options',
+    icon:'<svg class="eico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.125em"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14.5h3"/></svg>', label:'Is it worth the investment?', sub:'Cost, value, options',
     title:'Is it actually worth it?',
     lead:'Fair question. Here is an honest breakdown of what you are really paying for.',
     video:{youtube:'CYlzPpI62BI'},
@@ -221,7 +221,7 @@ var PATHS = {
     ]
   },
   home: {
-    icon:'🏡', label:'A healthier home & family', sub:'Less plastic, fewer chemicals',
+    icon:'<svg class="eico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.125em"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>', label:'A healthier home & family', sub:'Less plastic, fewer chemicals',
     title:'One small swap at a time.',
     lead:'It starts with what you drink, then cleaning, cooking and beauty. My free guide makes it simple, starting at $0.',
     video:null,
@@ -233,7 +233,7 @@ var PATHS = {
     ]
   },
   earn: {
-    icon:'✨', label:'Sharing it & extra income', sub:'For you or your business',
+    icon:'<svg class="eico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.125em"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>', label:'Sharing it & extra income', sub:'For you or your business',
     title:'Water + Wealth.',
     lead:'The full overview of how people share this water and build income around it. Watch, no pressure.',
     video:{vimeo:'https://player.vimeo.com/video/1026313911?h=8a7f288e73&badge=0&autopause=0'},
@@ -252,7 +252,7 @@ var chosen = '';
 function renderVideo(el, v, tall){
   el.classList.toggle('tall', !!tall);
   if(!v){
-    el.innerHTML = '<div class="soon"><img src="img/maddie-water.jpg" alt=""><b>My video on this is coming soon</b><span>For now, everything you need is right below.</span></div>';
+    el.innerHTML = '<div class="soon"><b>My video on this is coming soon</b><span>For now, everything you need is right below.</span></div>';
     return;
   }
   if(v.vimeo) el.innerHTML = '<iframe src="'+v.vimeo+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>';

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>H2Eau · Feel Good First</title>
-<meta name="description" content="Your body is mostly water. See what's in yours, what your water could be doing for you instead, and talk it through with someone who's been there. No pressure.">
+<meta name="description" content="You've been doing all the right things. If something still feels missing, it might be in your glass. Molecular hydrogen water, explained simply.">
 <meta property="og:title" content="H2Eau · Feel Good First">
-<meta property="og:description" content="Your body is mostly water. Is yours helping you, or quietly working against you?">
+<meta property="og:description" content="You've been doing all the right things. So why does something still feel missing?">
 <meta property="og:image" content="img/logo.png">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -16,10 +16,9 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="journey.css">
 <script src="learn/save.js" defer></script>
-<script src="bodymap.js" defer></script>
 <style>
   .hero{background:radial-gradient(120% 90% at 80% 10%,#0d7a77 0%,var(--teal) 40%,var(--deep) 100%);color:#fff;padding:70px 0 74px}
-  .hero h1{color:#fff;font-size:clamp(2.3rem,6vw,3.6rem)}
+  .hero h1{color:#fff;font-size:clamp(2.2rem,5.6vw,3.4rem)}
   .hero h1 em{color:var(--peach);font-style:italic}
   .hero .lead{color:rgba(255,255,255,.88)}
   .hero .eyebrow{color:var(--aqua)}
@@ -29,17 +28,22 @@
   .sec.alt{background:var(--paper)}
   .sec.mist{background:var(--mist)}
   .sec.deep{background:var(--deep);color:#fff}
-  .sec.deep h2,.sec.deep h3{color:#fff}
-  .sec.deep .lead{color:rgba(255,255,255,.82)}
-  .in-grid{display:grid;gap:14px;margin-top:28px}
-  @media(min-width:760px){.in-grid{grid-template-columns:repeat(4,1fr)}}
-  .in-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
-  .in-card .fi{font-size:26px;color:var(--clay);margin-bottom:8px}
-  .in-card h3{font-size:1.25rem}
-  .in-card p{font-size:.94rem;color:var(--muted);margin-top:6px}
-  .zipbox{margin-top:24px;background:var(--deep);color:#fff;border-radius:22px;padding:26px}
-  .zipbox h3{color:#fff}
-  .zipbox .src{color:rgba(255,255,255,.65)}
+  .sec.teal{background:#2A5856;color:#fff}
+  .sec.navy{background:#1F2540;color:#fff}
+  .sec.deep h2,.sec.deep h3,.sec.teal h2,.sec.navy h2{color:#fff}
+  .sec.deep .lead,.sec.teal .lead{color:rgba(255,255,255,.82)}
+  .sec.teal .eyebrow,.sec.navy .eyebrow,.sec.deep .eyebrow{color:var(--aqua)}
+
+  /* doing it all */
+  .doing{margin-top:24px}
+  .doing .chip{display:inline-flex;align-items:center;gap:8px;font-size:.95rem;padding:12px 17px;background:#fff}
+  .doing .chip .ico{opacity:0;width:0;transition:all .2s}
+  .doing .chip[aria-pressed=true] .ico{opacity:1;width:1em}
+  .doing-out{margin-top:22px;border-radius:20px;padding:22px 24px;background:var(--mist);min-height:96px;transition:background .3s}
+  .doing-out.lit{background:var(--deep);color:#fff}
+  .doing-out.lit b{color:var(--peach)}
+  .doing-out .btn{margin-top:14px}
+
   .vs{display:grid;gap:16px;margin-top:28px}
   @media(min-width:760px){.vs{grid-template-columns:1fr 1fr}}
   .vs div{border-radius:20px;padding:24px}
@@ -50,12 +54,50 @@
   .vs li .ico{flex:none;margin-top:4px}
   .vs .take .ico{color:var(--clay)}
   .vs .give .ico{color:var(--teal)}
-  .walk-card{display:flex;gap:18px;align-items:center;margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+  .film{display:none;margin-top:30px}
+  .film.on{display:block}
+  .film .frame{position:relative;padding-top:56.25%;border-radius:20px;overflow:hidden;background:#000}
+  .film iframe,.film video{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  /* putting it together */
+  .chain p.body{color:rgba(255,255,255,.82);font-size:1.08rem;line-height:1.8;margin-top:18px;max-width:760px}
+  .pq{margin:34px 0;max-width:860px;border-left:4px solid var(--peach);background:rgba(255,255,255,.06);border-radius:0 18px 18px 0;padding:26px 30px;font:italic 500 clamp(1.4rem,3.2vw,2rem)/1.4 var(--serif);color:#fff}
+  .six{display:grid;gap:16px;margin-top:34px}
+  @media(min-width:640px){.six{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.six{grid-template-columns:repeat(3,1fr)}}
+  .six>div{background:#fff;border-radius:20px;padding:28px 22px;text-align:center;color:var(--ink)}
+  .six .fi{font-size:34px;color:var(--teal);margin-bottom:10px}
+  .six h3{font:900 1.1rem var(--sans);color:var(--deep)}
+  .six p{font-size:.95rem;color:#5d8f8d;margin-top:8px}
+
+  .walk-card{display:flex;gap:18px;align-items:center;margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
   .walk-card:hover{transform:translateY(-2px);border-color:var(--sea)}
   .walk-card .fi{flex:none;width:50px;height:50px;border-radius:14px;background:var(--peach);color:var(--deep);display:flex;align-items:center;justify-content:center;font-size:26px}
   .walk-card b{display:block;font:600 1.3rem var(--serif);color:var(--deep)}
   .walk-card span span{color:var(--muted);font-size:.94rem}
   .walk-card .go{margin-left:auto;color:var(--teal);font-size:22px;flex:none}
+
+  .in-grid{display:grid;gap:14px;margin-top:28px}
+  @media(min-width:760px){.in-grid{grid-template-columns:repeat(4,1fr)}}
+  .in-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+  .in-card .fi{font-size:26px;color:var(--clay);margin-bottom:8px}
+  .in-card h3{font-size:1.25rem}
+  .in-card p{font-size:.94rem;color:var(--muted);margin-top:6px}
+  .zipbox{margin-top:24px;background:var(--deep);color:#fff;border-radius:22px;padding:26px}
+  .zipbox h3{color:#fff}
+  .zipbox .src{color:rgba(255,255,255,.65)}
+
+  /* what this means for you */
+  .means{display:grid;gap:16px;margin-top:30px;max-width:860px}
+  .means div{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:18px;padding:24px 26px}
+  .means .fi{flex:none;font-size:26px;color:var(--aqua);margin-top:2px}
+  .means div:first-child{border:1px solid rgba(253,187,137,.5)}
+  .means div:first-child .fi{color:var(--peach)}
+  .means h3{font:900 1.08rem var(--sans);color:#fff}
+  .means p{color:rgba(177,233,232,.82);margin-top:6px;font-size:.98rem}
+  .bigpic{margin-top:28px;max-width:860px;border:1px solid rgba(253,187,137,.45);background:rgba(253,187,137,.07);border-radius:18px;padding:22px 26px;color:rgba(177,233,232,.9)}
+  .bigpic b{color:var(--peach)}
+
   .ba{display:grid;gap:16px;margin-top:28px}
   @media(min-width:700px){.ba{grid-template-columns:1fr 1fr}}
   .ba figure{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:0}
@@ -95,6 +137,15 @@
     <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="7" cy="8" r="1.6"/><circle cx="15" cy="6" r="1.2"/><circle cx="12" cy="13" r="1.8"/><circle cx="18" cy="15" r="1.3"/><circle cx="7" cy="17" r="1.2"/></symbol>
     <symbol id="i-loop" viewBox="0 0 24 24"><path d="M8 7c-3 0-5 2.2-5 5s2 5 5 5c4 0 4-10 8-10 3 0 5 2.2 5 5s-2 5-5 5c-4 0-4-10-8-10z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-cell" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="13" cy="11" r="3"/><circle cx="7.5" cy="15" r=".9"/><circle cx="16.5" cy="16.5" r=".9"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.6 3-5.6 3.8-9.8 2.2 1.4 3.2 3.4 3.2 5.5 1-.6 1.7-1.7 1.9-3 2 1.8 4.1 4.2 4.1 7.3 0 3.6-2.6 6.2-6.5 6.2z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.6 6-11z"/><path d="M9.5 15.5a2.6 2.6 0 0 0 2.5 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 16v4M17 18h4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M4 17h16"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><path d="M12 6v3M5.6 9.6l2 2M18.4 9.6l-2 2M3 13.5h2.5M18.5 13.5H21"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 10c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z"/><path d="M7 21h10"/></symbol>
   </defs>
 </svg>
 
@@ -113,14 +164,14 @@
   </div>
 </header>
 
-<!-- 1 · HOOK -->
+<!-- 1 · HOOK: validate first -->
 <section class="hero">
   <div class="wrap narrow">
     <p class="eyebrow">Feel good first</p>
-    <h1>Your body is mostly water. <em>Is yours helping you?</em></h1>
-    <p class="lead">Most of us never think twice about what's in our glass. You're here, which means some part of you is curious. Let's look at it together, gently, in about three minutes.</p>
+    <h1>You've been doing all the right things. <em>So why does something still feel missing?</em></h1>
+    <p class="lead">The cleaner food. The supplements. The workouts, the sleep routine, the morning walks. You've put real care into your body, and that matters. But there's one thing you do every single day that almost nobody stops to look at.</p>
     <div class="btn-row">
-      <a class="btn btn-peach" href="#you">Show me <svg class="ico"><use href="#i-down"/></svg></a>
+      <a class="btn btn-peach" href="#doing">Show me what's missing <svg class="ico"><use href="#i-down"/></svg></a>
       <a class="btn btn-line" href="https://calendar.app.google/dQDghh8oNdiUKoUd8" target="_blank" rel="noopener">Just talk to me</a>
     </div>
     <div class="trust">
@@ -131,71 +182,82 @@
   </div>
 </section>
 
-<!-- 2 · YOU ARE WATER -->
-<section class="sec" id="you">
-  <div class="wrap">
-    <p class="eyebrow">Try it</p>
-    <h2>Hover over (or tap) any part of you.</h2>
-    <p class="lead">Watch the drop fill with how much of it is water.</p>
-    <div class="panel" style="margin-top:26px">
-      <div class="bodymap">
-        <svg class="figure" viewBox="0 0 220 420" role="img" aria-label="A body outline with organs you can hover or tap">
-          <g>
-            <rect class="skin" data-part="skin" x="40" y="96" width="18" height="150" rx="9" transform="rotate(8 49 96)"/>
-            <rect class="skin" data-part="skin" x="162" y="96" width="18" height="150" rx="9" transform="rotate(-8 171 96)"/>
-            <rect class="skin" data-part="skin" x="74" y="222" width="32" height="186" rx="15"/>
-            <rect class="skin" data-part="skin" x="114" y="222" width="32" height="186" rx="15"/>
-            <path class="skin" data-part="skin" d="M66 94Q110 80 154 94L158 150Q152 196 150 238L70 238Q68 196 62 150Z"/>
-            <rect class="skin" data-part="skin" x="100" y="70" width="20" height="18" rx="4"/>
-            <circle class="skin" data-part="skin" cx="110" cy="44" r="31"/>
-          </g>
-          <line class="bone" data-part="bones" x1="84" y1="330" x2="84" y2="398"/>
-          <line class="bone" data-part="bones" x1="136" y1="330" x2="136" y2="398"/>
-          <ellipse class="org" data-part="muscles" cx="90" cy="282" rx="12" ry="32"/>
-          <ellipse class="org" data-part="muscles" cx="130" cy="282" rx="12" ry="32"/>
-          <ellipse class="org" data-part="brain" cx="110" cy="33" rx="22" ry="14"/>
-          <circle class="org" data-part="eyes" cx="99" cy="56" r="4.5"/>
-          <circle class="org" data-part="eyes" cx="121" cy="56" r="4.5"/>
-          <ellipse class="org" data-part="lungs" cx="89" cy="136" rx="13" ry="28"/>
-          <ellipse class="org" data-part="lungs" cx="131" cy="136" rx="13" ry="28"/>
-          <ellipse class="org" data-part="kidneys" cx="95" cy="206" rx="7" ry="12"/>
-          <ellipse class="org" data-part="kidneys" cx="125" cy="206" rx="7" ry="12"/>
-          <path class="hit" data-part="blood" d="M110 172V224M110 224Q96 234 96 300V396M110 224Q124 234 124 300V396M100 106Q68 108 58 140L44 236M120 106Q152 108 162 140L176 236"/>
-          <path class="vessel" data-part="blood" d="M110 172V224M110 224Q96 234 96 300V396M110 224Q124 234 124 300V396M100 106Q68 108 58 140L44 236M120 106Q152 108 162 140L176 236"/>
-          <path class="org" data-part="heart" d="M110 174C95 163 95 147 104 147C108 147 110 151 110 151C110 151 112 147 116 147C125 147 125 163 110 174Z"/>
-        </svg>
-        <div class="dropside">
-          <svg viewBox="0 0 120 150" aria-hidden="true">
-            <defs><clipPath id="dclip"><path d="M60 6c26 32 48 56 48 82a48 48 0 0 1-96 0c0-26 22-50 48-82z"/></clipPath></defs>
-            <path d="M60 6c26 32 48 56 48 82a48 48 0 0 1-96 0c0-26 22-50 48-82z" fill="#EEF8F7"/>
-            <g clip-path="url(#dclip)"><rect class="dropfill" x="0" y="6" width="120" height="130" fill="#50A19F"/></g>
-            <path d="M60 6c26 32 48 56 48 82a48 48 0 0 1-96 0c0-26 22-50 48-82z" fill="none" stroke="#066664" stroke-width="3"/>
-            <path d="M40 100a20 20 0 0 0 14 16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
-          </svg>
-          <p class="drop-pct" aria-live="polite">?</p>
-          <p class="drop-lbl">Which part is most water?</p>
-          <p class="drop-hint">Hover or tap to find out</p>
-        </div>
-        <div class="chips bodymap-chips" style="grid-column:1/-1">
-          <button class="chip" data-part="brain" aria-pressed="false">Brain</button>
-          <button class="chip" data-part="eyes" aria-pressed="false">Eyes</button>
-          <button class="chip" data-part="heart" aria-pressed="false">Heart</button>
-          <button class="chip" data-part="lungs" aria-pressed="false">Lungs</button>
-          <button class="chip" data-part="blood" aria-pressed="false">Blood</button>
-          <button class="chip" data-part="kidneys" aria-pressed="false">Kidneys</button>
-          <button class="chip" data-part="muscles" aria-pressed="false">Muscles</button>
-          <button class="chip" data-part="skin" aria-pressed="false">Skin</button>
-          <button class="chip" data-part="bones" aria-pressed="false">Bones</button>
-        </div>
-        <p class="src" style="grid-column:1/-1">Approximate water content. Sources: USGS Water Science School, from Mitchell et al., Journal of Biological Chemistry, 1945; blood plasma and eye figures from standard physiology references.</p>
-      </div>
+<!-- 2 · YOU'RE DOING SO MUCH RIGHT -->
+<section class="sec" id="doing">
+  <div class="wrap narrow">
+    <p class="eyebrow">Be honest with yourself</p>
+    <h2>Tap everything you're already doing.</h2>
+    <div class="chips doing" id="doingChips">
+      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Eating cleaner</button>
+      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Taking supplements</button>
+      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Moving my body</button>
+      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Protecting my sleep</button>
+      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Getting outside</button>
+      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Working on my stress</button>
+      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Swapping out toxic products</button>
+      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Drinking more water</button>
     </div>
-    <p class="lead" style="margin-top:26px">Water is the thing you put into your body most, every single day. It carries nutrients into your cells and carries waste back out. <b>So the kind of water you drink matters more than most people realize.</b></p>
+    <div class="doing-out" id="doingOut">Tap the ones that are true for you.</div>
   </div>
 </section>
 
-<!-- 3 · WHAT'S IN YOURS -->
-<section class="sec alt" id="whats-in">
+<!-- 3 · THE MISSING PIECE -->
+<section class="sec alt" id="missing">
+  <div class="wrap">
+    <p class="eyebrow">The missing piece</p>
+    <h2>It's in your glass.</h2>
+    <p class="lead">You drink water all day long. It's the thing you put into your body most. But most water only hydrates you. It doesn't help with the daily wear and tear your cells are under, and some of it quietly adds to it.</p>
+    <div class="vs">
+      <div class="take">
+        <h3>Most tap and bottled water</h3>
+        <ul>
+          <li><svg class="ico"><use href="#i-minus"/></svg><span>Leans toward taking electrons (a positive ORP)</span></li>
+          <li><svg class="ico"><use href="#i-minus"/></svg><span>Can carry chlorine, metals, "forever chemicals" or plastic</span></li>
+          <li><svg class="ico"><use href="#i-minus"/></svg><span>Hydrates you, and that's where it stops</span></li>
+        </ul>
+      </div>
+      <div class="give">
+        <h3>Fresh molecular hydrogen water</h3>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Filtered clean first</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Leans toward giving electrons (a negative ORP)</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Carries molecular hydrogen, the smallest antioxidant there is, which research suggests calms the most harmful free radicals</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:26px">That's why so many people who are already "doing everything right" feel the difference. <b>It's not one more thing to add to your routine. It's upgrading the thing you already do most.</b></p>
+    <!-- WATER FILM: paste the link in FILM_URL at the bottom of this page and it appears here -->
+    <div class="film" id="film"><div class="frame" id="filmFrame"></div></div>
+  </div>
+</section>
+
+<!-- 4 · PUTTING IT ALL TOGETHER -->
+<section class="sec teal chain">
+  <div class="wrap">
+    <p class="eyebrow">Putting it all together</p>
+    <h2>Once you see it, <em style="color:var(--peach)">you can't unsee it.</em></h2>
+    <p class="body">You are about 37 trillion cells. Each one runs on energy made by tiny power plants called mitochondria, in a process that needs clean water, enough minerals and protection from too much oxidative stress. The water inside your cells shapes how well that works, and the water you drink shapes the water inside your cells.</p>
+    <div class="pq">"The body remembers water. It was made in it. Every system in you leans toward it, orients around it, depends on it more than any other substance on earth."</div>
+    <p class="body">When your water carries disinfection byproducts, metals and microplastics, those add to the load your cells have to manage. When it's filtered and then electrolyzed so it carries dissolved molecular hydrogen, it brings the smallest antioxidant there is, small enough to reach places bigger antioxidants struggle to get to. Research suggests it also supports your body's own antioxidant defenses rather than replacing them.</p>
+    <p class="body">This isn't magic. It's chemistry, explored in over 1,000 peer-reviewed studies.</p>
+    <div class="six">
+      <div><div class="fi"><svg class="ico"><use href="#i-cell"/></svg></div><h3>The Cell</h3><p>37 trillion living systems, each depending on water for every function, every reaction, every repair.</p></div>
+      <div><div class="fi"><svg class="ico"><use href="#i-wave"/></svg></div><h3>Water Inside</h3><p>Tiny water channels in each cell wall manage hydration. The quality of your water affects how well they work.</p></div>
+      <div><div class="fi"><svg class="ico"><use href="#i-bolt"/></svg></div><h3>Energy Production</h3><p>Your energy is made in the mitochondria, in a watery environment, through a process that creates both power and free radicals.</p></div>
+      <div><div class="fi"><svg class="ico"><use href="#i-flame"/></svg></div><h3>Oxidative Stress</h3><p>When free radicals outnumber your defenses, they can damage mitochondria, DNA and cell walls.</p></div>
+      <div><div class="fi"><svg class="ico"><use href="#i-drop"/></svg></div><h3>H₂ Water</h3><p>The smallest molecule. Selectively calms the most damaging free radicals, right where they're made.</p></div>
+      <div><div class="fi"><svg class="ico"><use href="#i-spark"/></svg></div><h3>EZ Water</h3><p>Researchers describe an ordered, negatively charged "fourth phase" of water inside healthy cells.</p></div>
+    </div>
+    <a class="walk-card" href="learn/walk.html">
+      <span class="fi"><svg class="ico"><use href="#i-book"/></svg></span>
+      <span><b>Want to see it play out?</b><span>Take the 10-minute guided walk. Tap, play and connect the pieces yourself.</span></span>
+      <svg class="ico go"><use href="#i-arrow"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- 5 · WHAT'S IN YOURS -->
+<section class="sec" id="whats-in">
   <div class="wrap">
     <p class="eyebrow">What's in yours</p>
     <h2>Water isn't just water.</h2>
@@ -217,39 +279,7 @@
   </div>
 </section>
 
-<!-- 4 · SIMPLE MECHANISM -->
-<section class="sec">
-  <div class="wrap">
-    <p class="eyebrow">The simple version</p>
-    <h2>Some water takes. <em class="soft">Some water gives.</em></h2>
-    <p class="lead">Every day your body deals with free radicals, unstable molecules that steal from your cells. Stress, poor sleep, processed food and pollution all add more. Your water can either add to that load, or help lighten it.</p>
-    <div class="vs">
-      <div class="take">
-        <h3>Most tap and bottled water</h3>
-        <ul>
-          <li><svg class="ico"><use href="#i-minus"/></svg><span>Leans toward taking (a positive ORP reading)</span></li>
-          <li><svg class="ico"><use href="#i-minus"/></svg><span>Can carry chemicals, metals or plastic</span></li>
-          <li><svg class="ico"><use href="#i-minus"/></svg><span>Hydrates you, but that's where it stops</span></li>
-        </ul>
-      </div>
-      <div class="give">
-        <h3>Fresh hydrogen-rich water</h3>
-        <ul>
-          <li><svg class="ico"><use href="#i-check"/></svg><span>Filtered clean first</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg><span>Leans toward giving (a negative ORP reading)</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg><span>Carries molecular hydrogen, a tiny antioxidant research suggests calms the most harmful free radicals</span></li>
-        </ul>
-      </div>
-    </div>
-    <a class="walk-card" href="learn/walk.html">
-      <span class="fi"><svg class="ico"><use href="#i-book"/></svg></span>
-      <span><b>Want to see how it works?</b><span>Take the 10-minute guided walk. Tap, play and connect the pieces yourself.</span></span>
-      <svg class="ico go"><use href="#i-arrow"/></svg>
-    </a>
-  </div>
-</section>
-
-<!-- 5 · PROOF -->
+<!-- 6 · PROOF -->
 <section class="sec mist">
   <div class="wrap">
     <p class="eyebrow">Live blood analysis · same person · 5 weeks apart</p>
@@ -264,7 +294,22 @@
   </div>
 </section>
 
-<!-- 6 · COST REFRAME -->
+<!-- 7 · WHAT THIS MEANS FOR YOU -->
+<section class="sec navy">
+  <div class="wrap">
+    <p class="eyebrow">So what does this mean for you</p>
+    <h2>You can't change your genetics. You can change the environment your cells live in.</h2>
+    <div class="means">
+      <div><span class="fi"><svg class="ico"><use href="#i-drop"/></svg></span><span><h3>Switch to water that supports your cells, not stresses them</h3><p>Most tap and bottled water has a positive ORP, so it leans toward taking electrons. Fresh hydrogen water has a negative ORP and carries molecular hydrogen to help calm the free radicals that wear on your mitochondria. This is the foundation.</p></span></div>
+      <div><span class="fi"><svg class="ico"><use href="#i-sun"/></svg></span><span><h3>Get morning sunlight</h3><p>Researchers like Dr. Gerald Pollack suggest the infrared light in sunlight helps build the structured water at your cell walls that supports cellular charge and energy. Ten minutes outside within an hour of waking. Free and irreplaceable.</p></span></div>
+      <div><span class="fi"><svg class="ico"><use href="#i-leaf"/></svg></span><span><h3>Lighten your daily load before adding anything</h3><p>PFAS in tap water, pesticides on conventional food, microplastics from plastic containers, chlorine in your shower. They all add to what your cells have to manage. Remove inputs before adding supplements. The foundation clears the way.</p></span></div>
+      <div><span class="fi"><svg class="ico"><use href="#i-sprout"/></svg></span><span><h3>Ground yourself, literally</h3><p>Bare feet on grass, soil or sand. Earthing research suggests direct contact with the earth transfers electrons into your body and supports the natural negative charge at your cell walls. Young research, and a beautiful free habit.</p></span></div>
+    </div>
+    <div class="bigpic"><b>The big picture:</b> everything here comes back to one question. What environment are your cells living in? Clean the environment, lighten the oxidative load, give them the right inputs, and let your cells do what they already know how to do.</div>
+  </div>
+</section>
+
+<!-- 8 · COST REFRAME -->
 <section class="sec">
   <div class="wrap">
     <p class="eyebrow">A quick reality check</p>
@@ -288,26 +333,28 @@
   </div>
 </section>
 
-<!-- 7 · OBJECTIONS -->
+<!-- 9 · OBJECTIONS -->
 <section class="sec alt" id="questions">
   <div class="wrap narrow">
-    <p class="eyebrow">Real questions</p>
+    <p class="eyebrow">Common questions</p>
     <h2>The things people usually wonder.</h2>
     <div class="acc" style="margin-top:22px">
-      <details><summary>Won't my stomach acid just cancel it out? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>It's a great question. The benefit researchers focus on isn't about pH. It's the dissolved molecular hydrogen, a gas that isn't neutralized by stomach acid. It's small enough to pass through the stomach wall and travel through the body.</p></div></details>
-      <details><summary>Isn't this just alkaline water? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>No. Many "alkaline" waters just have minerals added to raise the pH. What makes this water different is that it's filtered, then made with electricity right in your kitchen, so it carries fresh molecular hydrogen and leans toward giving (a negative ORP). A high pH alone doesn't do that.</p></div></details>
+      <details><summary>Is it the pH that makes it work? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>No, and this is one of the biggest misunderstandings out there. When this water first came to the West, it got marketed as "alkaline water," which describes a side effect of the process. What researchers actually focus on is the dissolved molecular hydrogen (H₂), not the pH number.</p><p>That's also why stomach acid isn't a problem: your stomach evens out pH just like it does when you eat a lemon, but H₂ is a gas that's absorbed on its own. Water with a high pH and no hydrogen hasn't shown the same effects in research.</p></div></details>
+      <details><summary>Isn't this just like the alkaline water at the store? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>No. Bottled alkaline brands usually raise the pH with added minerals or electrolytes, and they typically contain little to no dissolved hydrogen. Fresh electrolyzed water is made in your kitchen and carries the hydrogen. The pH number isn't the mechanism. The H₂ is.</p></div></details>
+      <details><summary>How much hydrogen is actually in it? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>Studies commonly use about 0.5 to 1.6 parts per million of dissolved H₂, and quality ionizers produce water in that range. It depends on your source water, the settings, and how fresh it is. Hydrogen is a gas and slowly escapes, which is why drinking it fresh from the machine is best.</p></div></details>
+      <details><summary>Can't I just use hydrogen tablets? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>Tablets are a real option, especially for travel. The trade-offs: you pay for every glass, they don't clean the water you drop them in, and the hydrogen fades fast. For everyday drinking for a whole household, a quality ionizer with good filtration is usually the most consistent and cost-effective over time.</p></div></details>
+      <details><summary>How long before I notice something? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>It's different for everyone. Some people notice changes in energy and clarity in the first few weeks. Others notice recovery, sleep or how they feel overall over one to two months. Research trials have measured changes in oxidative stress markers over 4 to 12 weeks of consistent use. The honest answer: you're building a foundation, not chasing a miracle.</p></div></details>
       <details><summary>What does it cost? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>It's an investment, and it replaces years of bottled water, filters and tablets for your whole home. Every situation is different, so I'd love to talk it through with you. Let's chat about zero down if that's something you're looking for, or I'll help you with different financing options.</p></div></details>
-      <details><summary>Do I have to change my whole routine? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>Not at all. You're already drinking water. This just changes what's in the glass. Start there, notice how you feel, and let everything else come in its own time.</p></div></details>
-      <details><summary>Is this a sales call? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>It's a conversation. I'll answer your questions honestly, and if it isn't the right fit for you right now, that's completely okay. You'll leave knowing more about your water either way.</p></div></details>
+      <details><summary>Is the call a sales pitch? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>It's a conversation. I'll answer your questions honestly, and if it isn't the right fit for you right now, that's completely okay. You'll leave knowing more about your water either way.</p></div></details>
     </div>
   </div>
 </section>
 
-<!-- 8 · ONE CLEAR NEXT STEP -->
+<!-- 10 · ONE CLEAR NEXT STEP -->
 <section class="sec deep">
   <div class="wrap final">
-    <p class="eyebrow" style="color:var(--aqua)">Your next step</p>
-    <h2>Let's talk about your water.</h2>
+    <p class="eyebrow">Your next step</p>
+    <h2>You've done so much for your body already. Let's look at your water.</h2>
     <p class="lead" style="max-width:620px;margin:12px auto 0">A relaxed, free 30-minute call. Bring your questions, your zip code results, your doubts. No pressure, no script.</p>
     <div class="btn-row">
       <a class="btn btn-peach" href="https://calendar.app.google/dQDghh8oNdiUKoUd8" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Book a free call</a>
@@ -349,6 +396,9 @@
 </div>
 
 <script>
+/* ===== When the water film is ready, paste its link here (YouTube, Vimeo, or an .mp4) ===== */
+var FILM_URL = '';
+
 (function(){
   function $(id){return document.getElementById(id)}
   /* welcome popup, first visit only */
@@ -357,15 +407,33 @@
   var seen=null;try{seen=localStorage.getItem('h2eau_welcomed')}catch(e){}
   if(!seen&&!location.hash){setTimeout(function(){wl.classList.add('show')},700)}
   $('wlX').onclick=closeWl;
-  $('wlGo').onclick=function(){closeWl();$('you').scrollIntoView({behavior:'smooth'})};
+  $('wlGo').onclick=function(){closeWl();$('doing').scrollIntoView({behavior:'smooth'})};
   wl.addEventListener('click',function(e){if(e.target===wl)closeWl()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWl()});
+
+  /* doing all the right things */
+  var dc=$('doingChips'),out=$('doingOut');
+  dc.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+    var n=dc.querySelectorAll('[aria-pressed=true]').length;
+    if(!n){out.classList.remove('lit');out.textContent='Tap the ones that are true for you.';return;}
+    out.classList.add('lit');
+    out.innerHTML='<b>'+n+' of 8.</b> '+(n>=4?'That\'s real commitment, and it deserves to be celebrated.':'Every one of those counts. You\'re already showing up for yourself.')+
+      ' And yet the thing you do most often, every single day, is drink water. If your water is only hydrating you, that\'s the piece most people miss.'+
+      '<br><a class="btn btn-peach" href="#missing">Show me the missing piece</a>';});
+
+  /* water film slot (hidden until FILM_URL is set) */
+  if(FILM_URL){var u=FILM_URL,h;var yt=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/),vm=u.match(/vimeo\.com\/(\d+)/);
+    if(yt)h='<iframe src="https://www.youtube.com/embed/'+yt[1]+'" allow="fullscreen; picture-in-picture" allowfullscreen title="Water film"></iframe>';
+    else if(vm)h='<iframe src="https://player.vimeo.com/video/'+vm[1]+'" allow="fullscreen; picture-in-picture" allowfullscreen title="Water film"></iframe>';
+    else h='<video controls preload="metadata" playsinline src="'+u+'"></video>';
+    $('filmFrame').innerHTML=h;$('film').classList.add('on');}
 
   /* zip lookup */
   $('zipForm').addEventListener('submit',function(e){e.preventDefault();var z=$('zip').value.trim();
     if(/^\d{5}$/.test(z))window.open('https://www.ewg.org/tapwater/search-results.php?zip5='+z+'&searchtype=zip','_blank','noopener');});
 
-  /* bottled water spend */
+  /* water spend */
   function m(v){return '$'+Math.round(v).toLocaleString('en-US')}
   function spend(){var p=+$('pp').value,w=+$('bw').value,yr=p*w*52;
     $('ppV').textContent=p;$('bwV').textContent='$'+w;$('spendYr').textContent=m(yr);

@@ -655,7 +655,7 @@
         <div><label for="yrs">Years <b id="yrsV">10</b></label><input type="range" id="yrs" min="1" max="20" value="10"></div>
       </div>
       <div class="bars" id="bars"></div>
-      <p class="assume">Estimates, not quotes. Bottled: about $1.25 per person per day. Hydrogen tablets: two a day per person at about $1 each, not counting the water you dissolve them in. Portable hydrogen bottles: about $150 each, replaced every two years. Enagic K8: about $4,980 once, plus about $120 a year in filters for the whole home. Payment plans are available, so ask me about current pricing.</p>
+      <p class="assume">Estimates, not quotes. Bottled: about $1.25 per person per day. Hydrogen tablets: two a day per person at about $1 each, not counting the water you dissolve them in. Portable hydrogen bottles: about $150 each, replaced every two years. Enagic K8: $5,890 (before shipping and tax), plus about $120 a year in filters for the whole home. Payment plans start as low as $205 a month.</p>
     </div>
     <div class="piece"><div class="pi"><svg class="ico"><use href="#i-puzzle"/></svg></div><div><small>Piece 8 of 8</small><p>Every option has trade-offs. The right one is the one that fits your life, your budget and what you want your water to do.</p></div></div>
   </div>
@@ -722,7 +722,7 @@
         <a href="mailto:maddie@elevatealign.com">Email</a>
       </div>
     </div>
-    <p class="disclaim">These statements have not been evaluated by the FDA. Products and information on this site are not intended to diagnose, treat, cure, or prevent any disease. This site is for education only and isn't medical advice. Talk to your healthcare provider about your own health. Results and experiences are individual. ORP readings and costs shown are typical ranges and estimates.<br><br>Maddie Galloway / ElevateAlign is an independent distributor of Enagic USA, Inc. and is not employed by or acting on behalf of Enagic USA, Inc. © 2026 Eau Co · Elevate. Align. Unlock.</p>
+    <p class="disclaim">These statements have not been evaluated by the FDA. Products and information on this site are not intended to diagnose, treat, cure, or prevent any disease. This site is for education only and isn't medical advice. Talk to your healthcare provider about your own health. Results and experiences are individual. ORP readings and costs shown are typical ranges and estimates. Enagic pricing as of October 2026; prices can change.<br><br>Maddie Galloway / ElevateAlign is an independent distributor of Enagic USA, Inc. and is not employed by or acting on behalf of Enagic USA, Inc. © 2026 Eau Co · Elevate. Align. Unlock.</p>
   </div>
 </footer>
 
@@ -828,7 +828,7 @@ var DOC_URL = ''; // link to your full guide doc
     {k:'H2 tablets',i:'tablet',t:'Hydrogen tablets',pro:['Real dissolved hydrogen','Portable and easy to try'],con:['You pay for every single glass, forever','Only as clean as the water you drop them in, so whatever is in your bottled or tap water comes along too','Hydrogen fades quickly, so you have to drink it right away'],c:'Cost: often about $1 a tablet. Two a day is roughly $730 a year per person.'},
     {k:'Portable bottles',i:'portable',t:'Portable hydrogen bottles',pro:['Affordable to start','Take it anywhere'],con:['One small glass at a time','Quality varies a lot, and cheaper units without a membrane can carry byproducts','Batteries and parts wear out in a few years','No filtration, and no other water types'],c:'Cost: about $50 to $300 each, usually replaced every few years.'},
     {k:'Other machines',i:'machine',t:'Other countertop ionizers',pro:['Hydrogen-rich water at home','Lower upfront price on some models'],con:['Quality varies widely: plate material, hydrogen output and lifespan','A high pH reading doesn\'t guarantee much dissolved hydrogen','Check the warranty, certifications and who services it'],c:'Cost: roughly $1,000 to $4,000 upfront.'},
-    {k:'Enagic K8',i:'shield',t:'Enagic Kangen K8 (what I use)',pro:['Filters first, then makes hydrogen-rich reduced water for the whole household','Several water types: drinking, cooking, beauty and cleaning','Eight platinum-coated titanium plates, built to last for many years','Made by a company certified to ISO 9001, 14001 and 13485'],con:['A bigger upfront investment (payment plans help)','Takes counter space','Filter changes once or twice a year'],c:'Cost: about $4,980 once, plus about $120 a year in filters. Ask me about current pricing and payment plans.'}
+    {k:'Enagic K8',i:'shield',t:'Enagic Kangen K8 (what I use)',pro:['Filters first, then makes hydrogen-rich reduced water for the whole household','Five water types, from drinking and cooking to beauty and cleaning','Eight platinum-coated titanium plates, built to last for many years','5-year warranty, from a company certified to ISO 9001, 14001 and 13485'],con:['A bigger upfront investment (payment plans help)','Takes counter space','Filter changes once or twice a year'],c:'Cost: $5,890, or as low as $205 a month on a 24-month plan ($970 deposit). Plus about $120 a year in filters. <a href="https://calendar.app.google/dQDghh8oNdiUKoUd8" target="_blank" rel="noopener">Ask me about plans</a>.'}
   ];
   var tabs=$('optTabs'),card=$('optCard');
   OPTS.forEach(function(o,n){var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=o.k;b.onclick=function(){showOpt(n)};tabs.appendChild(b)});
@@ -838,7 +838,7 @@ var DOC_URL = ''; // link to your full guide doc
   showOpt(0);
 
   /* cost calculator */
-  var K8=4980,FILT=120;
+  var K8=5890,FILT=120;
   function money(v){return '$'+Math.round(v).toLocaleString('en-US')}
   function calc(){var p=+$('ppl').value,y=+$('yrs').value;
     $('pplV').textContent=p;$('yrsV').textContent=y;

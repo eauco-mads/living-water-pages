@@ -3,383 +3,1239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>H2Eau · Feel Good First</title>
-<meta name="description" content="You've been doing all the right things. If something still feels missing, it might be in your glass. Molecular hydrogen water, explained simply.">
-<meta property="og:title" content="H2Eau · Feel Good First">
-<meta property="og:description" content="You've been doing all the right things. So why does something still feel missing?">
-<meta property="og:image" content="img/logo.png">
+<title>Eau Co Hub · Your water is the one thing affecting everything</title>
+<meta name="description" content="Fatigue, inflammation, brain fog, skin issues: what if the water you drink every day was quietly working against you? Free tools, the science, and a real person to talk to.">
+<meta property="og:title" content="Eau Co Hub · Your water is the one thing affecting everything">
+<meta property="og:description" content="Fatigue, inflammation, brain fog, skin issues: what if the water you drink every day was quietly working against you? Free tools, the science, and a real person to talk to.">
+<meta property="og:image" content="https://eauco-mads.github.io/living-water-pages/h2eau/img/logo.png">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#066664">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="journey.css">
-<script src="learn/save.js" defer></script>
+<link rel="stylesheet" href="icons.css">
 <style>
-  .hero{background:radial-gradient(120% 90% at 80% 10%,#0d7a77 0%,var(--teal) 40%,var(--deep) 100%);color:#fff;padding:70px 0 74px}
-  .hero h1{color:#fff;font-size:clamp(2.2rem,5.6vw,3.4rem)}
-  .hero h1 em{color:var(--peach);font-style:italic}
-  .hero .lead{color:rgba(255,255,255,.88)}
-  .hero .eyebrow{color:var(--aqua)}
-  .trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .trust span{display:inline-flex;align-items:center;gap:7px;background:rgba(177,233,232,.13);border:1px solid rgba(177,233,232,.25);color:var(--aqua);font-size:.82rem;font-weight:700;padding:8px 14px;border-radius:999px}
-  .sec{padding:76px 0}
-  .sec.alt{background:var(--paper)}
-  .sec.mist{background:var(--mist)}
-  .sec.deep{background:var(--deep);color:#fff}
-  .sec.teal{background:#2A5856;color:#fff}
-  .sec.navy{background:#1F2540;color:#fff}
-  .sec.deep h2,.sec.deep h3,.sec.teal h2,.sec.navy h2{color:#fff}
-  .sec.deep .lead,.sec.teal .lead{color:rgba(255,255,255,.82)}
-  .sec.teal .eyebrow,.sec.navy .eyebrow,.sec.deep .eyebrow{color:var(--aqua)}
+.ghl{font-family:'Lato',Helvetica,sans-serif;font-size:16px;line-height:normal;color:#1a3a3a;background:#fff}
+:where(.ghl) :is(h1,h2,h3,h4,h5,h6,p,a,section,nav,header,footer,main,details,summary,img,video,iframe,ul,ol,li,em,strong,b,button,input,select,textarea,label,blockquote,figure,figcaption,sup,sub,small,table,th,td,hr,span){all:revert;box-sizing:border-box}
+:where(.ghl) :is(img,video,iframe){max-width:100%}
+:where(.ghl) summary::after{content:none}
+:where(.ghl) *{box-sizing:border-box}
+.site-head .nav a{padding:9px 11px}
+</style><style>
+.wl{position:fixed;inset:0;z-index:100;background:rgba(11,59,58,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+.wl.show{display:flex;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.wl-card{background:var(--paper);border-radius:26px;max-width:430px;width:100%;padding:34px 28px 28px;text-align:center;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:pop .45s cubic-bezier(.3,1.4,.5,1);max-height:92vh;overflow:auto}
+@keyframes pop{from{transform:scale(.92) translateY(12px)}to{transform:none}}
+.wl-x{position:absolute;top:14px;right:14px;background:none;border:0;font-size:24px;color:var(--muted);cursor:pointer;width:38px;height:38px;border-radius:50%}
+.wl-x:hover{background:var(--mist)}
+.wl-art{width:86px;margin:0 auto 10px}
+.wl-card h2{font-size:1.9rem}
+.wl-card p{color:var(--muted);margin-top:10px}
+.wl-btns{display:grid;gap:10px;margin-top:22px}
+.wl-btns .btn{width:100%}
+.save-how{display:none;text-align:left;background:var(--mist);border-radius:14px;padding:14px 16px;font-size:.92rem;margin-top:12px;color:var(--ink)}
+.save-how.show{display:block}
 
-  /* doing it all */
-  .doing{margin-top:24px}
-  .doing .chip{display:inline-flex;align-items:center;gap:8px;font-size:.95rem;padding:12px 17px;background:#fff}
-  .doing .chip .ico{opacity:0;width:0;transition:all .2s}
-  .doing .chip[aria-pressed=true] .ico{opacity:1;width:1em}
-  .doing-out{margin-top:22px;border-radius:20px;padding:22px 24px;background:var(--mist);min-height:96px;transition:background .3s}
-  .doing-out.lit{background:var(--deep);color:#fff}
-  .doing-out.lit b{color:var(--peach)}
-  .doing-out .btn{margin-top:14px}
-
-  .vs{display:grid;gap:16px;margin-top:28px}
-  @media(min-width:760px){.vs{grid-template-columns:1fr 1fr}}
-  .vs div{border-radius:20px;padding:24px}
-  .vs .take{background:#FBEDE7;border:1px solid #F0CFC2}
-  .vs .give{background:var(--mist);border:1px solid #CDE7E5}
-  .vs ul{list-style:none;margin-top:12px;display:grid;gap:8px}
-  .vs li{display:flex;gap:9px;align-items:flex-start}
-  .vs li .ico{flex:none;margin-top:4px}
-  .vs .take .ico{color:var(--clay)}
-  .vs .give .ico{color:var(--teal)}
-  .film{display:none;margin-top:30px}
-  .film.on{display:block}
-  .film .frame{position:relative;padding-top:56.25%;border-radius:20px;overflow:hidden;background:#000}
-  .film iframe,.film video{position:absolute;inset:0;width:100%;height:100%;border:0}
-
-  /* putting it together */
-  .chain p.body{color:rgba(255,255,255,.82);font-size:1.08rem;line-height:1.8;margin-top:18px;max-width:760px}
-  .pq{margin:34px 0;max-width:860px;border-left:4px solid var(--peach);background:rgba(255,255,255,.06);border-radius:0 18px 18px 0;padding:26px 30px;font:italic 500 clamp(1.4rem,3.2vw,2rem)/1.4 var(--serif);color:#fff}
-  .six{display:grid;gap:16px;margin-top:34px}
-  @media(min-width:640px){.six{grid-template-columns:1fr 1fr}}
-  @media(min-width:960px){.six{grid-template-columns:repeat(3,1fr)}}
-  .six>div{background:#fff;border-radius:20px;padding:28px 22px;text-align:center;color:var(--ink)}
-  .six .fi{font-size:34px;color:var(--teal);margin-bottom:10px}
-  .six h3{font:900 1.1rem var(--sans);color:var(--deep)}
-  .six p{font-size:.95rem;color:#5d8f8d;margin-top:8px}
-
-  .walk-card{display:flex;gap:18px;align-items:center;margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
-  .walk-card:hover{transform:translateY(-2px);border-color:var(--sea)}
-  .walk-card .fi{flex:none;width:50px;height:50px;border-radius:14px;background:var(--peach);color:var(--deep);display:flex;align-items:center;justify-content:center;font-size:26px}
-  .walk-card b{display:block;font:600 1.3rem var(--serif);color:var(--deep)}
-  .walk-card span span{color:var(--muted);font-size:.94rem}
-  .walk-card .go{margin-left:auto;color:var(--teal);font-size:22px;flex:none}
-
-  .in-grid{display:grid;gap:14px;margin-top:28px}
-  @media(min-width:760px){.in-grid{grid-template-columns:repeat(4,1fr)}}
-  .in-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
-  .in-card .fi{font-size:26px;color:var(--clay);margin-bottom:8px}
-  .in-card h3{font-size:1.25rem}
-  .in-card p{font-size:.94rem;color:var(--muted);margin-top:6px}
-  .zipbox{margin-top:24px;background:var(--deep);color:#fff;border-radius:22px;padding:26px}
-  .zipbox h3{color:#fff}
-  .zipbox .src{color:rgba(255,255,255,.65)}
-
-  /* what this means for you */
-  .means{display:grid;gap:16px;margin-top:30px;max-width:860px}
-  .means div{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:18px;padding:24px 26px}
-  .means .fi{flex:none;font-size:26px;color:var(--aqua);margin-top:2px}
-  .means div:first-child{border:1px solid rgba(253,187,137,.5)}
-  .means div:first-child .fi{color:var(--peach)}
-  .means h3{font:900 1.08rem var(--sans);color:#fff}
-  .means p{color:rgba(177,233,232,.82);margin-top:6px;font-size:.98rem}
-  .bigpic{margin-top:28px;max-width:860px;border:1px solid rgba(253,187,137,.45);background:rgba(253,187,137,.07);border-radius:18px;padding:22px 26px;color:rgba(177,233,232,.9)}
-  .bigpic b{color:var(--peach)}
-
-  .ba{display:grid;gap:16px;margin-top:28px}
-  @media(min-width:700px){.ba{grid-template-columns:1fr 1fr}}
-  .ba figure{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:0}
-  .ba img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
-  .ba figcaption{padding:14px 16px;font-size:.94rem;color:var(--muted)}
-  .ba figcaption b{color:var(--deep)}
-  .spend{display:grid;gap:22px;align-items:center;margin-top:28px}
-  @media(min-width:800px){.spend{grid-template-columns:1fr 1fr}}
-  .spend label{font-weight:700;color:var(--deep);display:block;margin-top:14px}
-  .spend label b{color:var(--teal);font-size:1.15rem;margin-left:6px}
-  .spend input[type=range]{width:100%;accent-color:var(--teal);margin-top:8px}
-  .spend-out{text-align:center}
-  .spend-out .big{font:600 clamp(2.6rem,7vw,3.6rem) var(--serif);color:var(--teal);line-height:1}
-  .spend-out p{color:var(--muted);margin-top:8px}
-  .spend-out .math{font-size:.85rem;margin-top:10px}
-  .final{text-align:center}
-  .final .btn-row{justify-content:center}
-  .note{max-width:620px;margin:30px auto 0;font:500 clamp(1.3rem,3vw,1.7rem)/1.35 var(--serif);font-style:italic;color:var(--aqua)}
-  .note small{display:block;margin-top:10px;font:700 .8rem var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--peach)}
-  .sec.deep .btn-ghost{color:#fff;border-color:rgba(255,255,255,.5)}
-</style>
+</style><script src="learn/save.js" defer></script>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 1.5z"/><path d="M20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 1.5z"/></symbol>
-    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
-    <symbol id="i-metal" viewBox="0 0 24 24"><path d="M4 17l3-9h10l3 9z"/><path d="M8 13h8"/></symbol>
-    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="7" cy="8" r="1.6"/><circle cx="15" cy="6" r="1.2"/><circle cx="12" cy="13" r="1.8"/><circle cx="18" cy="15" r="1.3"/><circle cx="7" cy="17" r="1.2"/></symbol>
-    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M8 7c-3 0-5 2.2-5 5s2 5 5 5c4 0 4-10 8-10 3 0 5 2.2 5 5s-2 5-5 5c-4 0-4-10-8-10z"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
-    <symbol id="i-cell" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="13" cy="11" r="3"/><circle cx="7.5" cy="15" r=".9"/><circle cx="16.5" cy="16.5" r=".9"/></symbol>
-    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.6 3-5.6 3.8-9.8 2.2 1.4 3.2 3.4 3.2 5.5 1-.6 1.7-1.7 1.9-3 2 1.8 4.1 4.2 4.1 7.3 0 3.6-2.6 6.2-6.5 6.2z"/></symbol>
-    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.6 6-11z"/><path d="M9.5 15.5a2.6 2.6 0 0 0 2.5 2"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 16v4M17 18h4"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M4 17h16"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><path d="M12 6v3M5.6 9.6l2 2M18.4 9.6l-2 2M3 13.5h2.5M18.5 13.5H21"/></symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></symbol>
-    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 10c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z"/><path d="M7 21h10"/></symbol>
-  </defs>
-</svg>
-
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/logo.png" alt="">H2Eau</a>
     <button class="menu-btn" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
     <nav class="nav">
       <a href="index.html" aria-current="page">Start Here</a>
-      <a href="water.html">Your Water</a>
-      <a href="home.html">Healthier Home</a>
       <a href="learn/index.html">Learn</a>
+      <a href="uses/index.html">Uses</a>
+      <a href="calculator/index.html">Water Calculator</a>
+      <a href="whats-in-my-tap/index.html">What's In My Tap</a>
       <a href="business.html">For Business</a>
       <a href="earn.html">Earn With It</a>
     </nav>
   </div>
 </header>
+<div class="ghl">
+<!--
+=============================================================
+  EAU CO HUB — LANDING PAGE V5 (dropdown + pill subnav after stats + register split)
+  stopdrinkingacid.com
 
-<!-- 1 · HOOK: validate first -->
-<section class="hero">
-  <div class="wrap narrow">
-    <p class="eyebrow">Feel good first</p>
-    <h1>You've been doing all the right things. <em>So why does something still feel missing?</em></h1>
-    <p class="lead">The cleaner food. The supplements. The workouts, the sleep routine, the morning walks. You've put real care into your body, and that matters. But there's one thing you do every single day that almost nobody stops to look at.</p>
-    <div class="btn-row">
-      <a class="btn btn-peach" href="#doing">Show me what's missing <svg class="ico"><use href="#i-down"/></svg></a>
-      <a class="btn btn-line" href="https://calendar.app.google/dQDghh8oNdiUKoUd8" target="_blank" rel="noopener">Just talk to me</a>
-    </div>
-    <div class="trust">
-      <span><svg class="ico"><use href="#i-book"/></svg>1,000+ peer-reviewed studies</span>
-      <span><svg class="ico"><use href="#i-shield"/></svg>Listed as a medical device in Japan</span>
-      <span><svg class="ico"><use href="#i-check"/></svg>Recommended by 10,000+ practitioners</span>
-    </div>
-  </div>
-</section>
+  GHL: Delete ALL existing Custom HTML blocks on this page.
+  Paste as ONE single Custom HTML block. Nothing else.
+=============================================================
+-->
 
-<!-- 2 · YOU'RE DOING SO MUCH RIGHT -->
-<section class="sec" id="doing">
-  <div class="wrap narrow">
-    <p class="eyebrow">Be honest with yourself</p>
-    <h2>Tap everything you're already doing.</h2>
-    <div class="chips doing" id="doingChips">
-      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Eating cleaner</button>
-      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Taking supplements</button>
-      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Moving my body</button>
-      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Protecting my sleep</button>
-      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Getting outside</button>
-      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Working on my stress</button>
-      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Swapping out toxic products</button>
-      <button class="chip" aria-pressed="false"><svg class="ico"><use href="#i-check"/></svg>Drinking more water</button>
-    </div>
-    <div class="doing-out" id="doingOut">Tap the ones that are true for you.</div>
-  </div>
-</section>
+<!--
+=============================================================
+  EAU CO HUB — LANDING PAGE V4
+  stopdrinkingacid.com
 
-<!-- 3 · THE MISSING PIECE -->
-<section class="sec alt" id="missing">
-  <div class="wrap">
-    <p class="eyebrow">The missing piece</p>
-    <h2>It's in your glass.</h2>
-    <p class="lead">You drink water all day long. It's the thing you put into your body most. But most water only hydrates you. It doesn't help with the daily wear and tear your cells are under, and some of it quietly adds to it.</p>
-    <div class="vs">
-      <div class="take">
-        <h3>Most tap and bottled water</h3>
-        <ul>
-          <li><svg class="ico"><use href="#i-minus"/></svg><span>Leans toward taking electrons (a positive ORP)</span></li>
-          <li><svg class="ico"><use href="#i-minus"/></svg><span>Can carry chlorine, metals, "forever chemicals" or plastic</span></li>
-          <li><svg class="ico"><use href="#i-minus"/></svg><span>Hydrates you, and that's where it stops</span></li>
-        </ul>
+  GHL: Delete ALL existing Custom HTML blocks on this page.
+  Paste as ONE single Custom HTML block. Nothing else.
+=============================================================
+-->
+
+<!-- ══ SCRIPTS ══ -->
+<script>
+function openQuiz(){var m=document.getElementById('eauQuizModal');if(m){m.style.display='flex';document.body.style.overflow='hidden';}}
+function openHub(){var m=document.getElementById('eauHubModal');if(m){m.style.display='flex';document.body.style.overflow='hidden';}}
+function openBook(){var m=document.getElementById('eauBookModal');if(m){m.style.display='flex';document.body.style.overflow='hidden';}}
+function closeModal(id){var m=document.getElementById(id);if(m){m.style.display='none';document.body.style.overflow='';}}
+function toggleBranchMenu(){var d=document.getElementById('eauBranchDrop');var open=d.style.display==='block';d.style.display=open?'none':'block';}
+function toggleMobileMenu(){var m=document.getElementById('eauMobileMenu');var open=m.style.display==='block';m.style.display=open?'none':'block';document.getElementById('eauBurgerIcon').innerHTML=open?'&#9776;':'&times;';}
+document.addEventListener('click',function(e){
+  var d=document.getElementById('eauBranchDrop');var b=document.getElementById('eauBranchBtn');
+  if(d&&b&&!b.contains(e.target)&&!d.contains(e.target)){d.style.display='none';}
+});
+document.addEventListener('DOMContentLoaded',function(){
+  ['eauQuizModal','eauHubModal','eauBookModal','eauDocModal'].forEach(function(id){
+    var m=document.getElementById(id);
+    if(m)m.addEventListener('click',function(e){if(e.target===m){m.style.display='none';document.body.style.overflow='';}});
+  });
+});
+function toggleExpand(id,btn){
+  var el=document.getElementById(id);
+  var isOpen=el.style.maxHeight&&el.style.maxHeight!=='0px';
+  el.style.maxHeight=isOpen?'0px':el.scrollHeight+'px';
+  el.style.opacity=isOpen?'0':'1';
+  if(btn){
+    var arr=btn.querySelector('.eau-arrow');
+    var lbl=btn.querySelector('.eau-btn-label');
+    if(arr)arr.style.transform=isOpen?'rotate(45deg)':'rotate(225deg)';
+    if(lbl)lbl.textContent=isOpen?'Read more':'Show less';
+  }
+}
+</script>
+
+<!-- ══ GLOBAL STYLES ══ -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&display=swap');
+
+.eau-wrap*{box-sizing:border-box;}
+.eau-wrap{font-family:'Lato',Helvetica,sans-serif;color:#1a3a3a;line-height:1.6;}
+
+.eau-expand-body{max-height:0;opacity:0;overflow:hidden;transition:max-height 0.45s ease,opacity 0.35s ease;}
+
+.eau-branch-card{background:#fff;border:1.5px solid #cde8e8;border-radius:14px;padding:22px;text-decoration:none;display:block;transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;}
+.eau-branch-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(6,102,100,.13);border-color:#066664;}
+
+.eau-water-card{background:#fff;border:1.5px solid #e0f0f0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:box-shadow 0.2s;}
+.eau-water-card:hover{box-shadow:0 4px 20px rgba(6,102,100,.1);}
+
+.eau-btn-primary{display:inline-block;background:#FDBB89;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:15px;font-weight:700;padding:14px 28px;border-radius:100px;border:none;cursor:pointer;text-decoration:none;transition:transform 0.15s,box-shadow 0.15s;white-space:nowrap;}
+.eau-btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(253,187,137,.45);}
+
+.eau-btn-teal{display:inline-block;background:#066664;color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:100px;border:none;cursor:pointer;text-decoration:none;transition:transform 0.15s,box-shadow 0.15s;white-space:nowrap;}
+.eau-btn-teal:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(6,102,100,.3);}
+
+.eau-btn-outline{display:inline-block;background:transparent;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:13px;font-weight:700;padding:11px 22px;border-radius:100px;border:1.5px solid #b0dcdc;cursor:pointer;text-decoration:none;transition:background 0.15s,color 0.15s;white-space:nowrap;}
+.eau-btn-outline:hover{background:#066664;color:#fff;}
+
+.eau-expand-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:13px;font-weight:700;border:1.5px solid #b0dcdc;border-radius:100px;padding:8px 18px;cursor:pointer;transition:background 0.15s,color 0.15s;margin-top:10px;}
+.eau-expand-btn:hover{background:#066664;color:#fff;border-color:#066664;}
+.eau-expand-btn:hover .eau-arrow{border-color:#fff;}
+.eau-arrow{width:7px;height:7px;border-right:2px solid #066664;border-bottom:2px solid #066664;transform:rotate(45deg);transition:transform 0.3s;margin-bottom:1px;flex-shrink:0;}
+
+.eau-divider{width:36px;height:3px;background:#FDBB89;border-radius:2px;margin:0 0 24px;}
+
+.eau-two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+@media(max-width:720px){.eau-two-col{grid-template-columns:1fr;gap:28px;}}
+
+/* Jump bar */
+.eau-jump-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 20px;background:#044f4d;border-bottom:1px solid rgba(177,233,232,.15);}
+.eau-jump-pill{display:inline-block;background:rgba(177,233,232,.12);color:#B1E9E8;font-family:'Lato',Helvetica,sans-serif;font-size:11px;font-weight:700;padding:6px 14px;border-radius:100px;text-decoration:none;border:1px solid rgba(177,233,232,.2);transition:background 0.15s,color 0.15s;white-space:nowrap;cursor:pointer;}
+.eau-jump-pill:hover{background:rgba(177,233,232,.25);color:#fff;}
+
+@media(max-width:640px){
+  .eau-dl{display:none!important;}
+  #eauBurgerBtn{display:flex!important;}
+  .eau-jump-bar{gap:6px;}
+  .eau-jump-pill{font-size:10px;padding:5px 11px;}
+  .eau-btn-primary,.eau-btn-teal,.eau-btn-outline{white-space:normal!important;text-align:center;}
+  .eau-expand-btn{flex-wrap:wrap;max-width:100%;}
+}
+@media(min-width:641px){
+  .eau-dl{display:inline-block!important;}
+  #eauBurgerBtn{display:none!important;}
+  #eauMobileMenu{display:none!important;}
+}
+
+/* SVG icon sizing */
+.eau-branch-icon{width:44px;height:44px;margin-bottom:12px;display:block;}
+.eau-water-icon{width:40px;height:40px;margin-bottom:4px;display:block;}
+</style>
+
+<!-- ══ BOOK MODAL ══ -->
+<div id="eauBookModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(26,34,64,.93);z-index:99999;justify-content:center;align-items:flex-start;padding:20px;overflow-y:auto;flex-direction:column;box-sizing:border-box;">
+  <div style="width:100%;max-width:620px;margin:20px auto;background:#1a2240;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);">
+    <div style="background:#066664;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="line-height:1.2;">
+        <div style="color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:15px;font-weight:700;"><i class=ei-phone></i> Book a free call with Maddie</div>
+        <div style="color:rgba(177,233,232,.7);font-family:'Lato',Helvetica,sans-serif;font-size:11px;margin-top:2px;">Zero down &amp; financing questions welcome</div>
       </div>
-      <div class="give">
-        <h3>Fresh molecular hydrogen water</h3>
-        <ul>
-          <li><svg class="ico"><use href="#i-check"/></svg><span>Filtered clean first</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg><span>Leans toward giving electrons (a negative ORP)</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg><span>Carries molecular hydrogen, the smallest antioxidant there is, which research suggests calms the most harmful free radicals</span></li>
-        </ul>
-      </div>
+      <button onclick="closeModal('eauBookModal')" style="background:rgba(255,255,255,.18);border:none;color:#fff;font-size:22px;font-weight:700;width:36px;height:36px;border-radius:50%;cursor:pointer;line-height:1;flex-shrink:0;">×</button>
     </div>
-    <p class="lead" style="margin-top:26px">That's why so many people who are already "doing everything right" feel the difference. <b>It's not one more thing to add to your routine. It's upgrading the thing you already do most.</b></p>
-    <!-- WATER FILM: paste the link in FILM_URL at the bottom of this page and it appears here -->
-    <div class="film" id="film"><div class="frame" id="filmFrame"></div></div>
-  </div>
-</section>
-
-<!-- 4 · PUTTING IT ALL TOGETHER -->
-<section class="sec teal chain">
-  <div class="wrap">
-    <p class="eyebrow">Putting it all together</p>
-    <h2>Once you see it, <em style="color:var(--peach)">you can't unsee it.</em></h2>
-    <p class="body">You are about 37 trillion cells. Each one runs on energy made by tiny power plants called mitochondria, in a process that needs clean water, enough minerals and protection from too much oxidative stress. The water inside your cells shapes how well that works, and the water you drink shapes the water inside your cells.</p>
-    <div class="pq">"The body remembers water. It was made in it. Every system in you leans toward it, orients around it, depends on it more than any other substance on earth."</div>
-    <p class="body">When your water carries disinfection byproducts, metals and microplastics, those add to the load your cells have to manage. When it's filtered and then electrolyzed so it carries dissolved molecular hydrogen, it brings the smallest antioxidant there is, small enough to reach places bigger antioxidants struggle to get to. Research suggests it also supports your body's own antioxidant defenses rather than replacing them.</p>
-    <p class="body">This isn't magic. It's chemistry, explored in over 1,000 peer-reviewed studies.</p>
-    <div class="six">
-      <div><div class="fi"><svg class="ico"><use href="#i-cell"/></svg></div><h3>The Cell</h3><p>37 trillion living systems, each depending on water for every function, every reaction, every repair.</p></div>
-      <div><div class="fi"><svg class="ico"><use href="#i-wave"/></svg></div><h3>Water Inside</h3><p>Tiny water channels in each cell wall manage hydration. The quality of your water affects how well they work.</p></div>
-      <div><div class="fi"><svg class="ico"><use href="#i-bolt"/></svg></div><h3>Energy Production</h3><p>Your energy is made in the mitochondria, in a watery environment, through a process that creates both power and free radicals.</p></div>
-      <div><div class="fi"><svg class="ico"><use href="#i-flame"/></svg></div><h3>Oxidative Stress</h3><p>When free radicals outnumber your defenses, they can damage mitochondria, DNA and cell walls.</p></div>
-      <div><div class="fi"><svg class="ico"><use href="#i-drop"/></svg></div><h3>H₂ Water</h3><p>The smallest molecule. Selectively calms the most damaging free radicals, right where they're made.</p></div>
-      <div><div class="fi"><svg class="ico"><use href="#i-spark"/></svg></div><h3>EZ Water</h3><p>Researchers describe an ordered, negatively charged "fourth phase" of water inside healthy cells.</p></div>
-    </div>
-    <a class="walk-card" href="learn/walk.html">
-      <span class="fi"><svg class="ico"><use href="#i-book"/></svg></span>
-      <span><b>Want to see it play out?</b><span>Take the 10-minute guided walk. Tap, play and connect the pieces yourself.</span></span>
-      <svg class="ico go"><use href="#i-arrow"/></svg>
-    </a>
-  </div>
-</section>
-
-<!-- 5 · WHAT'S IN YOURS -->
-<section class="sec" id="whats-in">
-  <div class="wrap">
-    <p class="eyebrow">What's in yours</p>
-    <h2>Water isn't just water.</h2>
-    <p class="lead">Depending on where you live, everyday tap and bottled water can carry things you never signed up for. Legal limits are a floor, not a goal.</p>
-    <div class="in-grid">
-      <div class="in-card"><div class="fi"><svg class="ico"><use href="#i-flask"/></svg></div><h3>Chlorine</h3><p>Added to keep water safe on its way to you, along with the byproducts it can form.</p></div>
-      <div class="in-card"><div class="fi"><svg class="ico"><use href="#i-loop"/></svg></div><h3>"Forever chemicals"</h3><p>PFAS have been detected in tap water across much of the country.</p></div>
-      <div class="in-card"><div class="fi"><svg class="ico"><use href="#i-metal"/></svg></div><h3>Metals</h3><p>Traces of things like lead can come from old pipes, even when the source is clean.</p></div>
-      <div class="in-card"><div class="fi"><svg class="ico"><use href="#i-dots"/></svg></div><h3>Microplastics</h3><p>A 2024 study found about 240,000 plastic particles in an average liter of bottled water.</p></div>
-    </div>
-    <div class="zipbox">
-      <h3><svg class="ico"><use href="#i-pin"/></svg> Curious about your own tap water?</h3>
-      <form class="sub-form" id="zipForm">
-        <input id="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Your zip code" aria-label="Zip code" required>
-        <button class="btn btn-peach" type="submit">See what's in mine</button>
-      </form>
-      <p class="src">Opens the free EWG Tap Water Database in a new tab. Nothing is saved here.</p>
+    <div style="padding:6px 6px 16px;background:#1a2240;">
+      <p style="font-size:12px;text-align:center;color:rgba(177,233,232,.6);padding:10px 16px 4px;font-family:'Lato',Helvetica,sans-serif;margin:0;">Not sure if this fits your budget? That's exactly what this call is for. Let's chat about zero down if that's something you're looking for, or I'll help you with different financing options.</p>
+      <div style="text-align:center;padding:22px 16px 10px;font-family:'Lato',Helvetica,sans-serif;"><p style="color:rgba(255,255,255,.85);font-size:14px;line-height:1.6;margin:0 0 18px;">A relaxed, free 30-minute call. Pick any open time that works for you.</p><a href="https://calendar.app.google/dQDghh8oNdiUKoUd8" target="_blank" rel="noopener" class="eau-btn-primary" style="font-size:15px;">See open times →</a></div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- 6 · PROOF -->
-<section class="sec mist">
-  <div class="wrap">
-    <p class="eyebrow">Live blood analysis · same person · 5 weeks apart</p>
-    <h2>Seeing is believing.</h2>
-    <p class="lead">One of the women in our community had her blood looked at under a microscope before and after five weeks of drinking this water.</p>
-    <div class="ba">
-      <figure><img src="img/blood-before.jpg" alt="Live blood analysis before drinking hydrogen-rich water" loading="lazy"><figcaption><b>Before</b><br>Cells stacking and clumping together.</figcaption></figure>
-      <figure><img src="img/blood-after.jpg" alt="Live blood analysis after five weeks of hydrogen-rich water" loading="lazy"><figcaption><b>After 5 weeks</b><br>Cells round, separated and moving freely.</figcaption></figure>
-    </div>
-    <p class="src">One person's result, shared for education. Live blood analysis is not a diagnostic test, and your experience may be different.</p>
-    <div class="btn-row"><a class="btn btn-main" href="water.html#stories">Read real stories</a></div>
-  </div>
-</section>
-
-<!-- 7 · WHAT THIS MEANS FOR YOU -->
-<section class="sec navy">
-  <div class="wrap">
-    <p class="eyebrow">So what does this mean for you</p>
-    <h2>You can't change your genetics. You can change the environment your cells live in.</h2>
-    <div class="means">
-      <div><span class="fi"><svg class="ico"><use href="#i-drop"/></svg></span><span><h3>Switch to water that supports your cells, not stresses them</h3><p>Most tap and bottled water has a positive ORP, so it leans toward taking electrons. Fresh hydrogen water has a negative ORP and carries molecular hydrogen to help calm the free radicals that wear on your mitochondria. This is the foundation.</p></span></div>
-      <div><span class="fi"><svg class="ico"><use href="#i-sun"/></svg></span><span><h3>Get morning sunlight</h3><p>Researchers like Dr. Gerald Pollack suggest the infrared light in sunlight helps build the structured water at your cell walls that supports cellular charge and energy. Ten minutes outside within an hour of waking. Free and irreplaceable.</p></span></div>
-      <div><span class="fi"><svg class="ico"><use href="#i-leaf"/></svg></span><span><h3>Lighten your daily load before adding anything</h3><p>PFAS in tap water, pesticides on conventional food, microplastics from plastic containers, chlorine in your shower. They all add to what your cells have to manage. Remove inputs before adding supplements. The foundation clears the way.</p></span></div>
-      <div><span class="fi"><svg class="ico"><use href="#i-sprout"/></svg></span><span><h3>Ground yourself, literally</h3><p>Bare feet on grass, soil or sand. Earthing research suggests direct contact with the earth transfers electrons into your body and supports the natural negative charge at your cell walls. Young research, and a beautiful free habit.</p></span></div>
-    </div>
-    <div class="bigpic"><b>The big picture:</b> everything here comes back to one question. What environment are your cells living in? Clean the environment, lighten the oxidative load, give them the right inputs, and let your cells do what they already know how to do.</div>
-  </div>
-</section>
-
-<!-- 8 · COST REFRAME -->
-<section class="sec">
-  <div class="wrap">
-    <p class="eyebrow">A quick reality check</p>
-    <h2>You're already paying for water.</h2>
-    <p class="lead">The question isn't whether to spend on water. It's what kind of water you're getting for it.</p>
-    <div class="spend panel">
+<div id="eauFilmModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(26,34,64,.93);z-index:99999;justify-content:center;align-items:center;padding:20px;box-sizing:border-box;"><div style="width:100%;max-width:900px;"><div style="text-align:right;margin-bottom:8px;"><button onclick="closeFilm()" style="background:rgba(255,255,255,.18);border:none;color:#fff;font-size:22px;font-weight:700;width:36px;height:36px;border-radius:50%;cursor:pointer;line-height:1;">×</button></div><div id="filmFrame" style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000;"></div></div></div>
+<!-- ══ DOCUMENTARY MODAL ══ -->
+<div id="eauDocModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(26,34,64,.93);z-index:99999;justify-content:center;align-items:center;padding:20px;box-sizing:border-box;">
+  <div style="width:100%;max-width:480px;background:#1a2240;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);">
+    <div style="background:#066664;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;">
       <div>
-        <label for="pp">People in your home <b id="ppV">3</b></label>
-        <input type="range" id="pp" min="1" max="6" value="3">
-        <label for="bw">Spent on water each week, per person <b id="bwV">$9</b></label>
-        <input type="range" id="bw" min="2" max="25" value="9">
+        <div style="color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:15px;font-weight:700;"><i class=ei-film></i> Register for the documentary</div>
+        <div style="color:rgba(177,233,232,.7);font-family:'Lato',Helvetica,sans-serif;font-size:11px;margin-top:2px;">Get first access when it drops — completely free</div>
       </div>
-      <div class="spend-out">
-        <div class="big" id="spendYr">$1,404</div>
-        <p>a year on water that hydrates you, and that's it.</p>
-        <p class="math" id="spendMath"></p>
-        <p style="margin-top:14px;color:var(--deep);font-weight:700" id="spend10"></p>
-      </div>
+      <button onclick="closeModal('eauDocModal')" style="background:rgba(255,255,255,.18);border:none;color:#fff;font-size:22px;font-weight:700;width:36px;height:36px;border-radius:50%;cursor:pointer;line-height:1;flex-shrink:0;">×</button>
     </div>
-    <div class="btn-row" style="justify-content:center"><a class="btn btn-main" href="https://calendar.app.google/dQDghh8oNdiUKoUd8" target="_blank" rel="noopener">See what that could look like for you</a></div>
+    <div style="padding:20px 20px 24px;">
+      <p style="font-size:13px;color:rgba(177,233,232,.7);line-height:1.7;margin:0 0 16px;font-family:'Lato',Helvetica,sans-serif;">Maddie's full story, the science behind molecular hydrogen, and what changed everything — told in a way that actually makes sense. Enter your email and we will notify you the moment it goes live.</p>
+      <div style="padding:6px 16px 8px;"><form class="sub-form" data-interest="Water film / documentary" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" required placeholder="Your email" aria-label="Your email" autocomplete="email" style="flex:1;min-width:200px;padding:13px 16px;border:2px solid #cde8e8;border-radius:100px;font:15px Lato,Helvetica,sans-serif;color:#1a3a3a"><button type="submit" style="background:#FDBB89;color:#066664;border:none;border-radius:100px;padding:13px 24px;font:700 15px Lato,Helvetica,sans-serif;cursor:pointer">Notify me</button></form><p class="sub-done" style="display:none;margin:12px 0 0;font-weight:700;color:#B1E9E8;text-align:center">You're on the list. Thank you for being here.</p></div>
+      <p style="font-size:11px;text-align:center;color:rgba(177,233,232,.35);margin:10px 0 0;font-family:'Lato',Helvetica,sans-serif;">No spam ever · Unsubscribe any time · Your info goes to our hub only</p>
+    </div>
+  </div>
+</div>
+
+<div class="eau-wrap">
+
+<!-- ══════════════════════════════════
+  S1 — HERO
+══════════════════════════════════ -->
+<section style="background:linear-gradient(150deg,#1a2240 0%,#066664 100%);padding:80px 24px 72px;text-align:center;">
+  <div style="max-width:700px;margin:0 auto;">
+    <div style="margin-bottom:24px;">
+      <span style="display:inline-block;background:rgba(253,187,137,.15);color:#FDBB89;border:1.5px solid rgba(253,187,137,.45);font-size:11px;font-weight:700;padding:6px 20px;border-radius:100px;text-transform:uppercase;letter-spacing:.12em;">1,000+ peer-reviewed studies · 200+ disease models</span>
+    </div>
+    <h1 style="font-size:clamp(30px,5vw,44px);font-weight:900;color:#fff;line-height:1.2;max-width:660px;margin:0 auto 16px;">Your water is the one thing affecting everything <em style="color:#B1E9E8;font-style:italic;font-weight:300;">&amp; most people don't even realize.</em></h1>
+    <p style="font-size:16px;color:rgba(177,233,232,.85);max-width:540px;margin:0 auto 36px;line-height:1.85;">Fatigue, inflammation, brain fog, skin issues, hormonal chaos — the list can feel endless. But what if the water you drink every day was quietly working against you? Molecular hydrogen changes that from the inside out.</p>
+
+    <!-- Section nav bar -->
+    
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:14px;">
+      <a href="whats-in-my-tap/index.html" class="eau-btn-primary" style="font-size:16px;padding:16px 32px;">Find out what's in your water →</a>
+    </div>
+    <p style="font-size:12px;color:rgba(177,233,232,.4);margin:0 0 14px;">Free · by zip code · no email required</p>
+    <a href="learn/index.html" style="background:transparent;color:rgba(177,233,232,.65);font-family:'Lato',Helvetica,sans-serif;font-size:13px;font-weight:600;text-decoration:underline;padding:0;margin-bottom:52px;display:block;width:100%;text-align:center;">Ready to take the full dive? Learn how your cells work →</a>
+    <!-- Documentary — coming soon banner -->
+    <div style="max-width:480px;margin:0 auto;">
+      <div style="background:rgba(253,187,137,.08);border:1px solid rgba(253,187,137,.25);border-radius:12px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#FDBB89;flex-shrink:0;box-shadow:0 0 6px rgba(253,187,137,.6);animation:pulse 2s infinite;"></div>
+          <div>
+            <span style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FDBB89;display:block;margin-bottom:2px;"><span id="docKicker">Documentary — dropping soon</span></span>
+            <span style="font-size:13px;color:rgba(255,255,255,.8);font-weight:600;">Why I stopped drinking acid</span>
+          </div>
+        </div>
+        <button id="docBtn" onclick="docClick()" style="background:rgba(253,187,137,.15);color:#FDBB89;font-family:'Lato',Helvetica,sans-serif;font-size:12px;font-weight:700;padding:7px 16px;border-radius:100px;border:1px solid rgba(253,187,137,.35);cursor:pointer;white-space:nowrap;">Get notified →</button>
+      </div>
+      <style>@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}</style>
+    </div>
   </div>
 </section>
 
-<!-- 9 · OBJECTIONS -->
-<section class="sec alt" id="questions">
-  <div class="wrap narrow">
-    <p class="eyebrow">Common questions</p>
-    <h2>The things people usually wonder.</h2>
-    <div class="acc" style="margin-top:22px">
-      <details><summary>Is it the pH that makes it work? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>No, and this is one of the biggest misunderstandings out there. When this water first came to the West, it got marketed as "alkaline water," which describes a side effect of the process. What researchers actually focus on is the dissolved molecular hydrogen (H₂), not the pH number.</p><p>That's also why stomach acid isn't a problem: your stomach evens out pH just like it does when you eat a lemon, but H₂ is a gas that's absorbed on its own. Water with a high pH and no hydrogen hasn't shown the same effects in research.</p></div></details>
-      <details><summary>Isn't this just like the alkaline water at the store? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>No. Bottled alkaline brands usually raise the pH with added minerals or electrolytes, and they typically contain little to no dissolved hydrogen. Fresh electrolyzed water is made in your kitchen and carries the hydrogen. The pH number isn't the mechanism. The H₂ is.</p></div></details>
-      <details><summary>How much hydrogen is actually in it? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>Studies commonly use about 0.5 to 1.6 parts per million of dissolved H₂, and quality ionizers produce water in that range. It depends on your source water, the settings, and how fresh it is. Hydrogen is a gas and slowly escapes, which is why drinking it fresh from the machine is best.</p></div></details>
-      <details><summary>Can't I just use hydrogen tablets? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>Tablets are a real option, especially for travel. The trade-offs: you pay for every glass, they don't clean the water you drop them in, and the hydrogen fades fast. For everyday drinking for a whole household, a quality ionizer with good filtration is usually the most consistent and cost-effective over time.</p></div></details>
-      <details><summary>How long before I notice something? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>It's different for everyone. Some people notice changes in energy and clarity in the first few weeks. Others notice recovery, sleep or how they feel overall over one to two months. Research trials have measured changes in oxidative stress markers over 4 to 12 weeks of consistent use. The honest answer: you're building a foundation, not chasing a miracle.</p></div></details>
-      <details><summary>What does it cost? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>It's an investment, and it replaces years of bottled water, filters and tablets for your whole home. Every situation is different, so I'd love to talk it through with you. Let's chat about zero down if that's something you're looking for, or I'll help you with different financing options.</p></div></details>
-      <details><summary>Is the call a sales pitch? <svg class="ico"><use href="#i-plus"/></svg></summary><div class="rb"><p>It's a conversation. I'll answer your questions honestly, and if it isn't the right fit for you right now, that's completely okay. You'll leave knowing more about your water either way.</p></div></details>
-    </div>
+<div id="startVid" style="display:none;background:#1a2240;padding:8px 24px 56px;text-align:center;font-family:'Lato',Helvetica,sans-serif;"><div style="max-width:760px;margin:0 auto;"><p style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FDBB89;margin:0 0 14px;">Start here · 2 minutes</p><div id="startVidFrame" style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000;"></div></div></div>
+<!-- ══════════════════════════════════
+  S2 — STATS BAR
+══════════════════════════════════ -->
+<section style="background:#066664;padding:28px 24px;">
+  <div style="max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+    <div style="text-align:center;padding:12px 20px;"><div style="font-size:26px;font-weight:700;color:#FDBB89;">1,000+</div><div style="font-size:11px;color:rgba(177,233,232,.7);margin-top:2px;">peer-reviewed studies</div></div>
+    <div style="text-align:center;padding:12px 20px;"><div style="font-size:26px;font-weight:700;color:#FDBB89;">200+</div><div style="font-size:11px;color:rgba(177,233,232,.7);margin-top:2px;">disease models researched</div></div>
+    <div style="text-align:center;padding:12px 20px;"><div style="font-size:26px;font-weight:700;color:#FDBB89;">6</div><div style="font-size:11px;color:rgba(177,233,232,.7);margin-top:2px;">pH levels, one machine</div></div>
+    <div style="text-align:center;padding:12px 20px;"><div style="font-size:26px;font-weight:700;color:#FDBB89;">$1,200</div><div style="font-size:11px;color:rgba(177,233,232,.7);margin-top:2px;">avg bottled water spend per year</div></div>
+    <div style="text-align:center;padding:12px 20px;"><div style="font-size:26px;font-weight:700;color:#FDBB89;">$0</div><div style="font-size:11px;color:rgba(177,233,232,.7);margin-top:2px;">to start learning today</div></div>
   </div>
 </section>
 
-<!-- 10 · ONE CLEAR NEXT STEP -->
-<section class="sec deep">
-  <div class="wrap final">
-    <p class="eyebrow">Your next step</p>
-    <h2>You've done so much for your body already. Let's look at your water.</h2>
-    <p class="lead" style="max-width:620px;margin:12px auto 0">A relaxed, free 30-minute call. Bring your questions, your zip code results, your doubts. No pressure, no script.</p>
-    <div class="btn-row">
-      <a class="btn btn-peach" href="https://calendar.app.google/dQDghh8oNdiUKoUd8" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Book a free call</a>
-      <a class="btn btn-ghost" href="https://ig.me/m/h2eau.co" target="_blank" rel="noopener">Message me instead</a>
-    </div>
-    <p class="note">"You don't have to have it all figured out. Start with the thing you drink every day, and let your body show you the rest."<small>Maddie</small></p>
-    <p style="margin-top:26px;color:rgba(255,255,255,.7);font-size:.92rem">Already know what you want? <a href="https://maddiegalloway.buysite.cc" target="_blank" rel="noopener" style="color:var(--peach)">Visit the shop</a> · Still curious? <a href="learn/walk.html" style="color:var(--peach)">Take the guided walk</a></p>
-  </div>
-</section>
+<!-- ══ PAGE SECTION NAV — pill style, sits after the stats bar ══ -->
+<div class="eau-jump-bar">
+  <a href="#sec-problem" class="eau-jump-pill"><i class=ei-drop></i> The Problem</a>
+  <a href="#sec-water" class="eau-jump-pill"><i class=ei-search></i> Your Water</a>
+  <a href="#sec-tools" class="eau-jump-pill"><i class=ei-calc></i> Free Tools</a>
+  <a href="#sec-science" class="eau-jump-pill"><i class=ei-micro></i> The Science</a>
+  <a href="#sec-branches" class="eau-jump-pill"><i class=ei-leaf></i> My Branch</a>
+</div>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="brand" href="index.html"><img src="img/logo.png" alt="">H2Eau</a>
-      <div class="foot-links">
-        <a href="water.html">Your Water</a><a href="home.html">Healthier Home</a><a href="learn/index.html">Learn</a><a href="business.html">For Business</a><a href="earn.html">Earn With It</a>
-        <a href="https://maddiegalloway.buysite.cc" target="_blank" rel="noopener">Shop</a><a href="https://ig.me/m/h2eau.co" target="_blank" rel="noopener">Message me</a>
-        <a href="mailto:maddie@elevatealign.com">Email</a>
+<!-- ══════════════════════════════════
+  S3 — THE PROBLEM
+══════════════════════════════════ -->
+<section id="sec-problem" style="background:#ffffff;padding:72px 24px;">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="eau-two-col">
+
+      <!-- LEFT -->
+      <div>
+        <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">The problem with your water</p>
+        <h2 style="font-size:clamp(22px,3vw,30px);font-weight:700;color:#066664;line-height:1.3;margin:0 0 14px;">Even "clean" water is loading your body with <em style="font-style:italic;color:#50A19F;">oxidative stress</em></h2>
+        <div class="eau-divider"></div>
+
+        <p style="font-size:15px;color:#2a4a49;line-height:1.9;margin:0 0 20px;">The average person consumes <strong style="color:#066664;">over 100,000 litres of water in their lifetime.</strong> If that water is acidic, mineral-stripped and carrying a high oxidative load, the cumulative effect on your cells is profound. Most tap, bottled and filtered water falls into exactly that category — every sip adding to the burden your body fights every day. Most chronic symptoms aren't random. They are downstream signals of a system running on the wrong fuel, for years.</p>
+
+                <!-- FUEL ANALOGY — soft orange, before sound familiar -->
+        <div style="background:#fff7ee;border:1.5px solid rgba(253,187,137,.45);border-radius:14px;padding:20px 22px;margin-bottom:18px;">
+          <p style="font-size:15px;font-weight:700;color:#a05a1a;margin:0 0 6px;">We are 70% water. The kind we put in matters.</p>
+          <p style="font-size:14px;color:#6a4010;line-height:1.75;margin:0 0 14px;">You wouldn't put orange juice in a car, or premium fuel in a diesel engine, and expect it to run properly. Proper fuel is the foundation of every system — and for the human body, that fuel is water. Quality in, quality out.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;">
+            <div style="background:rgba(253,187,137,.25);border-radius:8px;padding:9px 10px;text-align:center;"><div style="font-size:17px;font-weight:700;color:#a05a1a;">73%</div><div style="font-size:10px;color:#6a4010;margin-top:2px;">Brain</div></div>
+            <div style="background:rgba(253,187,137,.25);border-radius:8px;padding:9px 10px;text-align:center;"><div style="font-size:17px;font-weight:700;color:#a05a1a;">83%</div><div style="font-size:10px;color:#6a4010;margin-top:2px;">Blood</div></div>
+            <div style="background:rgba(253,187,137,.25);border-radius:8px;padding:9px 10px;text-align:center;"><div style="font-size:17px;font-weight:700;color:#a05a1a;">83%</div><div style="font-size:10px;color:#6a4010;margin-top:2px;">Lungs</div></div>
+            <div style="background:rgba(253,187,137,.25);border-radius:8px;padding:9px 10px;text-align:center;"><div style="font-size:17px;font-weight:700;color:#a05a1a;">79%</div><div style="font-size:10px;color:#6a4010;margin-top:2px;">Muscles</div></div>
+            <div style="background:rgba(253,187,137,.25);border-radius:8px;padding:9px 10px;text-align:center;"><div style="font-size:17px;font-weight:700;color:#a05a1a;">79%</div><div style="font-size:10px;color:#6a4010;margin-top:2px;">Kidneys</div></div>
+            <div style="background:rgba(253,187,137,.25);border-radius:8px;padding:9px 10px;text-align:center;"><div style="font-size:17px;font-weight:700;color:#a05a1a;">31%</div><div style="font-size:10px;color:#6a4010;margin-top:2px;">Bones</div></div>
+          </div>
+        </div>
+
+        <!-- Sound familiar — card layout -->
+        <div style="background:#f4fafa;border-radius:14px;padding:20px 20px 16px;margin-bottom:16px;">
+          <p style="font-size:16px;font-weight:700;color:#066664;margin:0 0 4px;">Sound familiar?</p>
+          <p style="font-size:13px;color:#50A19F;margin:0 0 16px;line-height:1.5;font-style:italic;">These aren't separate problems — they're downstream signals of the same root cause. Tap any card to understand the cellular connection.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:4px;">
+
+            <div style="background:#fff;border:1.5px solid #e0f0f0;border-radius:12px;padding:16px 14px;">
+              <svg width="32" height="32" viewBox="0 0 44 44" fill="none" style="display:block;margin-bottom:8px;"><path d="M26 4 L18 22 L24 22 L18 40 L32 18 L24 18 Z" stroke="#066664" stroke-width="2" fill="rgba(6,102,100,.1)" stroke-linejoin="round"/><circle cx="22" cy="22" r="19" stroke="rgba(6,102,100,.15)" stroke-width="1.5" fill="none"/></svg>
+              <div style="font-size:13px;font-weight:700;color:#066664;margin-bottom:3px;">Fatigue &amp; Crashes</div>
+              <div style="font-size:11px;color:#50A19F;margin-bottom:10px;">Even after a full night's sleep</div>
+              <button onclick="toggleExpand('symp1',this)" class="eau-expand-btn" style="margin-top:0;font-size:11px;padding:5px 12px;width:100%;justify-content:center;"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+              <div id="symp1" class="eau-expand-body"><div style="font-size:11px;color:#2a4a49;line-height:1.65;padding-top:10px;">Chronic fatigue that doesn't resolve with sleep is often a cellular energy problem. When your mitochondria are under oxidative stress, ATP production drops — and no amount of rest fixes a battery that can't hold charge.</div></div>
+            </div>
+
+            <div style="background:#fff;border:1.5px solid #e0f0f0;border-radius:12px;padding:16px 14px;">
+              <svg width="32" height="32" viewBox="0 0 44 44" fill="none" style="display:block;margin-bottom:8px;"><path d="M22 38C14 38 8 32 8 24c0-6 3-10 7-13 0 4 1.5 6 1.5 6C19 12 20 6 24 4c0 0-3 8 3 11 1.5-3 1.5-6 1.5-6C32 13 36 19 36 24c0 8-6 14-14 14Z" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.08)"/></svg>
+              <div style="font-size:13px;font-weight:700;color:#066664;margin-bottom:3px;">Inflammation &amp; Pain</div>
+              <div style="font-size:11px;color:#50A19F;margin-bottom:10px;">Joint pain, autoimmune flares</div>
+              <button onclick="toggleExpand('symp2',this)" class="eau-expand-btn" style="margin-top:0;font-size:11px;padding:5px 12px;width:100%;justify-content:center;"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+              <div id="symp2" class="eau-expand-body"><div style="font-size:11px;color:#2a4a49;line-height:1.65;padding-top:10px;">Persistent inflammation and autoimmune flares are downstream effects of a cellular environment overwhelmed by free radicals. Your immune system is trying to protect you — but poor water quality keeps stoking the fire.</div></div>
+            </div>
+
+            <div style="background:#fff;border:1.5px solid #e0f0f0;border-radius:12px;padding:16px 14px;">
+              <svg width="32" height="32" viewBox="0 0 44 44" fill="none" style="display:block;margin-bottom:8px;"><path d="M22 34C15 34 9 28 9 22c0-6 4-10 9-10 .5 0 1 0 1.5.1C19 10 16 8 16 8c3 0 6 2 6 5C23 10 27 8 29 9c0 0-2 2-2 4 4 0 7 4 7 9 0 6-5 12-12 12Z" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.08)"/><path d="M22 14 Q22 22 22 30" stroke="#50A19F" stroke-width="1.4" stroke-linecap="round"/><path d="M15 20 Q18.5 20 22 20 Q25.5 20 29 20" stroke="#50A19F" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <div style="font-size:13px;font-weight:700;color:#066664;margin-bottom:3px;">Brain Fog &amp; Focus</div>
+              <div style="font-size:11px;color:#50A19F;margin-bottom:10px;">Cloudy thinking, low drive</div>
+              <button onclick="toggleExpand('symp3',this)" class="eau-expand-btn" style="margin-top:0;font-size:11px;padding:5px 12px;width:100%;justify-content:center;"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+              <div id="symp3" class="eau-expand-body"><div style="font-size:11px;color:#2a4a49;line-height:1.65;padding-top:10px;">The blood-brain barrier doesn't fully protect against dissolved oxidative compounds. Brain fog and low drive are often the first signals that cellular voltage is dropping — and H2 is one of the few antioxidants small enough to cross that barrier.</div></div>
+            </div>
+
+            <div style="background:#fff;border:1.5px solid #e0f0f0;border-radius:12px;padding:16px 14px;">
+              <svg width="32" height="32" viewBox="0 0 44 44" fill="none" style="display:block;margin-bottom:8px;"><circle cx="22" cy="22" r="5.5" stroke="#066664" stroke-width="1.8" fill="rgba(253,187,137,.2)"/><ellipse cx="22" cy="10" rx="4.5" ry="7" stroke="#066664" stroke-width="1.5" fill="none"/><ellipse cx="22" cy="34" rx="4.5" ry="7" stroke="#066664" stroke-width="1.5" fill="none"/><ellipse cx="10" cy="22" rx="7" ry="4.5" stroke="#066664" stroke-width="1.5" fill="none"/><ellipse cx="34" cy="22" rx="7" ry="4.5" stroke="#066664" stroke-width="1.5" fill="none"/></svg>
+              <div style="font-size:13px;font-weight:700;color:#066664;margin-bottom:3px;">Hormones &amp; Fertility</div>
+              <div style="font-size:11px;color:#50A19F;margin-bottom:10px;">Imbalance, cycles, mood</div>
+              <button onclick="toggleExpand('symp4',this)" class="eau-expand-btn" style="margin-top:0;font-size:11px;padding:5px 12px;width:100%;justify-content:center;"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+              <div id="symp4" class="eau-expand-body"><div style="font-size:11px;color:#2a4a49;line-height:1.65;padding-top:10px;">Hormones are chemical signals. Cell membranes are the receivers. When the cellular environment is compromised by chlorine, PFAS and oxidative stress, the receptors don't work properly — and hormonal signalling gets distorted.</div></div>
+            </div>
+
+            <div style="background:#fff;border:1.5px solid #e0f0f0;border-radius:12px;padding:16px 14px;">
+              <svg width="32" height="32" viewBox="0 0 44 44" fill="none" style="display:block;margin-bottom:8px;"><path d="M22 38 Q8 28 8 16 Q8 4 22 6 Q36 4 36 16 Q36 28 22 38Z" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.08)"/><path d="M22 38 L22 16" stroke="#50A19F" stroke-width="1.5" stroke-linecap="round"/><path d="M22 26 Q15 23 11 18" stroke="#50A19F" stroke-width="1.3" stroke-linecap="round"/><path d="M22 20 Q29 17 33 12" stroke="#50A19F" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <div style="font-size:13px;font-weight:700;color:#066664;margin-bottom:3px;">Gut Health &amp; Skin</div>
+              <div style="font-size:11px;color:#50A19F;margin-bottom:10px;">IBS, bloating, eczema, rosacea</div>
+              <button onclick="toggleExpand('symp5',this)" class="eau-expand-btn" style="margin-top:0;font-size:11px;padding:5px 12px;width:100%;justify-content:center;"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+              <div id="symp5" class="eau-expand-body"><div style="font-size:11px;color:#2a4a49;line-height:1.65;padding-top:10px;">Your gut microbiome is 70% of your immune system. Your skin is a direct readout of your internal environment. Both are exquisitely sensitive to water quality — and both tend to improve first when the cellular environment starts to shift.</div></div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- CONNECT THE DOTS — stat section -->
+        <div style="margin-bottom:20px;background:linear-gradient(145deg,#1a2240,#0d3030);border-radius:16px;padding:28px 24px;overflow:hidden;position:relative;">
+          <div style="position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(61,168,200,.08) 0%,transparent 70%);pointer-events:none;"></div>
+
+          <p style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B1E9E8;margin:0 0 10px;position:relative;z-index:1;">Connect the dots</p>
+          <h3 style="font-size:clamp(17px,3vw,22px);font-weight:700;color:#fff;line-height:1.35;margin:0 0 18px;position:relative;z-index:1;">If we are 70% water — and this is what's in it —</h3>
+
+          <!-- What's in the water pills — FIRST -->
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;position:relative;z-index:1;">
+            <span style="background:rgba(192,74,58,.2);color:#f0a090;font-family:'Lato',Helvetica,sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px;border:1px solid rgba(192,74,58,.3);">Chlorine &amp; DBPs</span>
+            <span style="background:rgba(192,74,58,.2);color:#f0a090;font-family:'Lato',Helvetica,sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px;border:1px solid rgba(192,74,58,.3);">PFAS forever chemicals</span>
+            <span style="background:rgba(192,74,58,.2);color:#f0a090;font-family:'Lato',Helvetica,sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px;border:1px solid rgba(192,74,58,.3);">Heavy metals</span>
+            <span style="background:rgba(192,74,58,.2);color:#f0a090;font-family:'Lato',Helvetica,sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px;border:1px solid rgba(192,74,58,.3);">Microplastics</span>
+            <span style="background:rgba(192,74,58,.2);color:#f0a090;font-family:'Lato',Helvetica,sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px;border:1px solid rgba(192,74,58,.3);">Nitrates</span>
+            <span style="background:rgba(192,74,58,.2);color:#f0a090;font-family:'Lato',Helvetica,sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px;border:1px solid rgba(192,74,58,.3);">Fluoride</span>
+            <span style="background:rgba(192,74,58,.2);color:#f0a090;font-family:'Lato',Helvetica,sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px;border:1px solid rgba(192,74,58,.3);">Oxidative load</span>
+          </div>
+
+          <!-- THE QUESTION — lands after seeing the pills, before the stats -->
+          <div style="margin-bottom:22px;position:relative;z-index:1;">
+            <p style="font-size:clamp(17px,2.5vw,21px);color:#fff;font-weight:700;font-style:italic;line-height:1.4;margin:0;font-family:'Lato',Helvetica,sans-serif;">Is it really a mystery why we're struggling so badly?</p>
+          </div>
+
+          <!-- Stat cards -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;position:relative;z-index:1;">
+
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;text-align:center;">
+              <div style="font-size:28px;font-weight:900;color:#FDBB89;line-height:1;">1 in 2</div>
+              <div style="font-size:12px;font-weight:700;color:#fff;margin:4px 0 3px;">people get cancer</div>
+              <div style="font-size:10px;color:rgba(177,233,232,.5);line-height:1.4;">in their lifetime (ACS, 2024)</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;text-align:center;">
+              <div style="font-size:28px;font-weight:900;color:#FDBB89;line-height:1;">45M</div>
+              <div style="font-size:12px;font-weight:700;color:#fff;margin:4px 0 3px;">Americans have IBS</div>
+              <div style="font-size:10px;color:rgba(177,233,232,.5);line-height:1.4;">the most common GI disorder (IFFGD)</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;text-align:center;">
+              <div style="font-size:28px;font-weight:900;color:#FDBB89;line-height:1;">60%</div>
+              <div style="font-size:12px;font-weight:700;color:#fff;margin:4px 0 3px;">of adults have a chronic condition</div>
+              <div style="font-size:10px;color:rgba(177,233,232,.5);line-height:1.4;">40% have two or more (CDC)</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;text-align:center;">
+              <div style="font-size:28px;font-weight:900;color:#FDBB89;line-height:1;">50M+</div>
+              <div style="font-size:12px;font-weight:700;color:#fff;margin:4px 0 3px;">autoimmune cases in the US</div>
+              <div style="font-size:10px;color:rgba(177,233,232,.5);line-height:1.4;">rising every decade (AARDA)</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;text-align:center;">
+              <div style="font-size:28px;font-weight:900;color:#FDBB89;line-height:1;">1 in 8</div>
+              <div style="font-size:12px;font-weight:700;color:#fff;margin:4px 0 3px;">couples struggle with fertility</div>
+              <div style="font-size:10px;color:rgba(177,233,232,.5);line-height:1.4;">rates rising globally (WHO)</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;text-align:center;">
+              <div style="font-size:28px;font-weight:900;color:#FDBB89;line-height:1;">#1</div>
+              <div style="font-size:12px;font-weight:700;color:#fff;margin:4px 0 3px;">complaint to doctors</div>
+              <div style="font-size:10px;color:rgba(177,233,232,.5);line-height:1.4;">is fatigue — and it's getting worse</div>
+            </div>
+
+          </div>
+
+          <div style="margin-top:18px;padding:14px 16px;background:rgba(253,187,137,.08);border-radius:10px;border-left:3px solid rgba(253,187,137,.4);position:relative;z-index:1;">
+            <p style="font-size:13px;color:rgba(255,255,255,.8);line-height:1.75;margin:0;">These aren't coincidences. Oxidative stress — driven significantly by contaminated water consumed daily over decades — is now recognised as a primary driver of chronic disease. <strong style="color:#FDBB89;">We have been treating symptoms while drinking the cause.</strong></p>
+          </div>
+
+          <p style="font-size:10px;color:rgba(177,233,232,.3);margin:12px 0 0;line-height:1.5;position:relative;z-index:1;">Statistics sourced from: American Cancer Society, CDC National Center for Chronic Disease Prevention, WHO, AARDA, IFFGD. Water contamination as a contributing factor to these conditions is a growing area of research. This section is for educational purposes only and does not constitute medical advice.</p>
+        </div>
+
+        <!-- CTA at bottom of problem section
+
+        <!-- CTA at bottom of problem section — no duplicate above -->
+        <div style="background:#e6f7f7;border-radius:14px;padding:20px 22px;">
+          <p style="font-size:14px;font-weight:700;color:#066664;margin:0 0 6px;">Still buying bottled water to avoid tap?</p>
+          <p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0 0 6px;">Most people spend $1,200 to $2,400 per year on water that is often just filtered tap — in plastic packaging leaching microplastics into every sip.</p>
+
+          <!-- Microplastics expand -->
+          <button onclick="toggleExpand('microplastics',this)" class="eau-expand-btn" style="margin:0 0 14px;font-size:12px;padding:6px 14px;"><i class=ei-micro></i> What are microplastics doing inside you? <span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+          <div id="microplastics" class="eau-expand-body">
+            <div style="background:#fff;border-radius:8px;padding:14px;margin-bottom:14px;font-size:12px;color:#2a4a49;line-height:1.75;">
+              <strong style="color:#066664;">Microplastics are plastic fragments smaller than 5mm</strong> — many invisible to the naked eye. They have now been confirmed in human blood, lung tissue, placentas, breast milk and testicles in peer-reviewed studies. Bottled water contains up to 240,000 plastic fragments per litre (Columbia University, 2024). They carry BPA, phthalates and PFAS — potent hormone disruptors — directly into your cells and trigger chronic inflammation and oxidative stress. A 2024 NEJM study found people with microplastics in arterial plaques had a <strong>4.5× higher risk of heart attack, stroke and death.</strong> Filtering at the tap or using glass-bottled spring water are the only current ways to meaningfully reduce exposure. Adding H2 tablets to bottled water makes it worse — H2 increases cellular absorption, meaning your cells take up the microplastics more readily.
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <a href="whats-in-my-tap/index.html" class="eau-btn-primary" style="font-size:13px;padding:10px 22px;">See what's in your water →</a>
+            <a href="https://www.findaspring.com" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:13px;font-weight:700;padding:10px 18px;border-radius:100px;border:1.5px solid #b0dcdc;text-decoration:none;"><i class=ei-leaf></i> Find a free spring near you →</a>
+          </div>
+          <p style="font-size:11px;color:#50A19F;margin:8px 0 0;">findaspring.com — free, mineral-rich, living water near you. Stop wasting money on microplastics.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div>
+        <div style="border-radius:16px;overflow:hidden;line-height:0;">
+          <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=700&q=80&auto=format&fit=crop" alt="Clear water" style="width:100%;height:340px;object-fit:cover;display:block;border-radius:16px;" onerror="this.style.opacity='0'" />
+        </div>
       </div>
     </div>
-    <p class="disclaim">These statements have not been evaluated by the FDA. Products and information on this site are not intended to diagnose, treat, cure, or prevent any disease. This site is for education only and isn't medical advice. Talk to your healthcare provider about your own health. Results and experiences are individual. Spending figures are estimates you set yourself.<br><br>Maddie Galloway / ElevateAlign is an independent distributor of Enagic USA, Inc. and is not employed by or acting on behalf of Enagic USA, Inc. © 2026 Eau Co · Elevate. Align. Unlock.</p>
   </div>
+</section>
+
+<!-- ══════════════════════════════════
+  S4 — KNOW YOUR WATER
+══════════════════════════════════ -->
+<section id="sec-water" style="background:#f4fafa;padding:72px 24px;">
+
+  <div style="max-width:900px;margin:0 auto;padding:0 24px;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">Know the difference</p>
+    <h2 style="font-size:clamp(22px,3vw,30px);font-weight:700;color:#066664;line-height:1.3;margin:0 0 10px;">Not all water is the same — and the labels are confusing on purpose</h2>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.7;margin:0 0 8px;max-width:620px;">Tap, filtered, alkaline, ionized, electrolyzed, structured, hydrogen-rich — here's what they actually mean and what actually matters for your cells.</p>
+    <p style="font-size:13px;color:#50A19F;margin:0 0 32px;font-style:italic;">Tap each card to understand what it's really doing inside you.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:0 0 28px;">
+
+      <!-- Card 1 — Tap Water -->
+      <div class="eau-water-card">
+        <!-- SVG: tap / faucet sketch -->
+        <svg class="eau-water-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="12" width="22" height="5" rx="2" stroke="#066664" stroke-width="1.8" fill="none"/>
+          <rect x="18" y="17" width="4" height="12" rx="1" stroke="#066664" stroke-width="1.8" fill="none"/>
+          <path d="M22 29 Q24 33 20 35 Q16 33 18 29" stroke="#3da8c8" stroke-width="1.5" fill="rgba(61,168,200,.15)"/>
+          <path d="M10 12 L10 8 Q10 5 13 5 L26 5" stroke="#066664" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <circle cx="26" cy="5" r="2.5" stroke="#066664" stroke-width="1.5" fill="none"/>
+          <path d="M28 12 L34 12" stroke="#066664" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="34" cy="12" r="1.5" fill="#066664"/>
+        </svg>
+        <div style="font-size:15px;font-weight:700;color:#1a3a3a;">Municipal Tap</div>
+        <p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;">Treated with chlorine, fluoride and disinfectants. May contain DBPs, heavy metals, PFAS and microplastics. Meets legal standards — but legal isn't optimal.</p>
+        <button onclick="toggleExpand('w1',this)" class="eau-expand-btn"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+        <div id="w1" class="eau-expand-body"><div style="font-size:12px;color:#2a4a49;line-height:1.7;padding-top:8px;">Disinfection byproducts (DBPs) form when chlorine reacts with organic matter. PFAS are "forever chemicals" — they accumulate in tissue and are associated with hormonal disruption, immune suppression and thyroid issues. A filter is the minimum starting point.</div></div>
+        <div style="margin-top:auto;padding-top:8px;"><span style="display:inline-block;background:#fff0ec;color:#c04a3a;font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;border:1px solid #f5ccc0;">Use a filter</span></div>
+      </div>
+
+      <!-- Card 2 — Bottled -->
+      <div class="eau-water-card">
+        <!-- SVG: plastic bottle sketch -->
+        <svg class="eau-water-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="2" width="10" height="5" rx="2" stroke="#c04a3a" stroke-width="1.5" fill="none"/>
+          <path d="M13 7 Q10 10 10 14 L10 34 Q10 37 14 37 L26 37 Q30 37 30 34 L30 14 Q30 10 27 7 Z" stroke="#c04a3a" stroke-width="1.5" fill="rgba(192,74,58,.06)"/>
+          <path d="M10 18 L30 18" stroke="#c04a3a" stroke-width="1" stroke-dasharray="2 2"/>
+          <path d="M10 24 L30 24" stroke="rgba(61,168,200,.5)" stroke-width="1.5"/>
+          <path d="M10 24 L30 24 L30 37 Q30 37 26 37 L14 37 Q10 37 10 34 Z" fill="rgba(61,168,200,.1)"/>
+        </svg>
+        <div style="font-size:15px;font-weight:700;color:#1a3a3a;">Standard Bottled</div>
+        <p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;">Often filtered tap water in plastic packaging that leaches microplastics. Expensive and environmentally destructive.</p>
+        <button onclick="toggleExpand('w2',this)" class="eau-expand-btn"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+        <div id="w2" class="eau-expand-body"><div style="font-size:12px;color:#2a4a49;line-height:1.7;padding-top:8px;">Brands like Aquafina and Dasani are municipal tap water that's been filtered — not spring water. Plastic leaches BPA, BPS and phthalates, especially when bottles are exposed to heat. Microplastics have been found in human blood, placenta and lung tissue. H2 actually increases cellular absorption — meaning H2 tablets in bottled water could make microplastics more bioavailable. The opposite of what you want.</div></div>
+        <div style="margin-top:auto;padding-top:8px;"><span style="display:inline-block;background:#fff0ec;color:#c04a3a;font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;border:1px solid #f5ccc0;">Skip it</span></div>
+      </div>
+
+      <!-- Card 3 — Spring -->
+      <div class="eau-water-card">
+        <!-- SVG: spring / mountain water sketch -->
+        <svg class="eau-water-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 32 Q10 20 20 22 Q30 24 36 32" stroke="#066664" stroke-width="1.8" fill="rgba(26,110,74,.08)" stroke-linecap="round"/>
+          <path d="M14 22 Q18 10 24 8 Q28 6 30 12" stroke="#50A19F" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <circle cx="24" cy="8" r="3" stroke="#3da8c8" stroke-width="1.5" fill="rgba(61,168,200,.15)"/>
+          <path d="M22 8 Q24 4 26 8" stroke="#3da8c8" stroke-width="1.2" fill="rgba(61,168,200,.2)"/>
+          <path d="M4 34 L36 34" stroke="#066664" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:15px;font-weight:700;color:#1a3a3a;">Spring Water</div>
+        <p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;">Naturally filtered through rock, picks up trace minerals. Best free option: <a href="https://www.findaspring.com" target="_blank" style="color:#066664;font-weight:700;">findaspring.com</a>.</p>
+        <button onclick="toggleExpand('w3',this)" class="eau-expand-btn"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+        <div id="w3" class="eau-expand-body"><div style="font-size:12px;color:#2a4a49;line-height:1.7;padding-top:8px;">True spring water has been structured through its contact with rock and earth — giving it a naturally lower ORP and trace mineral content most processed water lacks. It's the closest thing to water your body evolved drinking. If you can access a local spring, it's genuinely one of the best options available at no cost.</div></div>
+        <div style="margin-top:auto;padding-top:8px;"><span style="display:inline-block;background:#e6f7f7;color:#066664;font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;border:1px solid #b0dcdc;">Good start</span></div>
+      </div>
+
+      <!-- Card 4 — High-pH alkaline -->
+      <div class="eau-water-card">
+        <!-- SVG: pH scale sketch -->
+        <svg class="eau-water-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="18" width="32" height="7" rx="3.5" stroke="#8a6a00" stroke-width="1.5" fill="rgba(201,168,76,.1)"/>
+          <rect x="24" y="18" width="12" height="7" rx="0" fill="rgba(201,168,76,.2)"/>
+          <rect x="27" y="16" width="6" height="11" rx="3" stroke="#8a6a00" stroke-width="1.5" fill="rgba(201,168,76,.15)"/>
+          <text x="6" y="15" font-size="7" fill="#8a6a00" font-weight="700" font-family="sans-serif">pH</text>
+          <text x="4" y="32" font-size="6" fill="#3da8c8" font-family="sans-serif">acid</text>
+          <text x="26" y="32" font-size="6" fill="#8a6a00" font-family="sans-serif">high</text>
+          <path d="M20 10 L20 16" stroke="#8a6a00" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <text x="16" y="9" font-size="6" fill="#c04a3a" font-family="sans-serif">≠H2</text>
+        </svg>
+        <div style="font-size:15px;font-weight:700;color:#1a3a3a;">High-pH "Alkaline"</div>
+        <p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;">Often just baking soda added. High pH alone has no proven therapeutic effect. Don't confuse pH with H2 content.</p>
+        <button onclick="toggleExpand('w4',this)" class="eau-expand-btn"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+        <div id="w4" class="eau-expand-body"><div style="font-size:12px;color:#2a4a49;line-height:1.7;padding-top:8px;">This is the most misunderstood category. When pH-adjusted water was first marketed in the West it was labelled "alkaline water" — but the therapeutic benefit in the original Japanese research was always about dissolved molecular hydrogen, not the pH level. Your stomach instantly neutralises any alkaline water you drink. The pH reading alone tells you almost nothing therapeutically useful.</div></div>
+        <div style="margin-top:auto;padding-top:8px;"><span style="display:inline-block;background:#fef9ec;color:#8a6a00;font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;border:1px solid #e8d88a;">Marketing-heavy</span></div>
+      </div>
+
+      <!-- Card 5 — RO -->
+      <div class="eau-water-card">
+        <!-- SVG: filter / RO membrane sketch -->
+        <svg class="eau-water-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="6" width="10" height="28" rx="5" stroke="#066664" stroke-width="1.5" fill="rgba(6,102,100,.08)"/>
+          <rect x="22" y="6" width="10" height="28" rx="5" stroke="#066664" stroke-width="1.5" fill="rgba(6,102,100,.08)"/>
+          <path d="M18 14 L22 14" stroke="#066664" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M18 20 L22 20" stroke="#066664" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M18 26 L22 26" stroke="#066664" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="13" cy="14" r="1.5" fill="rgba(192,74,58,.5)"/>
+          <circle cx="13" cy="20" r="1.5" fill="rgba(192,74,58,.4)"/>
+          <circle cx="27" cy="20" r="1.5" fill="rgba(6,102,100,.6)"/>
+          <circle cx="27" cy="26" r="1.5" fill="rgba(6,102,100,.7)"/>
+          <path d="M4 34 L36 34" stroke="#3da8c8" stroke-width="1.5" stroke-linecap="round"/>
+          <text x="2" y="39" font-size="5.5" fill="#50A19F" font-family="sans-serif">clean out →</text>
+        </svg>
+        <div style="font-size:15px;font-weight:700;color:#1a3a3a;">Filtered / Reverse Osmosis</div>
+        <p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;">RO removes 95%+ of contaminants including PFAS, heavy metals and nitrates. Best starting point before any enhancement. Always remineralise after RO.</p>
+        <button onclick="toggleExpand('w5',this)" class="eau-expand-btn"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+        <div id="w5" class="eau-expand-body"><div style="font-size:12px;color:#2a4a49;line-height:1.7;padding-top:8px;">RO is the gold standard for contaminant removal — it strips the water to almost nothing, which means you get a genuinely clean base. The caveat: it also removes beneficial minerals, so remineralisation after filtration is important. RO as a standalone is a solid foundation, but the real upgrade comes when you add ionisation on top of clean filtered water.</div></div>
+        <div style="margin-top:auto;padding-top:8px;"><span style="display:inline-block;background:#e6f7f7;color:#066664;font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;border:1px solid #b0dcdc;">Great foundation</span></div>
+      </div>
+
+      <!-- Card 6 — H2 hero -->
+      <div class="eau-water-card" style="background:#e6f7f7;border:2px solid #066664;">
+        <!-- SVG: H2 molecule / lightning bolt sketch -->
+        <svg class="eau-water-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="20" r="7" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.1)"/>
+          <circle cx="30" cy="20" r="7" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.1)"/>
+          <text x="6.5" y="24" font-size="9" fill="#066664" font-weight="700" font-family="sans-serif">H</text>
+          <text x="26.5" y="24" font-size="9" fill="#066664" font-weight="700" font-family="sans-serif">H</text>
+          <path d="M17 20 L23 20" stroke="#066664" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 5 L17 16 L22 16 L18 28" stroke="#FDBB89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div style="font-size:15px;font-weight:700;color:#066664;">Electrolyzed / Ionized H2 Water</div>
+        <p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;">Produced via electrolysis. Infuses water with dissolved molecular hydrogen gas — the therapeutic molecule. <strong>Not just high pH.</strong> This is what changes things.</p>
+        <button onclick="toggleExpand('w6',this)" class="eau-expand-btn"><span class="eau-arrow"></span><span class="eau-btn-label">Read more</span></button>
+        <div id="w6" class="eau-expand-body"><div style="font-size:12px;color:#2a4a49;line-height:1.7;padding-top:8px;">When filtered water passes through an electrolysis cell, the process infuses the water with dissolved H2 gas — produced within the water itself, not added after. The key metric is dissolved hydrogen concentration in ppm. Therapeutic benefit begins above 0.5 ppm. Quality machines measure and guarantee this. Generic machines and tablets usually don't.</div></div>
+        <div style="margin-top:auto;padding-top:8px;"><span style="display:inline-block;background:#066664;color:#fff;font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;">The real upgrade</span></div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;">
+      <a href="whats-in-my-tap/index.html" class="eau-btn-teal">Check what's in your water →</a>
+    </div>
+
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+  BRIDGE — Understand your cells (between water types + tools)
+══════════════════════════════════ -->
+<div style="background:#1a2240;padding:36px 24px;text-align:center;">
+  <div style="max-width:600px;margin:0 auto;">
+    <p style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B1E9E8;margin:0 0 10px;">Before you go further</p>
+    <h3 style="font-size:clamp(18px,3vw,24px);font-weight:700;color:#fff;line-height:1.35;margin:0 0 12px;">Want to understand <em style="color:#B1E9E8;font-style:italic;">why</em> all of this matters at the cellular level?</h3>
+    <p style="font-size:14px;color:rgba(177,233,232,.7);line-height:1.75;margin:0 auto 22px;max-width:460px;">The free tools below show you what's in your water. The cells page explains what your water is doing <em>inside you</em> — and why the upgrade makes sense at a biological level. If you want the full picture first, start there.</p>
+    <a href="learn/index.html" style="display:inline-block;background:#FDBB89;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:14px;font-weight:700;padding:12px 26px;border-radius:100px;text-decoration:none;"><i class=ei-micro></i> Understand how your cells work first →</a>
+    <p style="font-size:11px;color:rgba(177,233,232,.35);margin:12px 0 0;">Free to read · ~20 min · 8 chapters · no account needed</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  S5 — FREE TOOLS
+══════════════════════════════════ -->
+<section id="sec-tools" style="background:#ffffff;padding:72px 24px;">
+  <div style="max-width:860px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">Free tools</p>
+    <h2 style="font-size:clamp(22px,3vw,30px);font-weight:700;color:#066664;line-height:1.3;margin:0 0 10px;">See what you're actually working with</h2>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.7;margin:0 0 32px;max-width:560px;">Two free tools that make it real — because seeing your own water is what shifts it from abstract to urgent. No account needed.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px;">
+
+      <div style="background:#f4fafa;border-radius:16px;overflow:hidden;border:1px solid #cde8e8;">
+        <div style="height:6px;background:linear-gradient(90deg,#066664,#3da8c8);border-radius:0;"></div>
+        <div style="padding:24px;">
+          <!-- SVG: water drop with magnifier -->
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="margin-bottom:10px;display:block;">
+            <path d="M18 4 Q24 12 24 18 A6 6 0 0 1 12 18 Q12 12 18 4Z" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.1)"/>
+            <circle cx="26" cy="27" r="6" stroke="#3da8c8" stroke-width="1.8" fill="rgba(61,168,200,.1)"/>
+            <path d="M30 31 L34 35" stroke="#3da8c8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M23 27 L29 27 M26 24 L26 30" stroke="#3da8c8" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <h3 style="font-size:17px;font-weight:700;color:#066664;margin:0 0 8px;">What's in My Water?</h3>
+          <p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0 0 14px;">Enter your zip code. See exactly what the EPA and EWG data shows is in your tap water — contaminants, health risks, and what those compounds are doing inside your cells.</p>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px;">
+            <div style="display:flex;gap:8px;font-size:12px;color:#2a4a49;"><span style="color:#066664;font-weight:700;flex-shrink:0;">✓</span>Searches EWG + EPA data by zip code</div>
+            <div style="display:flex;gap:8px;font-size:12px;color:#2a4a49;"><span style="color:#066664;font-weight:700;flex-shrink:0;">✓</span>Shows contaminants above health guidelines</div>
+            <div style="display:flex;gap:8px;font-size:12px;color:#2a4a49;"><span style="color:#066664;font-weight:700;flex-shrink:0;">✓</span>Explains what each one does at the cellular level</div>
+            <div style="display:flex;gap:8px;font-size:12px;color:#2a4a49;"><span style="color:#066664;font-weight:700;flex-shrink:0;">✓</span>Includes bottled water cost comparison</div>
+          </div>
+          <a href="whats-in-my-tap/index.html" class="eau-btn-teal" style="display:block;text-align:center;">Look up my water →</a>
+        </div>
+      </div>
+
+      <div style="background:#f4fafa;border-radius:16px;overflow:hidden;border:1px solid #cde8e8;">
+        <div style="height:6px;background:linear-gradient(90deg,#3da8c8,#066664);border-radius:0;"></div>
+        <div style="padding:24px;">
+          <!-- SVG: calculator sketch -->
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="margin-bottom:10px;display:block;">
+            <rect x="6" y="4" width="24" height="28" rx="4" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.06)"/>
+            <rect x="10" y="8" width="16" height="6" rx="2" stroke="#50A19F" stroke-width="1.3" fill="rgba(80,161,159,.1)"/>
+            <circle cx="12" cy="21" r="2" stroke="#066664" stroke-width="1.3" fill="none"/>
+            <circle cx="18" cy="21" r="2" stroke="#066664" stroke-width="1.3" fill="none"/>
+            <circle cx="24" cy="21" r="2" stroke="#066664" stroke-width="1.3" fill="none"/>
+            <circle cx="12" cy="28" r="2" stroke="#066664" stroke-width="1.3" fill="none"/>
+            <circle cx="18" cy="28" r="2" stroke="#066664" stroke-width="1.3" fill="none"/>
+            <circle cx="24" cy="28" r="2" fill="#FDBB89"/>
+          </svg>
+          <h3 style="font-size:17px;font-weight:700;color:#066664;margin:0 0 8px;">Bottled Water Cost Calculator</h3>
+          <p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0 0 14px;">Most people don't realise how much they spend on bottled water or what that number looks like over 5 years versus the cost of clean water at home. Run your actual numbers.</p>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px;">
+            <div style="display:flex;gap:8px;font-size:12px;color:#2a4a49;"><span style="color:#066664;font-weight:700;flex-shrink:0;">✓</span>Enter what you actually spend monthly</div>
+            <div style="display:flex;gap:8px;font-size:12px;color:#2a4a49;"><span style="color:#066664;font-weight:700;flex-shrink:0;">✓</span>See the 1, 5, and 10-year cost breakdown</div>
+            <div style="display:flex;gap:8px;font-size:12px;color:#2a4a49;"><span style="color:#066664;font-weight:700;flex-shrink:0;">✓</span>Compare against clean water at home</div>
+            <div style="display:flex;gap:8px;font-size:12px;color:#2a4a49;"><span style="color:#066664;font-weight:700;flex-shrink:0;">✓</span>Includes plastic waste equivalent</div>
+          </div>
+          <a href="calculator/index.html" class="eau-btn-teal" style="display:block;text-align:center;">Run the calculation →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  S6 — THE SCIENCE / CELLS
+══════════════════════════════════ -->
+<!-- Pull quote bridge — sits between tools and science -->
+<div style="background:#f4fafa;padding:0 24px 0;border-top:1px solid #e0f0f0;">
+  <div style="max-width:900px;margin:0 auto;padding:36px 0 0;">
+    <div style="background:#fff;border-left:4px solid #FDBB89;border-radius:0 12px 12px 0;padding:18px 24px;">
+      <p style="font-size:15px;color:#066664;font-style:italic;line-height:1.8;margin:0;">"We are 70% water. The quality of the water we are made of is the quality of the life we live."</p>
+    </div>
+  </div>
+</div>
+
+<section id="sec-science" style="background:#f4fafa;padding:72px 24px;">
+  <div style="max-width:900px;margin:0 auto;">
+
+    <!-- Diagram / visual for visual learners — sits above the two-col -->
+    <div style="margin-bottom:48px;">
+      <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">The science, simplified</p>
+      <h2 style="font-size:clamp(22px,3vw,30px);font-weight:700;color:#066664;line-height:1.3;margin:0 0 16px;">Your cells run on electricity — and your water determines the charge</h2>
+
+      <!-- SVG Diagram: cell battery / EZ water / H2 flow -->
+      <div style="background:#fff;border-radius:16px;padding:28px;border:1px solid #cde8e8;overflow-x:auto;">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;height:auto;display:block;">
+          <!-- Step 1: Cell -->
+          <rect x="10" y="40" width="160" height="120" rx="16" fill="#e6f7f7" stroke="#066664" stroke-width="2"/>
+          <text x="90" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#066664" font-family="Lato,sans-serif">YOUR CELL</text>
+          <ellipse cx="90" cy="110" rx="38" ry="28" fill="rgba(6,102,100,.12)" stroke="#066664" stroke-width="1.5"/>
+          <text x="90" y="115" text-anchor="middle" font-size="10" fill="#066664" font-family="Lato,sans-serif">mitochondria</text>
+          <text x="90" y="150" text-anchor="middle" font-size="10" fill="#50A19F" font-family="Lato,sans-serif">needs: -70mV charge</text>
+
+          <!-- Arrow 1 -->
+          <path d="M174 100 L210 100" stroke="#c04a3a" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arrowRed)"/>
+          <defs>
+            <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#c04a3a"/>
+            </marker>
+            <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#066664"/>
+            </marker>
+            <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#3da8c8"/>
+            </marker>
+          </defs>
+          <text x="192" y="93" text-anchor="middle" font-size="9" fill="#c04a3a" font-family="Lato,sans-serif">poor water</text>
+          <text x="192" y="104" text-anchor="middle" font-size="9" fill="#c04a3a" font-family="Lato,sans-serif">oxidative load</text>
+
+          <!-- Step 2: Depleted cell -->
+          <rect x="215" y="40" width="160" height="120" rx="16" fill="#fff0ec" stroke="#c04a3a" stroke-width="2"/>
+          <text x="295" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#c04a3a" font-family="Lato,sans-serif">DRAINED BATTERY</text>
+          <rect x="255" y="85" width="80" height="22" rx="4" fill="#f5ccc0" stroke="#c04a3a" stroke-width="1.5"/>
+          <rect x="257" y="87" width="24" height="18" rx="2" fill="#c04a3a"/>
+          <text x="295" y="124" text-anchor="middle" font-size="10" fill="#c04a3a" font-family="Lato,sans-serif">fatigue · fog</text>
+          <text x="295" y="138" text-anchor="middle" font-size="10" fill="#c04a3a" font-family="Lato,sans-serif">inflammation · hormones</text>
+          <text x="295" y="152" text-anchor="middle" font-size="10" fill="#c04a3a" font-family="Lato,sans-serif">gut · skin · pain</text>
+
+          <!-- Arrow 2 -->
+          <path d="M379 100 L415 100" stroke="#3da8c8" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+          <text x="397" y="93" text-anchor="middle" font-size="9" fill="#3da8c8" font-family="Lato,sans-serif">H2 water</text>
+          <text x="397" y="104" text-anchor="middle" font-size="9" fill="#3da8c8" font-family="Lato,sans-serif">EZ layer</text>
+
+          <!-- Step 3: H2 + EZ -->
+          <rect x="420" y="40" width="160" height="120" rx="16" fill="#d4eef6" stroke="#3da8c8" stroke-width="2"/>
+          <text x="500" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1a7a9a" font-family="Lato,sans-serif">H2 + EZ WATER</text>
+          <circle cx="500" cy="108" r="30" fill="rgba(61,168,200,.2)" stroke="#3da8c8" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <text x="500" y="104" text-anchor="middle" font-size="10" fill="#1a7a9a" font-family="Lato,sans-serif">EZ layer</text>
+          <text x="500" y="117" text-anchor="middle" font-size="10" fill="#1a7a9a" font-family="Lato,sans-serif">negatively charged</text>
+          <text x="500" y="152" text-anchor="middle" font-size="10" fill="#3da8c8" font-family="Lato,sans-serif">neutralises free radicals</text>
+
+          <!-- Arrow 3 -->
+          <path d="M584 100 L620 100" stroke="#066664" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+          <text x="602" y="93" text-anchor="middle" font-size="9" fill="#066664" font-family="Lato,sans-serif">cellular</text>
+          <text x="602" y="104" text-anchor="middle" font-size="9" fill="#066664" font-family="Lato,sans-serif">recharge</text>
+
+          <!-- Step 4: Recharged -->
+          <rect x="625" y="40" width="160" height="120" rx="16" fill="#e6f7f7" stroke="#066664" stroke-width="2.5"/>
+          <text x="705" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#066664" font-family="Lato,sans-serif">RECHARGED CELL</text>
+          <rect x="655" y="85" width="100" height="22" rx="4" fill="rgba(6,102,100,.15)" stroke="#066664" stroke-width="1.5"/>
+          <rect x="657" y="87" width="86" height="18" rx="2" fill="#066664"/>
+          <text x="700" y="100" text-anchor="middle" font-size="9" fill="#fff" font-weight="700" font-family="Lato,sans-serif">FULL CHARGE</text>
+          <text x="705" y="124" text-anchor="middle" font-size="10" fill="#066664" font-family="Lato,sans-serif">energy · clarity · recovery</text>
+          <text x="705" y="138" text-anchor="middle" font-size="10" fill="#066664" font-family="Lato,sans-serif">balanced hormones</text>
+          <text x="705" y="152" text-anchor="middle" font-size="10" fill="#066664" font-family="Lato,sans-serif">reduced inflammation</text>
+        </svg>
+        <p style="font-size:11px;color:#50A19F;text-align:center;margin:12px 0 0;font-style:italic;">Simplified overview · Full science on the cells page →</p>
+      </div>
+    </div>
+
+    <!-- Two-column: steps + dark panel -->
+    <div class="eau-two-col">
+      <div>
+        <div class="eau-divider"></div>
+        <p style="font-size:15px;color:#2a4a49;line-height:1.9;margin:0 0 24px;">Dr. Gerald Pollack at the University of Washington discovered that water has a fourth phase beyond liquid, solid and gas. He called it EZ Water — Exclusion Zone water. This is published, peer-reviewed science, and it reframes everything about how your body actually runs.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin:0 0 28px;">
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="background:#066664;color:#fff;font-size:13px;font-weight:700;min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">1</div>
+            <div><div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:4px;">Your cells are biological batteries</div><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">EZ water forms a structured, negatively-charged gel layer around your cells — it pushes out toxins and maintains cellular voltage. Without it, your battery dies.</p></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="background:#066664;color:#fff;font-size:13px;font-weight:700;min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">2</div>
+            <div><div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:4px;">Oxidative stress drains the battery</div><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Acidic, mineral-stripped water with a high ORP adds to the free radical load your body fights every day. That accumulates — showing up as fatigue, inflammation and fog.</p></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="background:#066664;color:#fff;font-size:13px;font-weight:700;min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">3</div>
+            <div><div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:4px;">Molecular hydrogen recharges it</div><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">H2 crosses every cell membrane including the blood-brain barrier and selectively neutralises the most damaging free radicals — without touching the ones your immune system needs.</p></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="background:#066664;color:#fff;font-size:13px;font-weight:700;min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">4</div>
+            <div><div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:4px;">Sunlight and ionized water work together</div><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Infrared from morning sun expands the EZ layer. H2 water provides the electrons to keep it stable. Together they support your body's natural energy production at the cellular level.</p></div>
+          </div>
+        </div>
+        <div style="background:#e6f7f7;border-left:4px solid #066664;border-radius:0 12px 12px 0;padding:18px 22px;margin-bottom:20px;">
+          <p style="font-size:14px;color:#066664;font-style:italic;line-height:1.8;margin:0;">"A glass of 9.5 water and 10 minutes of morning sunlight is one of the most powerful cellular inputs you can give your body. That's not woo — that's biophysics."</p>
+        </div>
+        <a href="learn/index.html" class="eau-btn-outline">Read the full cell science →</a>
+      </div>
+
+      <!-- Dark stat panel -->
+      <div style="background:linear-gradient(145deg,#1a2240,#0a3a38);border-radius:16px;padding:32px;color:#fff;">
+        <p style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B1E9E8;margin:0 0 20px;">By the numbers</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
+          <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;"><span style="font-size:20px;font-weight:700;color:#FDBB89;white-space:nowrap;min-width:64px;">37T</span><span style="font-size:12px;color:rgba(177,233,232,.7);line-height:1.5;">cells in your body, each needing clean water to function</span></div>
+          <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;"><span style="font-size:20px;font-weight:700;color:#FDBB89;white-space:nowrap;min-width:64px;">70%</span><span style="font-size:12px;color:rgba(177,233,232,.7);line-height:1.5;">of your body is water — quality affects every system</span></div>
+          <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;"><span style="font-size:20px;font-weight:700;color:#FDBB89;white-space:nowrap;min-width:64px;">-70mV</span><span style="font-size:12px;color:rgba(177,233,232,.7);line-height:1.5;">healthy resting cell voltage — drops under oxidative stress</span></div>
+          <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;"><span style="font-size:20px;font-weight:700;color:#FDBB89;white-space:nowrap;min-width:64px;">0.5ppm</span><span style="font-size:12px;color:rgba(177,233,232,.7);line-height:1.5;">minimum dissolved H2 required for therapeutic effect</span></div>
+        </div>
+        <div style="background:linear-gradient(135deg,#0a3a38,#1a2240);border-radius:10px;padding:18px;text-align:center;">
+          <svg viewBox="0 0 260 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:260px;height:auto;display:block;margin:0 auto;">
+            <ellipse cx="50" cy="50" rx="36" ry="30" fill="rgba(6,102,100,.3)" stroke="#B1E9E8" stroke-width="1.5"/>
+            <ellipse cx="50" cy="50" rx="16" ry="13" fill="rgba(177,233,232,.2)" stroke="#B1E9E8" stroke-width="1"/>
+            <text x="50" y="54" text-anchor="middle" font-size="7" fill="#B1E9E8" font-family="Lato,sans-serif">nucleus</text>
+            <text x="50" y="88" text-anchor="middle" font-size="6.5" fill="rgba(177,233,232,.6)" font-family="Lato,sans-serif">healthy cell</text>
+            <path d="M90 50 L115 50" stroke="#FDBB89" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#ya)"/>
+            <defs><marker id="ya" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3z" fill="#FDBB89"/></marker>
+            <marker id="yb" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3z" fill="#3da8c8"/></marker></defs>
+            <text x="102" y="44" text-anchor="middle" font-size="6" fill="#FDBB89" font-family="Lato,sans-serif">H2 in</text>
+            <ellipse cx="155" cy="50" rx="36" ry="30" fill="rgba(61,168,200,.2)" stroke="#3da8c8" stroke-width="1.8"/>
+            <ellipse cx="155" cy="50" rx="16" ry="13" fill="rgba(61,168,200,.3)" stroke="#3da8c8" stroke-width="1"/>
+            <text x="155" y="54" text-anchor="middle" font-size="7" fill="#B1E9E8" font-family="Lato,sans-serif">charged</text>
+            <text x="155" y="88" text-anchor="middle" font-size="6.5" fill="rgba(177,233,232,.6)" font-family="Lato,sans-serif">H2 recharged</text>
+            <path d="M195 50 L218 50" stroke="#3da8c8" stroke-width="1.5" marker-end="url(#yb)"/>
+            <text x="207" y="44" text-anchor="middle" font-size="6" fill="#3da8c8" font-family="Lato,sans-serif">output</text>
+            <rect x="225" y="30" width="30" height="40" rx="4" fill="rgba(6,102,100,.2)" stroke="#066664" stroke-width="1.5"/>
+            <rect x="227" y="32" width="26" height="36" rx="2" fill="#066664"/>
+            <text x="240" y="54" text-anchor="middle" font-size="6.5" fill="#fff" font-weight="700" font-family="Lato,sans-serif">FULL</text>
+            <text x="240" y="63" text-anchor="middle" font-size="5.5" fill="#B1E9E8" font-family="Lato,sans-serif">charged</text>
+          </svg>
+          <p style="font-size:10px;color:rgba(177,233,232,.5);margin:10px 0 0;">your cell — recharged by H2 + EZ water</p>
+        </div>
+        <p style="font-size:11px;color:rgba(177,233,232,.4);margin:10px 0 0;text-align:center;">8 chapters · ~20 min read · free on the cells page</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  S7 — H2 QUALITY
+══════════════════════════════════ -->
+<section style="background:#ffffff;padding:72px 24px;">
+  <div style="max-width:680px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">Not all molecular hydrogen is equal</p>
+    <h2 style="font-size:clamp(22px,3vw,30px);font-weight:700;color:#066664;line-height:1.3;margin:0 0 14px;">H2 makes everything more bioavailable — <em style="font-style:italic;color:#50A19F;">what you start with matters enormously</em></h2>
+    <div class="eau-divider"></div>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.9;margin:0 0 28px;">Molecular hydrogen acts as a delivery enhancer — it makes nutrients and antioxidants more readily absorbed at the cellular level. But if you are adding H2 to poor quality water, you are making it easier for your cells to absorb whatever is already in it — including microplastics, chlorine and heavy metals. The source matters as much as the hydrogen itself.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin:0 0 28px;">
+      <div style="background:#fff0ec;border-left:3px solid #c04a3a;border-radius:0 10px 10px 0;padding:14px 18px;"><div style="font-size:13px;font-weight:700;color:#c04a3a;margin-bottom:4px;"><i class=ei-x></i> H2 tablets in tap water</div><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Adds hydrogen to unfiltered water — potentially increases cellular absorption of contaminants already present. Not the upgrade it appears to be.</p></div>
+      <div style="background:#fff0ec;border-left:3px solid #c04a3a;border-radius:0 10px 10px 0;padding:14px 18px;"><div style="font-size:13px;font-weight:700;color:#c04a3a;margin-bottom:4px;"><i class=ei-x></i> H2 tablets in bottled water</div><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Microplastics in most bottled water become more bioavailable with added H2. Expensive, wasteful and potentially counterproductive.</p></div>
+      <div style="background:#fff0ec;border-left:3px solid #c04a3a;border-radius:0 10px 10px 0;padding:14px 18px;"><div style="font-size:13px;font-weight:700;color:#c04a3a;margin-bottom:4px;"><i class=ei-x></i> Generic alkaline water machines</div><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Many produce minimal dissolved H2 despite a high pH reading. Cheap mesh plating degrades quickly and cannot self-clean. A high pH number alone is not therapeutic hydrogen.</p></div>
+      <div style="background:#e6f7f7;border-left:3px solid #066664;border-radius:0 10px 10px 0;padding:14px 18px;"><div style="font-size:13px;font-weight:700;color:#066664;margin-bottom:4px;">✓ Electrolyzed filtered water</div><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Water is filtered first, then ionized through electrolysis. H2 is produced within the water itself — not added after. Clean source, clean hydrogen, maximum benefit.</p></div>
+      <div style="background:#e6f7f7;border-left:3px solid #066664;border-radius:0 10px 10px 0;padding:14px 18px;"><div style="font-size:13px;font-weight:700;color:#066664;margin-bottom:4px;">✓ Measured dissolved hydrogen above 0.5 ppm</div><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Therapeutic benefit requires dissolved H2 above 0.5 ppm. Most tablets and generic machines do not measure or guarantee this. Know what you are actually drinking.</p></div>
+    </div>
+    <div style="background:#f4fafa;border-left:4px solid #066664;border-radius:0 12px 12px 0;padding:20px 24px;">
+      <p style="font-size:15px;color:#066664;font-style:italic;line-height:1.8;margin:0;">"The goal isn't just to add hydrogen to your water. The goal is clean, filtered, structured hydrogen-rich water that gives your cells exactly what they need — and nothing else."</p>
+    </div>
+
+<!-- H2 VISUAL EXPLAINER -->
+    <div style="margin-top:40px;background:#fff;border-radius:16px;border:2px solid #e0f0f0;overflow:hidden;">
+      <button onclick="toggleExpand('h2explainer',this)" style="width:100%;background:none;border:none;cursor:pointer;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;text-align:left;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="background:#e6f7f7;border-radius:10px;padding:10px;flex-shrink:0;">
+            <svg width="24" height="24" viewBox="0 0 44 44" fill="none">
+              <circle cx="12" cy="22" r="8" stroke="#066664" stroke-width="2" fill="rgba(6,102,100,.1)"/>
+              <circle cx="32" cy="22" r="8" stroke="#066664" stroke-width="2" fill="rgba(6,102,100,.1)"/>
+              <text x="8.5" y="26" font-size="10" fill="#066664" font-weight="700" font-family="Lato,sans-serif">H</text>
+              <text x="28.5" y="26" font-size="10" fill="#066664" font-weight="700" font-family="Lato,sans-serif">H</text>
+              <path d="M20 22 L24 22" stroke="#066664" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M26 8 L21 18 L26 18 L21 30" stroke="#FDBB89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div style="text-align:left;">
+            <div style="font-size:15px;font-weight:700;color:#066664;font-family:'Lato',Helvetica,sans-serif;">So what exactly is molecular hydrogen — and how does it work?</div>
+            <div style="font-size:12px;color:#50A19F;font-family:'Lato',Helvetica,sans-serif;margin-top:3px;">Tap to see the visual explainer</div>
+          </div>
+        </div>
+        <span class="eau-arrow" style="flex-shrink:0;margin-left:12px;"></span>
+      </button>
+
+      <div id="h2explainer" class="eau-expand-body">
+        <div style="padding:0 24px 28px;">
+
+          <!-- Flow diagram -->
+          <div style="background:#f4fafa;border-radius:12px;padding:20px;margin-bottom:24px;overflow-x:auto;">
+            <svg viewBox="0 0 700 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;height:auto;display:block;min-width:420px;">
+              <defs><marker id="h2arr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5z" fill="#066664"/></marker></defs>
+              <rect x="10" y="20" width="140" height="120" rx="12" fill="#e6f7f7" stroke="#066664" stroke-width="1.5"/>
+              <text x="80" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#066664" font-family="Lato,sans-serif">H2 WATER</text>
+              <circle cx="50" cy="85" r="16" fill="rgba(61,168,200,.2)" stroke="#3da8c8" stroke-width="1.5"/>
+              <text x="50" y="90" text-anchor="middle" font-size="9" fill="#1a7a9a" font-family="Lato,sans-serif">H2</text>
+              <circle cx="82" cy="95" r="12" fill="rgba(61,168,200,.15)" stroke="#3da8c8" stroke-width="1.2"/>
+              <text x="82" y="99" text-anchor="middle" font-size="8" fill="#1a7a9a" font-family="Lato,sans-serif">H2</text>
+              <circle cx="112" cy="78" r="14" fill="rgba(61,168,200,.2)" stroke="#3da8c8" stroke-width="1.5"/>
+              <text x="112" y="83" text-anchor="middle" font-size="9" fill="#1a7a9a" font-family="Lato,sans-serif">H2</text>
+              <text x="80" y="128" text-anchor="middle" font-size="9" fill="#50A19F" font-family="Lato,sans-serif">dissolved gas in water</text>
+              <path d="M154 80 L176 80" stroke="#066664" stroke-width="2" marker-end="url(#h2arr)"/>
+              <text x="165" y="72" text-anchor="middle" font-size="8" fill="#50A19F" font-family="Lato,sans-serif">you drink it</text>
+              <rect x="180" y="20" width="140" height="120" rx="12" fill="#fff" stroke="#066664" stroke-width="1.5"/>
+              <text x="250" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#066664" font-family="Lato,sans-serif">CELL MEMBRANE</text>
+              <ellipse cx="250" cy="88" rx="44" ry="36" fill="rgba(6,102,100,.06)" stroke="#066664" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="228" cy="80" r="8" fill="rgba(61,168,200,.3)" stroke="#3da8c8" stroke-width="1.2"/>
+              <text x="228" y="84" text-anchor="middle" font-size="7" fill="#1a7a9a" font-family="Lato,sans-serif">H2</text>
+              <circle cx="263" cy="93" r="8" fill="rgba(61,168,200,.3)" stroke="#3da8c8" stroke-width="1.2"/>
+              <text x="263" y="97" text-anchor="middle" font-size="7" fill="#1a7a9a" font-family="Lato,sans-serif">H2</text>
+              <text x="250" y="128" text-anchor="middle" font-size="9" fill="#50A19F" font-family="Lato,sans-serif">crosses every barrier</text>
+              <path d="M324 80 L348 80" stroke="#066664" stroke-width="2" marker-end="url(#h2arr)"/>
+              <text x="336" y="72" text-anchor="middle" font-size="8" fill="#50A19F" font-family="Lato,sans-serif">inside cell</text>
+              <rect x="352" y="20" width="140" height="120" rx="12" fill="#fff0ec" stroke="#c04a3a" stroke-width="1.5"/>
+              <text x="422" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#c04a3a" font-family="Lato,sans-serif">FREE RADICALS</text>
+              <text x="422" y="53" text-anchor="middle" font-size="9" fill="#c04a3a" font-family="Lato,sans-serif">neutralised</text>
+              <circle cx="398" cy="85" r="14" fill="rgba(192,74,58,.15)" stroke="#c04a3a" stroke-width="1.5"/>
+              <text x="398" y="90" text-anchor="middle" font-size="8" fill="#c04a3a" font-family="Lato,sans-serif">OH•</text>
+              <path d="M390 77 L406 93 M406 77 L390 93" stroke="#c04a3a" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="446" cy="85" r="10" fill="rgba(61,168,200,.2)" stroke="#3da8c8" stroke-width="1.2"/>
+              <text x="446" y="89" text-anchor="middle" font-size="7" fill="#1a7a9a" font-family="Lato,sans-serif">H2O</text>
+              <text x="422" y="110" text-anchor="middle" font-size="8.5" fill="#c04a3a" font-family="Lato,sans-serif">H2 + OH• = H2O</text>
+              <text x="422" y="128" text-anchor="middle" font-size="9" fill="#50A19F" font-family="Lato,sans-serif">converted to water. gone.</text>
+              <path d="M496 80 L520 80" stroke="#066664" stroke-width="2" marker-end="url(#h2arr)"/>
+              <text x="508" y="72" text-anchor="middle" font-size="8" fill="#50A19F" font-family="Lato,sans-serif">result</text>
+              <rect x="524" y="20" width="162" height="120" rx="12" fill="#e6f7f7" stroke="#066664" stroke-width="2"/>
+              <text x="605" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#066664" font-family="Lato,sans-serif">RECHARGED CELL</text>
+              <rect x="544" y="58" width="122" height="20" rx="4" fill="#066664"/>
+              <text x="605" y="72" text-anchor="middle" font-size="9" fill="#fff" font-weight="700" font-family="Lato,sans-serif">FULL CHARGE RESTORED</text>
+              <text x="605" y="95" text-anchor="middle" font-size="9" fill="#066664" font-family="Lato,sans-serif">energy · clarity · recovery</text>
+              <text x="605" y="110" text-anchor="middle" font-size="9" fill="#066664" font-family="Lato,sans-serif">reduced inflammation</text>
+              <text x="605" y="125" text-anchor="middle" font-size="9" fill="#066664" font-family="Lato,sans-serif">balanced hormones</text>
+            </svg>
+          </div>
+
+          <!-- 3 key facts -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px;">
+            <div style="background:#f4fafa;border-radius:10px;padding:16px;">
+              <div style="font-size:22px;font-weight:700;color:#066664;margin-bottom:4px;">Smallest</div>
+              <div style="font-size:13px;font-weight:700;color:#1a3a3a;margin-bottom:5px;">molecule in existence</div>
+              <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">H2 is 88x smaller than Vitamin C. It reaches places no other antioxidant can — including the mitochondria and the brain.</p>
+            </div>
+            <div style="background:#f4fafa;border-radius:10px;padding:16px;">
+              <div style="font-size:22px;font-weight:700;color:#066664;margin-bottom:4px;">Selective</div>
+              <div style="font-size:13px;font-weight:700;color:#1a3a3a;margin-bottom:5px;">targets only harmful radicals</div>
+              <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">Unlike other antioxidants, H2 only neutralises the most destructive free radicals — leaving the ones your immune system needs completely intact.</p>
+            </div>
+            <div style="background:#f4fafa;border-radius:10px;padding:16px;">
+              <div style="font-size:22px;font-weight:700;color:#066664;margin-bottom:4px;">1,000+</div>
+              <div style="font-size:13px;font-weight:700;color:#1a3a3a;margin-bottom:5px;">peer-reviewed studies</div>
+              <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">The most studied antioxidant in existence across 200+ disease models. Not a trend — a decade of serious research.</p>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div style="background:linear-gradient(135deg,#066664,#1a2240);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+            <div>
+              <p style="font-size:14px;font-weight:700;color:#fff;margin:0 0 4px;">Want the full cellular biology?</p>
+              <p style="font-size:12px;color:rgba(177,233,232,.7);margin:0;">8 chapters · free · the science behind why this changes everything</p>
+            </div>
+            <a href="learn/index.html" style="display:inline-block;background:#FDBB89;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:13px;font-weight:700;padding:10px 22px;border-radius:100px;text-decoration:none;white-space:nowrap;">Read the cell overview →</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!-- end H2 explainer -->
+
+  </div>
+</section>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  S8 — BRANCHES
+══════════════════════════════════ -->
+<section id="sec-branches" style="background:#f4fafa;padding:72px 24px;">
+  <div style="max-width:860px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">Find your branch</p>
+    <h2 style="font-size:clamp(22px,3vw,30px);font-weight:700;color:#066664;line-height:1.3;margin:0 0 14px;">Every body is different. Find where this matters most <em style="font-style:italic;color:#50A19F;">for you.</em></h2>
+    <div class="eau-divider"></div>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.9;margin:0 0 32px;max-width:580px;">Each branch covers the cellular biology behind that specific situation and what a real shift looks like for people in it. Go deep on yours, or wander freely — they all connect.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0 0 28px;">
+
+      <!-- Branch: Athletes -->
+      <a href="learn/athletes.html" class="eau-branch-card">
+        <svg class="eau-branch-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="8" r="5" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.1)"/>
+          <path d="M16 16 Q14 20 12 28 L16 28 L18 22 L22 26 L26 18 L30 28 L34 28 Q32 20 28 16 Q25 13 22 13 Q19 13 16 16Z" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.08)" stroke-linejoin="round"/>
+          <path d="M18 28 L14 38" stroke="#066664" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M26 26 L30 38" stroke="#066664" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M8 20 L16 20" stroke="#FDBB89" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 23 L13 23" stroke="#FDBB89" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Athletes &amp; Performance</div>
+        <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">Recovery time, endurance, and peak output all depend on what your cells are running on — and what's interfering with that process.</p>
+      </a>
+
+      <!-- Branch: Fertility -->
+      <a href="learn/fertility.html" class="eau-branch-card">
+        <svg class="eau-branch-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 6 Q28 10 30 18 Q32 26 26 32 Q22 36 18 32 Q12 26 14 18 Q16 10 22 6Z" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.08)"/>
+          <path d="M18 20 Q20 24 22 22 Q24 20 26 24" stroke="#50A19F" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path d="M22 32 L22 38" stroke="#066664" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M18 36 L26 36" stroke="#066664" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="22" cy="16" r="3" stroke="#FDBB89" stroke-width="1.5" fill="rgba(253,187,137,.2)"/>
+        </svg>
+        <div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Hormonal &amp; Fertility</div>
+        <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">Hormones are chemical signals. Cell membranes are the receivers. When the cellular environment is off, the signals get distorted and everything downstream gets harder.</p>
+      </a>
+
+      <!-- Branch: Gut + Skin -->
+      <a href="learn/gut-skin.html" class="eau-branch-card">
+        <svg class="eau-branch-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 10 Q10 14 12 20 Q14 26 10 30 Q8 36 16 38 Q22 40 26 34 Q30 28 28 22 Q26 16 30 12 Q32 8 26 6 Q20 4 16 8Z" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.08)"/>
+          <path d="M18 14 Q22 18 20 22 Q18 26 22 30" stroke="#50A19F" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <circle cx="32" cy="20" r="4" stroke="#FDBB89" stroke-width="1.5" fill="rgba(253,187,137,.15)"/>
+          <circle cx="34" cy="28" r="3" stroke="#FDBB89" stroke-width="1.5" fill="rgba(253,187,137,.1)"/>
+        </svg>
+        <div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Gut Health &amp; Skin</div>
+        <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">Your gut microbiome is 70% of your immune system. Your skin is a direct readout of your internal environment. Both show up first when water quality is wrong.</p>
+      </a>
+
+      <!-- Branch: Inflammation -->
+      <a href="learn/inflammation.html" class="eau-branch-card">
+        <svg class="eau-branch-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 4 L26 14 L38 14 L28 22 L32 34 L22 26 L12 34 L16 22 L6 14 L18 14 Z" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.1)" stroke-linejoin="round"/>
+          <path d="M18 14 L22 20 L26 14" stroke="#50A19F" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+          <path d="M22 20 L22 28" stroke="#50A19F" stroke-width="1.3"/>
+          <circle cx="22" cy="30" r="1.5" fill="#50A19F"/>
+        </svg>
+        <div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Inflammation &amp; Autoimmune</div>
+        <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">Chronic inflammation is a cellular environment problem. The environment is something you can change — and the H2 research here is among the most compelling in the field.</p>
+      </a>
+
+      <!-- Branch: Energy -->
+      <a href="learn/energy.html" class="eau-branch-card">
+        <svg class="eau-branch-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 4 L18 22 L24 22 L18 40 L32 18 L24 18 Z" stroke="#066664" stroke-width="1.8" fill="rgba(253,187,137,.2)" stroke-linejoin="round"/>
+          <circle cx="22" cy="22" r="17" stroke="#066664" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/>
+          <path d="M8 22 Q8 14 14 9" stroke="#B1E9E8" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M36 22 Q36 30 30 35" stroke="#B1E9E8" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Energy &amp; Focus</div>
+        <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">Fatigue is not a personality trait. It's a signal from cells that don't have what they need. The kind that doesn't fix with sleep or caffeine lives at the cellular level.</p>
+      </a>
+
+      <!-- Branch: Cancer -->
+      <a href="learn/index.html#cells-compare" class="eau-branch-card">
+        <svg class="eau-branch-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 6 C26 6 38 14 38 24 C38 34 30 40 22 40 C14 40 6 34 6 24 C6 14 18 6 22 6Z" stroke="#3da8c8" stroke-width="1.8" fill="rgba(61,168,200,.08)"/>
+          <path d="M16 22 L20 26 L28 18" stroke="#066664" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 12 L22 8" stroke="#3da8c8" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M30 14 L33 11" stroke="#3da8c8" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M14 14 L11 11" stroke="#3da8c8" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Cancer &amp; Healing</div>
+        <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">A growing body of peer-reviewed research on H2, radiation side-effect reduction and systemic oxidative stress. Shared for education — because you deserve full information.</p>
+      </a>
+
+      <!-- Branch: Planet -->
+      <a href="learn/planet.html" class="eau-branch-card">
+        <svg class="eau-branch-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="16" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.06)"/>
+          <ellipse cx="22" cy="22" rx="8" ry="16" stroke="#066664" stroke-width="1.3" fill="none"/>
+          <path d="M6 22 L38 22" stroke="#066664" stroke-width="1.3"/>
+          <path d="M8 16 Q16 18 22 16 Q28 14 36 16" stroke="#50A19F" stroke-width="1.2" fill="none"/>
+          <path d="M8 28 Q16 26 22 28 Q28 30 36 28" stroke="#50A19F" stroke-width="1.2" fill="none"/>
+          <path d="M22 6 Q18 10 16 14" stroke="#FDBB89" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Planet &amp; Wallet</div>
+        <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">The real cost of bottled water — to your health, your wallet, and the planet — is higher than almost anyone realises. This branch makes the numbers undeniable.</p>
+      </a>
+
+      <a href="uses/index.html" class="eau-branch-card">
+        <svg class="eau-branch-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="6" width="24" height="32" rx="6" stroke="#066664" stroke-width="1.8" fill="rgba(6,102,100,.08)"/>
+          <path d="M22 12 L17 22 L22 22 L17 34" stroke="#FDBB89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 18 L5 18" stroke="#B1E9E8" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M10 22 L5 22" stroke="#B1E9E8" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M10 26 L5 26" stroke="#B1E9E8" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="34" cy="14" r="3" stroke="#FDBB89" stroke-width="1.5" fill="rgba(253,187,137,.15)"/>
+          <path d="M32 22 L36 22" stroke="#50A19F" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M32 26 L36 26" stroke="#50A19F" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Ionizer Uses &amp; Protocols</div>
+        <p style="font-size:12px;color:#5a8080;line-height:1.6;margin:0;">What each pH level actually does — from 2.5 strong acid to 11.5 strong alkaline. Cleaning, cooking, beauty, pets, plants and more. The full practical guide.</p>
+      </a>
+
+    </div>
+
+    <div style="text-align:center;">
+      <button onclick="openBook()" class="eau-btn-primary" style="font-size:15px;">Not sure which is yours? Let's talk it through →</button>
+      <p style="font-size:12px;color:#50A19F;margin:10px 0 0;">Free 30-minute call · no pressure</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  S9 — MYTH BUSTER
+══════════════════════════════════ -->
+<section style="background:#ffffff;padding:72px 24px;">
+  <div style="max-width:680px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 10px;">The #1 question we get</p>
+    <span style="display:inline-block;background:#FDBB89;color:#066664;font-size:11px;font-weight:700;padding:5px 16px;border-radius:100px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:20px;">Myth busted</span>
+    <h2 style="font-size:clamp(20px,3vw,26px);font-weight:700;color:#066664;line-height:1.35;margin:0 0 20px;">Won't drinking high-pH water mess with my stomach acid?</h2>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.9;margin:0 0 16px;">This is the most common concern — and it comes from a marketing translation problem. When Japanese manufacturers first brought electrolyzed water to Western markets in the 1990s, the shorthand became "alkaline water" — a description of a byproduct, not the actual mechanism. What got lost: the therapeutic agent is dissolved molecular hydrogen gas (H2), not the pH number.</p>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.9;margin:0 0 24px;">H2 is an electrically neutral gas molecule — it does not interact with your stomach acid at all. It passes directly through cell membranes and is absorbed before it ever reaches the stomach. Your body buffers any pH shift instantly, just as it does when you eat a lemon or drink sparkling water. The high pH is a side effect of electrolysis. The H2 is what actually matters.</p>
+    <div style="background:#f4fafa;border-radius:12px;padding:18px 22px;">
+      <p style="font-size:13px;color:#2a4a49;line-height:1.75;margin:0;"><i class=ei-bulb></i> When you hear "ionized water" or "alkaline water" from quality machines, look for dissolved H2 concentration in ppm — that is the number that actually tells you something.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  S10 — TESTIMONIALS
+══════════════════════════════════ -->
+<section style="padding:64px 24px;background:#066664;">
+  <div style="max-width:860px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin-bottom:10px;text-align:center;">What people are experiencing</p>
+    <h2 style="font-size:clamp(22px,3vw,28px);font-weight:700;color:#f4fafa;text-align:center;margin-bottom:28px;">Real results across every branch</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+      <div style="background:#fff;border:1px solid #cde8e8;border-radius:12px;padding:22px;"><div style="color:#FDBB89;font-size:14px;margin-bottom:10px;">★★★★★</div><p style="font-size:13px;color:#1a3a3a;line-height:1.65;margin-bottom:14px;font-style:italic;">"My joint pain dropped in the first two weeks. Six months in and my coach noticed the change before I even told him."</p><div style="font-size:12px;font-weight:700;color:#066664;">Sarah M.</div><div style="font-size:11px;color:#50A19F;">Inflammation branch</div></div>
+      <div style="background:#fff;border:1px solid #cde8e8;border-radius:12px;padding:22px;"><div style="color:#FDBB89;font-size:14px;margin-bottom:10px;">★★★★★</div><p style="font-size:13px;color:#1a3a3a;line-height:1.65;margin-bottom:14px;font-style:italic;">"Gut issues I had for years started resolving within a month. The 6.0 skin protocol changed my eczema completely."</p><div style="font-size:12px;font-weight:700;color:#066664;">Priya K.</div><div style="font-size:11px;color:#50A19F;">Gut &amp; skin branch</div></div>
+      <div style="background:#fff;border:1px solid #cde8e8;border-radius:12px;padding:22px;"><div style="color:#FDBB89;font-size:14px;margin-bottom:10px;">★★★★★</div><p style="font-size:13px;color:#1a3a3a;line-height:1.65;margin-bottom:14px;font-style:italic;">"Recovery times are genuinely faster. I am sleeping better and my morning energy is something I have not felt in years."</p><div style="font-size:12px;font-weight:700;color:#066664;">Marcus T.</div><div style="font-size:11px;color:#50A19F;">Athletes branch</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══════════════════════════════════
+  S11 — FINAL CTA — guided funnel flow
+══════════════════════════════════ -->
+<section id="sec-cta" style="background:#e6f7f7;padding:72px 24px;text-align:center;">
+  <div style="max-width:640px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 12px;">Your next step</p>
+    <h2 style="font-size:clamp(22px,3vw,32px);font-weight:700;color:#066664;line-height:1.3;margin:0 0 16px;">Ready to see what changes when the <em style="font-style:italic;color:#50A19F;">foundation is right?</em></h2>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.8;margin:0 auto 44px;max-width:500px;">Follow the path. Each step builds on the last.</p>
+
+    <!-- Step 1 -->
+    <div style="background:#fff;border-radius:16px;padding:24px;margin-bottom:14px;border:1.5px solid #cde8e8;text-align:left;display:flex;gap:18px;align-items:flex-start;">
+      <div style="background:#066664;color:#fff;font-size:14px;font-weight:700;min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">1</div>
+      <div style="flex:1;">
+        <div style="font-size:15px;font-weight:700;color:#066664;margin-bottom:4px;">Understand what your water is doing inside you</div>
+        <p style="font-size:13px;color:#2a4a49;line-height:1.6;margin:0 0 14px;">The free, plain-language guide to your cells, with interactive pieces you can tap through. No account needed.</p>
+        <a href="learn/index.html" class="eau-btn-primary" style="font-size:13px;padding:10px 22px;">Learn how your cells work →</a>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div style="background:#fff;border-radius:16px;padding:24px;margin-bottom:14px;border:1.5px solid #cde8e8;text-align:left;display:flex;gap:18px;align-items:flex-start;">
+      <div style="background:#066664;color:#fff;font-size:14px;font-weight:700;min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">2</div>
+      <div style="flex:1;">
+        <div style="font-size:15px;font-weight:700;color:#066664;margin-bottom:4px;">See what's in your water — and what it's costing you</div>
+        <p style="font-size:13px;color:#2a4a49;line-height:1.6;margin:0 0 14px;">Look up your tap water by zip code. Run the bottled water calculator. See exactly what you're drinking and how much you're spending on microplastics.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="whats-in-my-tap/index.html" class="eau-btn-teal" style="font-size:13px;padding:10px 20px;">What's in my water →</a>
+          <a href="calculator/index.html" class="eau-btn-outline" style="font-size:13px;padding:9px 20px;">Cost calculator →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div style="background:#fff;border-radius:16px;padding:24px;margin-bottom:14px;border:1.5px solid #cde8e8;text-align:left;display:flex;gap:18px;align-items:flex-start;">
+      <div style="background:#066664;color:#fff;font-size:14px;font-weight:700;min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">3</div>
+      <div style="flex:1;">
+        <div style="font-size:15px;font-weight:700;color:#066664;margin-bottom:4px;">See everything your water can do</div>
+        <p style="font-size:13px;color:#2a4a49;line-height:1.6;margin:0 0 14px;">The H2Eau Guide: every water type and every use, from drinking and cooking to skin, beauty, cleaning and garden.</p>
+        <a href="uses/index.html" class="eau-btn-teal" style="font-size:13px;padding:10px 20px;">Explore the uses →</a>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div style="background:linear-gradient(135deg,#066664,#1a2240);border-radius:16px;padding:24px;text-align:left;display:flex;gap:18px;align-items:flex-start;">
+      <div style="background:#FDBB89;color:#066664;font-size:14px;font-weight:700;min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">4</div>
+      <div style="flex:1;">
+        <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;">Ready to get your machine — or want a personalised plan first?</div>
+        <p style="font-size:13px;color:rgba(177,233,232,.8);line-height:1.6;margin:0 0 16px;">Go straight to checkout, or book a free call with Maddie first. Let's chat about zero down if that's something you're looking for, or I'll help you with different financing options. No pressure.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button onclick="openBook()" class="eau-btn-primary" style="font-size:13px;padding:10px 22px;">Book a free call with Maddie →</button><a href="https://maddiegalloway.buysite.cc" target="_blank" rel="noopener" class="eau-btn-outline" style="font-size:13px;padding:10px 20px;color:#B1E9E8;border-color:rgba(177,233,232,.4);">Go to checkout →</a>
+        </div>
+        <div style="margin-top:14px;background:rgba(255,255,255,.05);border-radius:8px;padding:12px 16px;border-left:3px solid rgba(253,187,137,.4);">
+          <p style="font-size:12px;color:rgba(177,233,232,.65);line-height:1.65;margin:0;"><strong style="color:rgba(255,255,255,.8);">Want to talk it through?</strong> Book a free call and we'll go over your specific situation, your water and your budget. No pitch, just answers.</p>
+        </div>
+        <p style="font-size:11px;color:rgba(177,233,232,.35);margin:8px 0 0;">Free call · no obligation · on your timeline</p>
+      </div>
+    </div>
+
+    <p style="font-size:12px;color:#50A19F;margin-top:24px;">On your timeline · No pressure · Knowledge is power</p>
+  </div>
+</section>
+
+
+<section style="background:#f4fafa;border-top:1px solid #d8eeee;padding:24px 24px;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:760px;margin:0 auto;text-align:center;">
+    <div style="width:40px;height:1px;background:#85C7C7;margin:0 auto 14px;"></div>
+    <p style="font-size:11px;color:#7a9a9a;line-height:1.8;margin:0;">
+      <strong style="color:#50A19F;">Educational purposes only.</strong>
+      The information on this website is intended for general educational and informational purposes only and does not constitute medical advice, diagnosis or treatment.
+      Individual results vary. Always consult a qualified and licensed healthcare professional before making any changes to your health regimen or if you have or suspect a medical condition.
+    </p>
+  </div>
+</section>
+
+
+<template data-later="quiz">
+<!-- ══════════════════════════════════════════════
+     SECTION 11 — QUIZ CTA (soft teal, not dark)
+     ══════════════════════════════════════════════ -->
+<section style="background:#e6f7f7;padding:72px 24px;text-align:center;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:560px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 12px;">Your personalized path</p>
+    <h2 style="font-size:28px;font-weight:700;color:#066664;line-height:1.3;margin:0 0 14px;">Find out exactly how this helps <em style="font-style:italic;color:#50A19F;">your</em> situation</h2>
+    <div style="width:36px;height:3px;background:#FDBB89;border-radius:2px;margin:0 auto 24px;"></div>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.75;margin:0 0 28px;">Seven quick questions about your health, your water and what matters most to you. We use your answers to send you to the right branch and personalize every email we send. Takes 60 seconds.</p>
+    <button onclick="openQuiz()" style="display:inline-block;background:#FDBB89;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:16px;font-weight:700;padding:16px 32px;border-radius:100px;border:none;cursor:pointer;margin-bottom:12px;">Take the quiz now →</button>
+    <p style="font-size:12px;color:#85C7C7;margin:0;">Free · no account needed · name and email at the very end</p>
+  </div>
+</section>
+
+
+</template>
+<!-- ══════════════════════════════════════════════
+     SECTION 12 — DOCUMENTARY EMAIL FORM
+     ══════════════════════════════════════════════ -->
+<section style="background:#f4fafa;padding:56px 24px;text-align:center;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:500px;margin:0 auto;">
+    <p style="font-size:13px;color:#5a8080;margin:0 0 16px;">Or get notified when the Water Hub documentary drops</p>
+    <form class="sub-form" data-interest="Water film / documentary" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" required placeholder="Your email" aria-label="Your email" autocomplete="email" style="flex:1;min-width:200px;padding:13px 16px;border:2px solid #cde8e8;border-radius:100px;font:15px Lato,Helvetica,sans-serif;color:#1a3a3a"><button type="submit" style="background:#FDBB89;color:#066664;border:none;border-radius:100px;padding:13px 24px;font:700 15px Lato,Helvetica,sans-serif;cursor:pointer">Notify me</button></form><p class="sub-done" style="display:none;margin:12px 0 0;font-weight:700;color:#066664;text-align:center">You're on the list. Thank you for being here.</p>
+    <p style="font-size:11px;color:#85C7C7;margin:10px 0 0;">No spam ever · Unsubscribe any time</p>
+  </div>
+</section>
+
+
+
+
+
+<!-- ══ DISCLAIMER ══ -->
+<div style="background:#f4fafa;padding:24px;text-align:center;border-top:1px solid #cde8e8;">
+  <p style="font-size:12px;color:#5a8080;max-width:700px;margin:0 auto;line-height:1.7;"><strong>Educational purposes only.</strong> The information on this website is intended for general educational and informational purposes only and does not constitute medical advice, diagnosis or treatment. Individual results vary. Always consult a qualified and licensed healthcare professional before making any changes to your health regimen or if you have or suspect a medical condition.</p>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer style="background:#1a2240;padding:40px 24px;text-align:center;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;">
+    <img src="img/eauco-hub-logo.png" alt="Eau Co Hub" style="width:28px;height:28px;border-radius:50%;object-fit:cover;display:block;">
+    <div style="color:#fff;font-size:15px;font-weight:700;letter-spacing:.04em;">Eau Co Hub</div>
+  </div>
+  <p style="color:rgba(177,233,232,.4);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 16px;">Elevate · Align · Unlock</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-bottom:20px;">
+    <a href="learn/index.html" style="color:rgba(177,233,232,.5);font-size:12px;text-decoration:none;">How Cells Work</a>
+    <a href="whats-in-my-tap/index.html" style="color:rgba(177,233,232,.5);font-size:12px;text-decoration:none;">What's in My Water</a>
+    <a href="calculator/index.html" style="color:rgba(177,233,232,.5);font-size:12px;text-decoration:none;">Cost Calculator</a>
+    <a href="https://maddiegalloway.buysite.cc" target="_blank" rel="noopener" style="color:rgba(177,233,232,.5);font-size:12px;text-decoration:none;">Shop</a>
+    <a href="uses/index.html" style="color:rgba(177,233,232,.5);font-size:12px;text-decoration:none;">Uses</a>
+    <a href="https://eaucohub.com/termsconditions" target="_blank" rel="noopener" style="color:rgba(177,233,232,.5);font-size:12px;text-decoration:none;">Terms &amp; Privacy</a>
+  </div>
+  <p style="color:rgba(177,233,232,.25);font-size:11px;margin:0;">©2026 EAUCO Hub · All Rights Reserved</p>
+  <p style="color:rgba(177,233,232,.2);font-size:10px;margin:8px 0 0;line-height:1.6;">Maddie Galloway / ElevateAlign is an independent distributor of Enagic USA, Inc. and is not employed by or acting on behalf of Enagic USA, Inc. This site is not a part of the Facebook website or Facebook, Inc. Additionally this website is NOT endorsed by Facebook in any way.</p>
 </footer>
 
-<!-- WELCOME POPUP -->
+</div>
 <div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
   <div class="wl-card">
     <button class="wl-x" id="wlX" aria-label="Close">&times;</button>
@@ -394,53 +1250,26 @@
     <div class="save-how" id="saveHow1"></div>
   </div>
 </div>
-
 <script>
-/* ===== When the water film is ready, paste its link here (YouTube, Vimeo, or an .mp4) ===== */
-var FILM_URL = '';
-
-(function(){
-  function $(id){return document.getElementById(id)}
-  /* welcome popup, first visit only */
-  var wl=$('wl');
-  function closeWl(){wl.classList.remove('show');try{localStorage.setItem('h2eau_welcomed','1')}catch(e){}}
+/* ===== Paste video links here when they're ready (YouTube, Vimeo or .mp4). Until then they stay hidden. ===== */
+var START_VIDEO = '';  // the 2-minute "how to use this site" video
+var FILM_URL    = '';  // the water film / documentary
+function embed(u){var yt=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/),vm=u.match(/vimeo\.com\/(?:video\/)?(\d+)/),st='position:absolute;inset:0;width:100%;height:100%;border:0';
+  if(yt)return '<iframe src="https://www.youtube.com/embed/'+yt[1]+'?rel=0" style="'+st+'" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  if(vm)return '<iframe src="https://player.vimeo.com/video/'+vm[1]+'" style="'+st+'" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  return '<video controls playsinline preload="metadata" src="'+u+'" style="'+st+'"></video>';}
+function docClick(){if(FILM_URL){document.getElementById('filmFrame').innerHTML=embed(FILM_URL);document.getElementById('eauFilmModal').style.display='flex';document.body.style.overflow='hidden';}else{document.getElementById('eauDocModal').style.display='flex';document.body.style.overflow='hidden';}}
+function closeFilm(){document.getElementById('eauFilmModal').style.display='none';document.getElementById('filmFrame').innerHTML='';document.body.style.overflow='';}
+document.addEventListener('DOMContentLoaded',function(){
+  if(START_VIDEO){document.getElementById('startVidFrame').innerHTML=embed(START_VIDEO);document.getElementById('startVid').style.display='block';}
+  if(FILM_URL){document.getElementById('docKicker').textContent='The water film · now playing';document.getElementById('docBtn').textContent='Watch now →';}
+  var wl=document.getElementById('wl');function closeWl(){wl.classList.remove('show');try{localStorage.setItem('h2eau_welcomed','1')}catch(e){}}
   var seen=null;try{seen=localStorage.getItem('h2eau_welcomed')}catch(e){}
-  if(!seen&&!location.hash){setTimeout(function(){wl.classList.add('show')},700)}
-  $('wlX').onclick=closeWl;
-  $('wlGo').onclick=function(){closeWl();$('doing').scrollIntoView({behavior:'smooth'})};
+  if(!seen&&!location.hash)setTimeout(function(){wl.classList.add('show')},700);
+  document.getElementById('wlX').onclick=closeWl;document.getElementById('wlGo').onclick=closeWl;
   wl.addEventListener('click',function(e){if(e.target===wl)closeWl()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWl()});
-
-  /* doing all the right things */
-  var dc=$('doingChips'),out=$('doingOut');
-  dc.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-    b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
-    var n=dc.querySelectorAll('[aria-pressed=true]').length;
-    if(!n){out.classList.remove('lit');out.textContent='Tap the ones that are true for you.';return;}
-    out.classList.add('lit');
-    out.innerHTML='<b>'+n+' of 8.</b> '+(n>=4?'That\'s real commitment, and it deserves to be celebrated.':'Every one of those counts. You\'re already showing up for yourself.')+
-      ' And yet the thing you do most often, every single day, is drink water. If your water is only hydrating you, that\'s the piece most people miss.'+
-      '<br><a class="btn btn-peach" href="#missing">Show me the missing piece</a>';});
-
-  /* water film slot (hidden until FILM_URL is set) */
-  if(FILM_URL){var u=FILM_URL,h;var yt=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/),vm=u.match(/vimeo\.com\/(\d+)/);
-    if(yt)h='<iframe src="https://www.youtube.com/embed/'+yt[1]+'" allow="fullscreen; picture-in-picture" allowfullscreen title="Water film"></iframe>';
-    else if(vm)h='<iframe src="https://player.vimeo.com/video/'+vm[1]+'" allow="fullscreen; picture-in-picture" allowfullscreen title="Water film"></iframe>';
-    else h='<video controls preload="metadata" playsinline src="'+u+'"></video>';
-    $('filmFrame').innerHTML=h;$('film').classList.add('on');}
-
-  /* zip lookup */
-  $('zipForm').addEventListener('submit',function(e){e.preventDefault();var z=$('zip').value.trim();
-    if(/^\d{5}$/.test(z))window.open('https://www.ewg.org/tapwater/search-results.php?zip5='+z+'&searchtype=zip','_blank','noopener');});
-
-  /* water spend */
-  function m(v){return '$'+Math.round(v).toLocaleString('en-US')}
-  function spend(){var p=+$('pp').value,w=+$('bw').value,yr=p*w*52;
-    $('ppV').textContent=p;$('bwV').textContent='$'+w;$('spendYr').textContent=m(yr);
-    $('spendMath').textContent='$'+w+' a week × '+p+(p>1?' people':' person')+' × 52 weeks';
-    $('spend10').textContent='That\'s about '+m(yr*10)+' over 10 years.';}
-  ['pp','bw'].forEach(function(id){$(id).addEventListener('input',spend)});spend();
-})();
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeWl();closeFilm();}});
+});
 </script>
 </body>
 </html>

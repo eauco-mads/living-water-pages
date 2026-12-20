@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bottled Water Cost Calculator · H2Eau</title>
+<meta name="description" content="How much is bottled water really costing you? Pick your brand, run your real numbers, and see your 1, 5 and 10-year cost and what you could save instead.">
+<meta property="og:title" content="Bottled Water Cost Calculator · H2Eau">
+<meta property="og:description" content="How much is bottled water really costing you? Pick your brand, run your real numbers, and see your 1, 5 and 10-year cost and what you could save instead.">
+<meta property="og:image" content="https://eauco-mads.github.io/living-water-pages/h2eau/img/logo.png">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="theme-color" content="#066664">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../icons.css">
+<style>
+.ghl{font-family:'Lato',Helvetica,sans-serif;font-size:16px;line-height:normal;color:#1a3a3a;background:#fff}
+:where(.ghl) :is(h1,h2,h3,h4,h5,h6,p,a,section,nav,header,footer,main,details,summary,img,video,iframe,ul,ol,li,em,strong,b,button,input,select,textarea,label,blockquote,figure,figcaption,sup,sub,small,table,th,td,hr,span){all:revert;box-sizing:border-box}
+:where(.ghl) :is(img,video,iframe){max-width:100%}
+:where(.ghl) summary::after{content:none}
+:where(.ghl) *{box-sizing:border-box}
+.site-head .nav a{padding:9px 11px}
+</style><script src="../learn/save.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../img/logo.png" alt="">H2Eau</a>
+    <button class="menu-btn" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
+    <nav class="nav">
+      <a href="../index.html">Start Here</a>
+      <a href="../learn/index.html">Learn</a>
+      <a href="../uses/index.html">Uses</a>
+      <a href="../calculator/index.html" aria-current="page">Water Calculator</a>
+      <a href="../whats-in-my-tap/index.html">What's In My Tap</a>
+      <a href="../business.html">For Business</a>
+      <a href="../earn.html">Earn With It</a>
+    </nav>
+  </div>
+</header>
+<div class="ghl">
+<!-- SECTION 5 — BOTTLED WATER CALCULATOR -->
+<a id="calcSection" style="display:block;position:relative;top:-20px;"></a>
+<section style="background:#f4fafa;padding:64px 24px;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:900px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">The true cost</p>
+    <h2 style="font-size:26px;font-weight:700;color:#066664;line-height:1.3;margin:0 0 8px;">How Much Is Bottled Water Actually Costing You?</h2>
+    <p style="font-size:15px;color:#2a4a49;margin:0 0 6px;line-height:1.7;">Most people spend more on bottled water in a year than a whole-home filtration solution costs over its entire lifetime.</p>
+    <p id="stateNote" hidden style="display:none;font-size:13px;color:#50A19F;margin:0 0 24px;padding:10px 14px;background:#e6f7f7;border-radius:8px;border-left:3px solid #066664;line-height:1.65;"></p>
+    <p style="font-size:0;margin:0 0 24px;" id="stateNoteSpace"></p>
+
+    <div class="calc-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+
+      <!-- LEFT: inputs -->
+      <div style="background:#fff;border-radius:16px;padding:28px 24px;border:1.5px solid #cde8e8;">
+        <h3 style="font-size:11px;font-weight:700;color:#50A19F;text-transform:uppercase;letter-spacing:.1em;margin:0 0 18px;">Your Bottled Water Habit</h3>
+
+        <div style="margin-bottom:16px;">
+          <label style="font-size:11px;font-weight:700;color:#50A19F;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:6px;">How do you usually buy it?</label>
+          <select id="wBuy" onchange="setBrandPrice()" class="eau-select">
+            <option value="case">Cases or multipacks (24-pack, 35-pack...)</option>
+            <option value="single">Single bottles (gas station, store cooler, restaurant)</option>
+          </select>
+        </div>
+        <!-- Brand selector -->
+        <div style="margin-bottom:20px;">
+          <label style="font-size:11px;font-weight:700;color:#50A19F;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:4px;">Which brand do you buy?</label>
+          <p style="font-size:11px;color:#85C7C7;margin:0 0 8px;">Select your brand and we fill in a typical price. Change it to what you actually pay.</p>
+          <select id="wBrand" onchange="setBrandPrice()" class="eau-select">
+            <option value="">Select your brand to calculate</option>
+            <optgroup label="Budget / Generic"><option value="generic">Store Brand / Generic</option></optgroup>
+            <optgroup label="Filtered Tap (branded)">
+              <option value="aquafina">Aquafina (PepsiCo)</option>
+              <option value="dasani">Dasani (Coca-Cola)</option>
+              <option value="nestle">Nestlé Pure Life</option>
+            </optgroup>
+            <optgroup label="Spring Water">
+              <option value="polandspring">Poland Spring</option>
+              <option value="deerpark">Deer Park / Ozarka / Arrowhead</option>
+              <option value="crystalgeyser">Crystal Geyser</option>
+              <option value="fiji">FIJI (artesian)</option>
+              <option value="evian">Evian</option>
+              <option value="icelandic">Icelandic Glacial</option>
+              <option value="mountainvalley">Mountain Valley</option>
+              <option value="waiakea">Waiakea (Hawaii)</option>
+            </optgroup>
+            <optgroup label="Premium / Enhanced">
+              <option value="smartwater">Smart Water</option>
+              <option value="lifewtr">LIFEWTR</option>
+              <option value="liquideath">Liquid Death</option>
+              <option value="voss">Voss</option>
+            </optgroup>
+            <optgroup label="Alkaline (pH-focused)">
+              <option value="essentia">Essentia</option>
+              <option value="core">CORE</option>
+              <option value="evamor">Evamor</option>
+            </optgroup>
+          </select>
+        </div>
+        <div style="margin:0 0 20px;">
+          <label for="wPrice" style="display:block;font-size:13px;font-weight:700;color:#066664;margin:0 0 8px;">Price per 16.9 oz bottle</label>
+          <div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:700;color:#066664;">$</span><input id="wPrice" type="number" min="0" step="0.01" value="" placeholder="0.00" inputmode="decimal" oninput="calcBottledWater()" style="width:120px;padding:11px 14px;border:2px solid #cde8e8;border-radius:12px;font:16px Lato,Helvetica,sans-serif;color:#066664;"></div>
+          <p style="font-size:11px;color:#85C7C7;margin:6px 0 0;">Buy gallon jugs or bigger bottles? A gallon is about 7.5 bottles, so a $1.50 gallon is about $0.20 a bottle.</p>
+        </div>
+
+        <!-- Sliders -->
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <label style="font-size:11px;font-weight:700;color:#50A19F;text-transform:uppercase;letter-spacing:.1em;">Bottles per person, per day</label>
+            <span id="bpdDisplay" style="font-size:18px;font-weight:700;color:#066664;">2</span>
+          </div>
+          <input id="wBPD" type="range" min="1" max="10" value="2" oninput="document.getElementById('bpdDisplay').textContent=this.value;calcBottledWater();">
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <label style="font-size:11px;font-weight:700;color:#50A19F;text-transform:uppercase;letter-spacing:.1em;">People in your household</label>
+            <span id="pplDisplay" style="font-size:18px;font-weight:700;color:#066664;">2</span>
+          </div>
+          <input id="wPPL" type="range" min="1" max="8" value="2" oninput="document.getElementById('pplDisplay').textContent=this.value;calcBottledWater();">
+        </div>
+      </div>
+
+      <!-- RIGHT: results -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="background:#fff;border-radius:16px;padding:28px 24px;border:1.5px solid #cde8e8;text-align:center;">
+          <div id="rAnnual" style="font-size:22px;font-weight:700;color:#50A19F;line-height:1.2;min-height:60px;display:flex;align-items:center;justify-content:center;">Select a brand above</div>
+          <div style="font-size:13px;color:#85C7C7;margin-top:4px;">per year on bottled water</div><div id="rMath" style="font-size:12px;color:#50A19F;margin-top:10px;line-height:1.5;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:#fff;border-radius:12px;padding:16px;border:1.5px solid #cde8e8;text-align:center;"><div id="rMonthly" style="font-size:20px;font-weight:700;color:#066664;">—</div><div style="font-size:11px;color:#85C7C7;margin-top:3px;">per month</div></div>
+          <div style="background:#fff;border-radius:12px;padding:16px;border:1.5px solid #cde8e8;text-align:center;"><div id="r5yr" style="font-size:20px;font-weight:700;color:#066664;">—</div><div style="font-size:11px;color:#85C7C7;margin-top:3px;">over 5 years</div></div>
+          <div style="background:#fff;border-radius:12px;padding:16px;border:1.5px solid #cde8e8;text-align:center;"><div id="rBpy" style="font-size:20px;font-weight:700;color:#066664;">—</div><div style="font-size:11px;color:#85C7C7;margin-top:3px;">plastic bottles/year</div></div>
+          <div style="background:#fff;border-radius:12px;padding:16px;border:1.5px solid #cde8e8;text-align:center;"><div id="r10yr" style="font-size:20px;font-weight:700;color:#066664;">—</div><div style="font-size:11px;color:#85C7C7;margin-top:3px;">over 10 years</div></div>
+        </div>
+        <div style="background:#fff;border-radius:12px;padding:18px 20px;border:1.5px solid #cde8e8;">
+          <p style="font-size:10px;font-weight:700;color:#50A19F;text-transform:uppercase;letter-spacing:.12em;margin:0 0 12px;">What you could save each year instead</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;"><div style="font-size:13px;color:#2a4a49;"><i class=ei-sprout></i> Free local spring<br><span style="font-size:11px;color:#85C7C7;">about $100/yr in gas and glass jugs</span></div><div id="cSpring" style="font-size:13px;font-weight:700;color:#066664;">—</div></div>
+            <div style="display:flex;justify-content:space-between;"><div style="font-size:13px;color:#2a4a49;"><i class=ei-cube></i> Pitcher filter (Brita, etc.)<br><span style="font-size:11px;color:#85C7C7;">about $30 pitcher + $80/yr filters</span></div><div id="cPitcher" style="font-size:13px;font-weight:700;color:#066664;">—</div></div>
+            <div style="display:flex;justify-content:space-between;"><div style="font-size:13px;color:#2a4a49;"><i class=ei-drop></i> Under-sink RO system<br><span style="font-size:11px;color:#85C7C7;">about $300 to install + $100/yr filters</span></div><div id="cRO" style="font-size:13px;font-weight:700;color:#066664;">—</div></div>
+            <div style="display:flex;justify-content:space-between;border-top:1px solid #e0f0f0;padding-top:8px;margin-top:2px;"><div style="font-size:13px;font-weight:700;color:#066664;"><i class=ei-bolt></i> Pre-filter + H₂ Ionizer<br><span style="font-size:11px;color:#85C7C7;font-weight:400;">one-time investment + about $120/yr filters</span></div><div id="cH2" style="font-size:13px;font-weight:700;color:#066664;">—</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<p style="max-width:980px;margin:-28px auto 0;padding:0 24px 40px;background:#f4fafa;font-size:11px;color:#7a9a9a;line-height:1.7;text-align:center;font-family:'Lato',Helvetica,sans-serif;">Estimates only. Brand prices are typical U.S. store prices for a 16.9 oz bottle and vary by store and region. Savings are your yearly bottled water cost minus each option's ongoing yearly cost, after any one-time setup. <a href="#" onclick="openBook();return false;" style="color:#066664;font-weight:700;">Want your real break-even on an ionizer? Ask me.</a></p><section style="background:#fff;padding:44px 24px;text-align:center;font-family:'Lato',Helvetica,sans-serif;"><div style="max-width:620px;margin:0 auto;"><p style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">Next</p><h2 style="font-size:24px;font-weight:700;color:#066664;margin:0 0 10px;">Now see what's in the water you're paying for.</h2><p style="font-size:14px;color:#2a4a49;line-height:1.7;margin:0 0 18px;">Look up your tap water by zip code. Free, no email needed.</p><a href="../whats-in-my-tap/index.html" style="display:inline-block;background:#066664;color:#fff;font-size:15px;font-weight:700;padding:14px 28px;border-radius:100px;text-decoration:none;">What's in my tap? →</a></div></section><!-- SECTION 8 — COMBINED CTA + PERSONALIZED REPORT -->
+<section style="background:#066664;padding:72px 24px;text-align:center;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:600px;margin:0 auto;">
+    <span style="display:inline-block;background:rgba(177,233,232,.15);color:#B1E9E8;font-size:11px;font-weight:700;padding:4px 16px;border-radius:100px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:20px;border:1px solid rgba(177,233,232,.3);">Your path to clean water — free</span>
+    <h2 style="font-size:28px;font-weight:700;color:#fff;line-height:1.3;margin:0 0 12px;">Ready to find out what upgrade makes sense for your water and your life?</h2>
+    <p style="font-size:15px;color:rgba(177,233,232,.85);margin:0 0 6px;line-height:1.7;">Tell Maddie your zip code and your biggest health concerns and she will email you a personalized filter recommendation matched to what is actually in your water. No generic advice — just exactly what makes sense for your situation.</p>
+    <p style="font-size:13px;color:rgba(177,233,232,.5);margin:0 0 32px;">Maddie also does free calls to walk you through options in real time. Zero down and financing questions welcome.</p>
+    <div style="margin-bottom:12px;">
+      <button onclick="document.getElementById('filterFormModal').style.display='flex';document.body.style.overflow='hidden';" style="background:#FDBB89;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:16px;font-weight:700;padding:16px 36px;border-radius:100px;border:none;cursor:pointer;">Get my free water report →</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px;">
+      <button onclick="openBook()" style="background:transparent;color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:100px;border:1.5px solid rgba(255,255,255,.45);cursor:pointer;">Book a free call with Maddie</button>
+      <a href="https://www.findaspring.com" target="_blank" style="display:inline-block;background:transparent;color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:100px;border:1.5px solid rgba(255,255,255,.45);text-decoration:none;">Find a spring near me ↗</a>
+    </div>
+    <p style="font-size:11px;color:rgba(177,233,232,.4);margin:0;">Zero down and financing questions welcome on the call</p>
+  </div>
+</section>
+
+<!-- PERSONALIZED FILTER REPORT MODAL -->
+<div id="filterFormModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(26,34,64,.93);z-index:99999;justify-content:center;align-items:center;padding:20px;overflow:hidden;flex-direction:column;box-sizing:border-box;">
+  <div style="width:100%;max-width:580px;margin:20px auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);">
+    <div style="background:#066664;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;">
+      <div><div style="color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:15px;font-weight:700;">Your personalized filter report</div><div style="color:rgba(177,233,232,.7);font-family:'Lato',Helvetica,sans-serif;font-size:11px;margin-top:2px;">Maddie responds personally within 48 hours</div></div>
+      <button onclick="document.getElementById('filterFormModal').style.display='none';document.body.style.overflow='';" style="background:rgba(255,255,255,.18);border:none;color:#fff;font-size:22px;font-weight:700;width:36px;height:36px;border-radius:50%;cursor:pointer;line-height:1;flex-shrink:0;">×</button>
+    </div>
+    <div style="padding:6px 6px 20px;background:#fff;max-height:75vh;overflow-y:auto;">
+      <p style="font-size:12px;text-align:center;color:#85C7C7;padding:10px 16px 4px;font-family:'Lato',Helvetica,sans-serif;margin:0;">Your zip code and main concerns are all we need.</p>
+      <form id="reportForm" style="display:flex;flex-direction:column;gap:10px;font-family:'Lato',Helvetica,sans-serif;">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <input name="name" type="text" placeholder="First name" autocomplete="given-name" style="padding:13px 16px;border:2px solid #cde8e8;border-radius:12px;font:15px Lato,Helvetica,sans-serif;">
+        <input name="email" type="email" required placeholder="Email" autocomplete="email" style="padding:13px 16px;border:2px solid #cde8e8;border-radius:12px;font:15px Lato,Helvetica,sans-serif;">
+        <input name="zip" type="text" inputmode="numeric" maxlength="5" required placeholder="Zip code" style="padding:13px 16px;border:2px solid #cde8e8;border-radius:12px;font:15px Lato,Helvetica,sans-serif;">
+        <textarea name="concerns" rows="3" placeholder="Your biggest health or water concerns (optional)" style="padding:13px 16px;border:2px solid #cde8e8;border-radius:12px;font:15px Lato,Helvetica,sans-serif;resize:vertical;"></textarea>
+        <button type="submit" style="background:#FDBB89;color:#066664;border:none;border-radius:100px;padding:14px 24px;font:700 15px Lato,Helvetica,sans-serif;cursor:pointer;">Send me my water report →</button>
+        <p style="font-size:11px;color:#85C7C7;margin:0;text-align:center;">Educational only · No spam · Maddie replies personally</p>
+      </form>
+      <p id="reportDone" style="display:none;font-family:'Lato',Helvetica,sans-serif;font-size:15px;font-weight:700;color:#066664;text-align:center;padding:20px 10px;">Got it! Maddie will look up your water and email you within 48 hours.</p>
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="../index.html"><img src="../img/logo.png" alt="">H2Eau</a>
+      <div class="foot-links">
+        <a href="../learn/index.html">Learn</a><a href="../uses/index.html">Uses</a><a href="../calculator/index.html">Water Calculator</a><a href="../whats-in-my-tap/index.html">What's In My Tap</a><a href="../water.html">Your Water</a><a href="../home.html">Healthier Home</a><a href="../business.html">For Business</a><a href="../earn.html">Earn With It</a>
+        <a href="https://maddiegalloway.buysite.cc" target="_blank" rel="noopener">Shop</a><a href="https://ig.me/m/h2eau.co" target="_blank" rel="noopener">Message me</a>
+        <a href="mailto:maddie@elevatealign.com">Email</a>
+      </div>
+    </div>
+    <p class="disclaim">These statements have not been evaluated by the FDA. Products and information on this site are not intended to diagnose, treat, cure, or prevent any disease. This site is for education only and isn't medical advice. Talk to your healthcare provider about your own health. Results and experiences are individual.<br><br>Maddie Galloway / ElevateAlign is an independent distributor of Enagic USA, Inc. and is not employed by or acting on behalf of Enagic USA, Inc. © 2026 Eau Co · Elevate. Align. Unlock.</p>
+  </div>
+</footer>
+<script>
+function openBook(){window.open('https://calendar.app.google/dQDghh8oNdiUKoUd8','_blank','noopener');}
+function closeModal(id){var m=document.getElementById(id);if(m){m.style.display='none';document.body.style.overflow='';}}
+document.addEventListener('DOMContentLoaded',function(){
+  var f=document.getElementById('reportForm');if(!f)return;
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var d=new FormData(f),zip=(d.get('zip')||'').trim();
+    var interest='WATER REPORT REQUEST | zip: '+zip+' | concerns: '+((d.get('concerns')||'').trim()||'none given');
+    var body=new URLSearchParams({email:(d.get('email')||'').trim(),name:(d.get('name')||'').trim(),page:document.title,interest:interest,website:d.get('website')||''});
+    var finish=function(){f.style.display='none';document.getElementById('reportDone').style.display='block';};
+    if(typeof SUBSCRIBE_URL!=='undefined'&&SUBSCRIBE_URL){fetch(SUBSCRIBE_URL,{method:'POST',mode:'no-cors',body:body}).finally(finish);}
+    else{location.href='mailto:maddie@elevatealign.com?subject='+encodeURIComponent('Water report request')+'&body='+encodeURIComponent(interest+'\n'+body.get('name')+' '+body.get('email'));finish();}
+  });
+});
+</script><script>
+var brandPrices={ /* typical US price per 16.9 oz bottle: [in a case/multipack, as a single bottle] */
+  generic:[0.20,0.50],aquafina:[0.30,0.89],dasani:[0.30,0.89],nestle:[0.22,0.79],
+  polandspring:[0.30,1.09],deerpark:[0.27,0.99],crystalgeyser:[0.25,0.89],
+  fiji:[1.25,1.59],evian:[1.15,1.89],icelandic:[1.00,1.49],mountainvalley:[1.75,1.79],waiakea:[1.10,1.39],
+  smartwater:[1.00,1.29],lifewtr:[0.95,1.49],liquideath:[1.20,1.49],voss:[1.50,1.99],
+  essentia:[1.10,1.39],core:[0.95,1.29],evamor:[1.15,1.29]};
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function setBrandPrice(){var b=brandPrices[document.getElementById('wBrand').value];var single=document.getElementById('wBuy').value==='single';
+  document.getElementById('wPrice').value=b?(single?b[1]:b[0]).toFixed(2):'';calcBottledWater();}
+function calcBottledWater(){
+  var price=parseFloat(document.getElementById('wPrice').value)||0,bpd=+document.getElementById('wBPD').value||2,ppl=+document.getElementById('wPPL').value||2;
+  var rA=document.getElementById('rAnnual'),ids=['rMonthly','r5yr','r10yr','rBpy','cSpring','cPitcher','cRO','cH2'];
+  if(!price){rA.textContent='Select a brand above';rA.style.fontSize='22px';rA.style.color='#50A19F';document.getElementById('rMath').textContent='';ids.forEach(function(id){document.getElementById(id).textContent='—';});return;}
+  var annual=price*bpd*ppl*365;
+  rA.textContent=money(annual);rA.style.fontSize='52px';rA.style.color='#066664';
+  document.getElementById('rMath').textContent='$'+price.toFixed(2)+' a bottle × '+bpd+' a day × '+ppl+(ppl>1?' people':' person')+' × 365 days';
+  document.getElementById('rMonthly').textContent=money(annual/12);
+  document.getElementById('r5yr').textContent=money(annual*5);
+  document.getElementById('r10yr').textContent=money(annual*10);
+  document.getElementById('rBpy').textContent=Math.round(bpd*ppl*365).toLocaleString('en-US');
+  function save(id,yearly,after){var v=annual-yearly;document.getElementById(id).textContent=v>0?'Save '+money(v)+'/yr'+(after?' after setup':''):'Similar cost';}
+  save('cSpring',100);save('cPitcher',80);save('cRO',100,true);save('cH2',120,true);}
+document.addEventListener('DOMContentLoaded',calcBottledWater);
+</script>
+</body>
+</html>

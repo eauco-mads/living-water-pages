@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's In My Tap Water? Free Water Report · H2Eau</title>
+<meta name="description" content="The EPA tracks 320+ contaminants. Your utility is only required to limit 92. Look up your tap water by zip code for free, and get a personal water report from Maddie.">
+<meta property="og:title" content="What's In My Tap Water? Free Water Report · H2Eau">
+<meta property="og:description" content="The EPA tracks 320+ contaminants. Your utility is only required to limit 92. Look up your tap water by zip code for free, and get a personal water report from Maddie.">
+<meta property="og:image" content="https://eauco-mads.github.io/living-water-pages/h2eau/img/logo.png">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="theme-color" content="#066664">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../icons.css">
+<style>
+.ghl{font-family:'Lato',Helvetica,sans-serif;font-size:16px;line-height:normal;color:#1a3a3a;background:#fff}
+:where(.ghl) :is(h1,h2,h3,h4,h5,h6,p,a,section,nav,header,footer,main,details,summary,img,video,iframe,ul,ol,li,em,strong,b,button,input,select,textarea,label,blockquote,figure,figcaption,sup,sub,small,table,th,td,hr,span){all:revert;box-sizing:border-box}
+:where(.ghl) :is(img,video,iframe){max-width:100%}
+:where(.ghl) summary::after{content:none}
+:where(.ghl) *{box-sizing:border-box}
+.site-head .nav a{padding:9px 11px}
+</style><script src="../learn/save.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../img/logo.png" alt="">H2Eau</a>
+    <button class="menu-btn" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
+    <nav class="nav">
+      <a href="../index.html">Start Here</a>
+      <a href="../learn/index.html">Learn</a>
+      <a href="../uses/index.html">Uses</a>
+      <a href="../calculator/index.html">Water Calculator</a>
+      <a href="../whats-in-my-tap/index.html" aria-current="page">What's In My Tap</a>
+      <a href="../business.html">For Business</a>
+      <a href="../earn.html">Earn With It</a>
+    </nav>
+  </div>
+</header>
+<div class="ghl">
+<!--
+=============================================================
+  WHAT'S IN MY WATER — BLOCK 1 of 2 — FINAL
+  /whats-in-my-water-page
+
+  GHL: Delete all existing blocks. Paste this as block 1.
+
+  SECTIONS:
+  Nav + modals
+  1  Hero — headline + stats + zip card + bottled-only blurb
+  2  Not all water is the same (6 card grid)
+  3  What hides in safe water (6 contaminant cards)
+  4  Microplastics — 2-col dark section (screenshot 3 style)
+     + Netflix callout + Plastics PDF + Healthy Swaps dropdown
+=============================================================
+-->
+<script>
+function openQuiz(){var m=document.getElementById('eauQuizModal');if(m){m.style.display='flex';document.body.style.overflow='hidden';}}
+function openHub(){var m=document.getElementById('eauHubModal');if(m){m.style.display='flex';document.body.style.overflow='hidden';}}
+function openBook(){var m=document.getElementById('eauBookModal');if(m){m.style.display='flex';document.body.style.overflow='hidden';}}
+function closeModal(id){var m=document.getElementById(id);if(m){m.style.display='none';document.body.style.overflow='';}}
+function toggleBranchMenu(){var d=document.getElementById('eauBranchDrop');var open=d.style.display==='block';d.style.display=open?'none':'block';}
+function toggleMobileMenu(){var m=document.getElementById('eauMobileMenu');var open=m.style.display==='block';m.style.display=open?'none':'block';document.getElementById('eauBurgerIcon').innerHTML=open?'&#9776;':'&times;';}
+document.addEventListener('click',function(e){var d=document.getElementById('eauBranchDrop');var b=document.getElementById('eauBranchBtn');if(d&&b&&!b.contains(e.target)&&!d.contains(e.target)){d.style.display='none';}});
+document.addEventListener('DOMContentLoaded',function(){['eauQuizModal','eauHubModal','eauBookModal'].forEach(function(id){var m=document.getElementById(id);if(m)m.addEventListener('click',function(e){if(e.target===m){m.style.display='none';document.body.style.overflow='';}});});});
+
+function lookupZip(){
+  var zip=document.getElementById('heroZip').value.trim();
+  if(!zip||zip.length!==5||isNaN(zip)){document.getElementById('heroZipResult').innerHTML='<p style="color:#c04a3a;font-size:13px;font-family:Lato,sans-serif;margin:8px 0 0;">Please enter a valid 5-digit zip code.</p>';return;}
+  window.open('https://www.ewg.org/tapwater/search-results.php?zip5='+zip+'&searchtype=zip','_blank');
+  document.getElementById('heroZipResult').innerHTML='<p style="color:rgba(177,233,232,.7);font-size:12px;font-family:Lato,sans-serif;margin:8px 0 0;">Opening your EWG report in a new tab...</p>';
+}
+</script>
+
+<!-- SECTION 1 — HERO -->
+<section style="background:linear-gradient(160deg,#066664 0%,#044f4d 60%,#033a38 100%);padding:72px 24px 64px;text-align:center;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:720px;margin:0 auto;">
+    <div style="margin-bottom:20px;"><span style="display:inline-block;background:rgba(255,255,255,.12);color:rgba(177,233,232,.9);border:1px solid rgba(177,233,232,.25);font-size:11px;font-weight:700;padding:5px 18px;border-radius:100px;text-transform:uppercase;letter-spacing:.14em;">Free water report · No email required</span></div>
+    <h1 style="font-size:52px;font-weight:800;color:#fff;line-height:1.1;margin:0 auto 16px;max-width:640px;">What's <span style="color:#B1E9E8;">Actually</span><br>in Your Water?</h1>
+    <p style="font-size:17px;color:rgba(177,233,232,.8);max-width:500px;margin:0 auto 10px;line-height:1.7;">The EPA tracks 320+ contaminants. Your utility is only required to limit 92. Let's find out what's in yours right now, for free.</p>
+    <p style="font-size:14px;color:rgba(177,233,232,.5);max-width:460px;margin:0 auto 36px;line-height:1.65;">Only drink bottled? You still cook, shower and brush your teeth in tap water. This matters to you too.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:32px;justify-content:center;margin-bottom:36px;">
+      <div style="text-align:center;"><div style="font-size:32px;font-weight:800;color:rgba(177,233,232,.85);">320+</div><div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(177,233,232,.45);margin-top:3px;">Contaminants tracked</div></div>
+      <div style="text-align:center;"><div style="font-size:32px;font-weight:800;color:rgba(177,233,232,.85);">92</div><div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(177,233,232,.45);margin-top:3px;">Actually regulated</div></div>
+      <div style="text-align:center;"><div style="font-size:32px;font-weight:800;color:rgba(177,233,232,.85);">56K+</div><div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(177,233,232,.45);margin-top:3px;">Utilities in EWG</div></div>
+    </div>
+    <div style="background:#fff;border-radius:20px;padding:32px 28px;max-width:580px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.2);">
+      <div style="width:48px;height:48px;border-radius:50%;background:#f4fafa;border:2px solid #cde8e8;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#066664" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </div>
+      <h3 style="font-size:18px;font-weight:700;color:#066664;margin:0 0 6px;font-family:'Lato',Helvetica,sans-serif;">Look up your tap water quality</h3>
+      <p style="font-size:13px;color:#5a8080;margin:0 0 18px;line-height:1.6;font-family:'Lato',Helvetica,sans-serif;">Enter your zip code to see your local water system's contaminant history and get a link to your full consumer report.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="heroZip" type="text" placeholder="Enter 5-digit zip code" maxlength="5" style="flex:1;min-width:150px;padding:13px 16px;border:2px solid #e0f0f0;border-radius:12px;font-family:'Lato',Helvetica,sans-serif;font-size:15px;color:#2a4a49;background:#fff;box-sizing:border-box;outline:none;" onfocus="this.style.borderColor='#066664'" onblur="this.style.borderColor='#e0f0f0'" onkeypress="if(event.key==='Enter')lookupZip()" inputmode="numeric">
+        <button onclick="lookupZip()" style="background:#FDBB89;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:15px;font-weight:700;padding:13px 22px;border-radius:12px;border:none;cursor:pointer;white-space:nowrap;">Show My Water</button>
+      </div>
+      <div id="heroZipResult"></div>
+      <p style="font-size:11px;color:#a0bcbc;margin:10px 0 0;font-family:'Lato',Helvetica,sans-serif;">ⓘ Data from EPA SDWIS via EWG · No account or email required</p>
+    </div>
+    <div style="margin-top:20px;">
+      <a href="../calculator/index.html" style="display:inline-block;background:transparent;color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:14px;font-weight:700;padding:12px 28px;border-radius:100px;border:1.5px solid rgba(255,255,255,.45);text-decoration:none;">See what bottled water is actually costing you →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 2 — NOT ALL WATER IS EQUAL -->
+<section style="background:#f4fafa;padding:64px 24px;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:900px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">Know the difference</p>
+    <h2 style="font-size:26px;font-weight:700;color:#066664;line-height:1.3;margin:0 0 10px;">Not all water is the same and the labels are confusing on purpose</h2>
+    <p style="font-size:15px;color:#2a4a49;margin:0 0 28px;line-height:1.7;">Tap, filtered, alkaline, ionized, electrolyzed, structured, hydrogen-rich — here is what they actually mean and what actually matters.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+      <div style="background:#fff;border:1.5px solid #e0f0f0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;"><div style="font-size:26px;"><i class=ei-tap></i></div><div style="font-size:14px;font-weight:700;color:#1a3a3a;">Municipal Tap</div><p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;flex:1;">Treated with chlorine, fluoride and disinfectants. May contain DBPs, heavy metals, PFAS and microplastics. Meets legal standards but not EWG health guidelines. Use a solid filter before drinking.</p><div><span style="display:inline-block;background:#fff0ec;color:#c04a3a;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;border:1px solid #f5ccc0;">Use a filter</span></div></div>
+      <div style="background:#fff;border:1.5px solid #e0f0f0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;"><div style="font-size:26px;"><i class=ei-cube></i></div><div style="font-size:14px;font-weight:700;color:#1a3a3a;">Standard Bottled</div><p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;flex:1;">Often filtered tap water in plastic that leaches microplastics. Up to 240,000 plastic fragments per liter confirmed in 2024. Expensive and not meaningfully cleaner than what you are trying to avoid.</p><div><span style="display:inline-block;background:#fff0ec;color:#c04a3a;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;border:1px solid #f5ccc0;">Skip it</span></div></div>
+      <div style="background:#fff;border:1.5px solid #e0f0f0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;"><div style="font-size:26px;"><i class=ei-leaf></i></div><div style="font-size:14px;font-weight:700;color:#1a3a3a;">Spring Water</div><p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;flex:1;">Naturally filtered through rock, picks up trace minerals. Best free option: <a href="https://www.findaspring.com" target="_blank" style="color:#066664;font-weight:700;">findaspring.com</a>. Always bring glass containers.</p><div><span style="display:inline-block;background:#e6f7f7;color:#066664;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;border:1px solid #b0dcdc;">Good start</span></div></div>
+      <div style="background:#fff;border:1.5px solid #e0f0f0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;"><div style="font-size:26px;"><i class=ei-battery></i></div><div style="font-size:14px;font-weight:700;color:#1a3a3a;">High-pH Alkaline Bottled</div><p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;flex:1;">Just high pH, often bicarbonate of soda added. High pH alone has no proven therapeutic effect. Do not confuse pH with dissolved hydrogen content. The most marketed and most misunderstood category.</p><div><span style="display:inline-block;background:#fef9ec;color:#8a6a00;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;border:1px solid #e8d88a;">Marketing-heavy</span></div></div>
+      <div style="background:#fff;border:1.5px solid #e0f0f0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;"><div style="font-size:26px;"><i class=ei-drop></i></div><div style="font-size:14px;font-weight:700;color:#1a3a3a;">Filtered / RO Water</div><p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;flex:1;">Reverse osmosis removes 95%+ of contaminants including PFAS, heavy metals and nitrates. Best starting point before any enhancement. Re-mineralize after RO for long-term use.</p><div><span style="display:inline-block;background:#e6f7f7;color:#066664;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;border:1px solid #b0dcdc;">Great foundation</span></div></div>
+      <div style="background:#e6f7f7;border:2px solid #066664;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;"><div style="font-size:26px;"><i class=ei-bolt></i></div><div style="font-size:14px;font-weight:700;color:#066664;">Electrolyzed / Ionized H₂ Water</div><p style="font-size:13px;color:#2a4a49;line-height:1.7;margin:0;flex:1;">Produced via electrolysis. Infuses water with dissolved molecular hydrogen gas — the therapeutic molecule. Not just high pH. Look for dissolved H₂ in ppm. This is what actually changes things.</p><div><span style="display:inline-block;background:#066664;color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;">The real upgrade</span></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 3 — WHAT HIDES IN SAFE WATER -->
+<section style="background:#ffffff;padding:64px 24px;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:680px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">What hides in safe water</p>
+    <h2 style="font-size:26px;font-weight:700;color:#066664;line-height:1.3;margin:0 0 14px;">Even water that meets all federal standards can contain hundreds of detected contaminants.</h2>
+    <div style="width:36px;height:3px;background:#FDBB89;border-radius:2px;margin:0 0 28px;"></div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="background:#f4fafa;border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;"><div style="font-size:24px;flex-shrink:0;"><i class=ei-alert></i></div><div><div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">PFAS — forever chemicals</div><p style="font-size:13px;color:#2a4a49;line-height:1.75;margin:0 0 8px;">Never break down in the environment or your body. Detected in 200+ million Americans' water supplies. Linked to cancer, thyroid disruption, immune dysfunction and reproductive harm. Many PFAS have no federal limit at all.</p><div style="display:flex;flex-wrap:wrap;gap:5px;"><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Cancer</span><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Thyroid disruption</span><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Immune dysfunction</span></div></div></div>
+      <div style="background:#f4fafa;border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;"><div style="font-size:24px;flex-shrink:0;"><i class=ei-bolt></i></div><div><div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Disinfection byproducts</div><p style="font-size:13px;color:#2a4a49;line-height:1.75;margin:0 0 8px;">Chlorine reacts with organic matter to form trihalomethanes and haloacetic acids — recognized carcinogens found in virtually every US treated water system. They also create cellular oxidative stress, the same mechanism driving chronic inflammation.</p><div style="display:flex;flex-wrap:wrap;gap:5px;"><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Bladder cancer</span><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Pregnancy risk</span></div></div></div>
+      <div style="background:#f4fafa;border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;"><div style="font-size:24px;flex-shrink:0;"><i class=ei-metal></i></div><div><div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Heavy metals</div><p style="font-size:13px;color:#2a4a49;line-height:1.75;margin:0 0 8px;">Lead leaches from aging pipes and there is no safe level in children. Arsenic is linked to bladder and lung cancer. Hexavalent chromium is in 200+ million Americans' water. Mercury, cadmium and barium round out the list.</p><div style="display:flex;flex-wrap:wrap;gap:5px;"><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Neurological damage</span><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Kidney disease</span></div></div></div>
+      <div style="background:#f4fafa;border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;"><div style="font-size:24px;flex-shrink:0;"><i class=ei-leaf></i></div><div><div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Nitrates and pesticides</div><p style="font-size:13px;color:#2a4a49;line-height:1.75;margin:0 0 8px;">Agricultural runoff carries nitrates, atrazine (an endocrine disruptor found in 90% of US water samples) and glyphosate — a patented antibiotic that disrupts your gut microbiome with every exposure.</p><div style="display:flex;flex-wrap:wrap;gap:5px;"><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Infant risk</span><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Gut dysbiosis</span></div></div></div>
+      <div style="background:#f4fafa;border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;"><div style="font-size:24px;flex-shrink:0;"><i class=ei-micro></i></div><div><div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Microplastics and nanoplastics</div><p style="font-size:13px;color:#2a4a49;line-height:1.75;margin:0 0 8px;">Confirmed in human blood, lungs, placentas, breast milk and testicles. A 2024 Columbia University study found up to 240,000 plastic fragments per liter in bottled water. They carry BPA, phthalates and PFAS directly into your cells.</p><div style="display:flex;flex-wrap:wrap;gap:5px;"><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Inflammation</span><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Endocrine disruption</span></div></div></div>
+      <div style="background:#f4fafa;border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;"><div style="font-size:24px;flex-shrink:0;"><i class=ei-pill></i></div><div><div style="font-size:14px;font-weight:700;color:#066664;margin-bottom:5px;">Pharmaceuticals and hormones</div><p style="font-size:13px;color:#2a4a49;line-height:1.75;margin:0 0 8px;">Antibiotics, antidepressants, synthetic estrogens and trace chemotherapy drugs have been detected in US tap water. Conventional treatment was never designed to remove them.</p><div style="display:flex;flex-wrap:wrap;gap:5px;"><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Fertility impact</span><span style="background:#fff0ec;color:#c04a3a;font-size:11px;padding:3px 9px;border-radius:100px;border:1px solid #f5ccc0;">Microbiome disruption</span></div></div></div>
+    </div>
+    <div style="background:#e6f7f7;border-left:4px solid #066664;border-radius:0 12px 12px 0;padding:16px 20px;margin-top:16px;">
+      <p style="font-size:13px;color:#2a4a49;line-height:1.75;margin:0;"><strong style="color:#066664;">The legal vs EWG gap:</strong> A legal limit is what utilities must stay below to avoid EPA enforcement. The EWG health guideline is what peer-reviewed science says is safe long-term. For many contaminants the legal limit is 10 to 1,000 times higher than the EWG guideline. Meets federal standards does not mean safe.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 4 — MICROPLASTICS (2-col dark, screenshot 3 style) -->
+<section style="background:#0d4a44;padding:72px 40px;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+    <div>
+      <p style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(177,233,232,.6);margin:0 0 16px;">The invisible epidemic</p>
+      <h2 style="font-size:38px;font-weight:800;color:#fff;line-height:1.15;margin:0 0 24px;">Microplastics Are<br>Already Inside You</h2>
+      <div style="font-size:72px;font-weight:800;color:rgba(177,233,232,.2);line-height:1;margin:0 0 8px;">10,000+</div>
+      <p style="font-size:14px;color:rgba(177,233,232,.65);line-height:1.7;margin:0 0 32px;">microplastic particles the average person ingests per week — the equivalent of a credit card's worth of plastic.</p>
+      <a href="../calculator/index.html" style="display:inline-block;background:#FDBB89;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:14px;font-weight:700;padding:14px 24px;border-radius:100px;text-decoration:none;">See What Bottled Water Is Costing You →</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0;">
+      <div style="display:grid;grid-template-columns:16px 1fr 1fr;gap:8px 12px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(177,233,232,.1);"><span style="color:#FDBB89;font-size:13px;">▸</span><p style="font-size:13px;color:rgba(177,233,232,.7);line-height:1.6;margin:0;">Microplastics confirmed in human</p><div><p style="font-size:13px;font-weight:700;color:#fff;margin:0;">blood, lungs, placentas, breast milk and testicles</p><p style="font-size:12px;color:rgba(177,233,232,.5);margin:3px 0 0;">Peer-reviewed studies 2023 to 2024</p></div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr 1fr;gap:8px 12px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(177,233,232,.1);"><span style="color:#FDBB89;font-size:13px;">▸</span><p style="font-size:13px;color:rgba(177,233,232,.7);line-height:1.6;margin:0;">Bottled water contains</p><div><p style="font-size:13px;font-weight:700;color:#fff;margin:0;">up to 240,000 plastic fragments per liter</p><p style="font-size:12px;color:rgba(177,233,232,.5);margin:3px 0 0;">Columbia University, 2024</p></div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr 1fr;gap:8px 12px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(177,233,232,.1);"><span style="color:#FDBB89;font-size:13px;">▸</span><p style="font-size:13px;color:rgba(177,233,232,.7);line-height:1.6;margin:0;">Plastic particles carry</p><div><p style="font-size:13px;font-weight:700;color:#fff;margin:0;">BPA, phthalates and PFAS</p><p style="font-size:12px;color:rgba(177,233,232,.5);margin:3px 0 0;">Potent hormone disruptors, directly into cells</p></div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr 1fr;gap:8px 12px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(177,233,232,.1);"><span style="color:#FDBB89;font-size:13px;">▸</span><p style="font-size:13px;color:rgba(177,233,232,.7);line-height:1.6;margin:0;">In the body microplastics trigger</p><div><p style="font-size:13px;font-weight:700;color:#fff;margin:0;">chronic inflammation and oxidative stress</p><p style="font-size:12px;color:rgba(177,233,232,.5);margin:3px 0 0;">The root driver of most modern disease</p></div></div>
+      <div style="display:grid;grid-template-columns:16px 1fr 1fr;gap:8px 12px;align-items:start;padding:14px 0;"><span style="color:#FDBB89;font-size:13px;">▸</span><p style="font-size:13px;color:rgba(177,233,232,.7);line-height:1.6;margin:0;grid-column:2/4;">A 2024 NEJM study found people with microplastics in arterial plaques had a <strong style="color:#fff;">4.5x higher risk</strong> of heart attack, stroke and death.</p></div>
+    </div>
+  </div>
+</section>
+<style>@media(max-width:700px){#microGrid{grid-template-columns:1fr !important;}}</style>
+
+<!-- SECTION 4b — NETFLIX + PLASTICS PDF + HEALTHY SWAPS -->
+<section style="background:#0a3a35;padding:48px 24px;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+    <div style="background:rgba(177,233,232,.08);border-radius:14px;padding:18px 22px;display:flex;gap:14px;align-items:center;"><span style="font-size:26px;flex-shrink:0;"><i class=ei-tv></i></span><div><p style="font-size:13px;font-weight:700;color:#fff;margin:0 0 3px;">Watch: Plastic People / The Plastic Detox — Netflix</p><p style="font-size:13px;color:rgba(177,233,232,.6);line-height:1.6;margin:0;">It will permanently change how you shop, cook and hydrate. Watch it before your next grocery run.</p></div></div>
+    <div style="background:#fff;border-radius:14px;padding:18px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <div style="display:flex;gap:12px;align-items:center;"><div style="width:38px;height:38px;background:#1a2240;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#85C7C7" stroke-width="1.8" stroke-linecap="round"><path d="M7 4C7 4 5 6 5 10C5 14 7 16 7 16M17 4C17 4 19 6 19 10C19 14 17 16 17 16M9 4C9 4 8 6 8 10C8 14 9 16 9 16M15 4C15 4 16 6 16 10C16 14 15 16 15 16"/><line x1="5" y1="10" x2="19" y2="10"/></svg></div><div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#50A19F;margin-bottom:2px;">Free download — IATP</div><div style="font-size:14px;font-weight:700;color:#066664;">Smart Plastics Guide</div><p style="font-size:12px;color:#5a8080;margin:2px 0 0;">Which numbers are safe (#1 #2 #4 #5) and which to eliminate (#3 #6 #7)</p></div></div>
+      <a href="https://www.iatp.org/documents/smart-plastics-guide-healthier-food-uses-plastics" target="_blank" rel="noopener" style="display:inline-block;background:#066664;color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:12px;font-weight:700;padding:9px 18px;border-radius:100px;text-decoration:none;white-space:nowrap;">Download free →</a>
+    </div>
+    <div style="border:1.5px solid rgba(177,233,232,.2);border-radius:14px;overflow:hidden;">
+      <details>
+        <summary style="padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(177,233,232,.06);"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:20px;"><i class=ei-recycle></i></span><div><div style="font-size:14px;font-weight:700;color:#fff;">Healthy swaps — reduce your plastic load starting today</div><div style="font-size:12px;color:rgba(177,233,232,.5);margin-top:2px;">Simple replacements that remove the biggest daily sources</div></div></div><span style="font-size:20px;color:rgba(177,233,232,.6);flex-shrink:0;">+</span></summary>
+        <div style="padding:20px;background:rgba(255,255,255,.04);">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div style="background:#fff0ec;border-radius:8px;padding:12px;"><div style="font-size:11px;font-weight:700;color:#c04a3a;margin-bottom:6px;">Stop using</div><div style="font-size:12px;color:#4a2a20;line-height:1.7;">Single-use plastic bottles<br>Plastic food containers<br>Plastic wrap and cling film<br>Non-stick cookware<br>Plastic tea bags<br>Canned foods (BPA lining)</div></div>
+            <div style="background:#e6f7f7;border-radius:8px;padding:12px;"><div style="font-size:11px;font-weight:700;color:#066664;margin-bottom:6px;">Replace with</div><div style="font-size:12px;color:#2a4a49;line-height:1.7;">Glass or stainless bottles<br>Glass or stainless containers<br>Beeswax wraps or glass lids<br>Cast iron, stainless or ceramic<br>Loose leaf in stainless infuser<br>Glass jar alternatives</div></div>
+          </div>
+          <div style="background:rgba(177,233,232,.08);border-radius:8px;padding:12px 14px;"><p style="font-size:12px;color:rgba(177,233,232,.75);line-height:1.65;margin:0;"><strong style="color:#fff;">Highest impact swap:</strong> stop heating food in plastic. Heat dramatically accelerates leaching. Switch to glass or ceramic for anything that goes in the microwave or oven.</p></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section><!-- SECTION 6 — YOUR PATH TO CLEAN WATER -->
+<section style="background:#ffffff;padding:64px 24px;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:680px;margin:0 auto;">
+    <p style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#50A19F;margin:0 0 8px;">Your action plan</p>
+    <h2 style="font-size:26px;font-weight:700;color:#066664;line-height:1.3;margin:0 0 8px;">Your path to clean water</h2>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.7;margin:0 0 32px;">Start where you are. Every step removes burden from your body. Free options are available right now.</p>
+
+    <div style="background:#fff;border-radius:16px;padding:28px;margin:0 0 14px;border:1.5px solid #cde8e8;">
+      <div style="display:flex;align-items:center;gap:14px;margin:0 0 14px;"><div style="background:#066664;color:#fff;font-size:16px;font-weight:700;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div><h3 style="font-size:18px;font-weight:700;color:#066664;margin:0;">Start free today, before spending a dollar</h3></div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin:0 0 14px;">
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Find a natural spring near you at <a href="https://www.findaspring.com" target="_blank" style="color:#066664;font-weight:700;">findaspring.com</a> — free, mineral-rich and in glass</p></div>
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Call your utility and ask for your Consumer Confidence Report — required by law, they must provide it free</p></div>
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Stop buying single-use plastic bottles — you are adding microplastics, not avoiding contaminants</p></div>
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Switch to glass or stainless steel containers for everything you drink</p></div>
+      </div>
+      <a href="https://www.findaspring.com" target="_blank" style="display:inline-block;background:#e6f7f7;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:13px;font-weight:700;padding:10px 20px;border-radius:100px;text-decoration:none;border:1px solid #b0dcdc;">Find your nearest spring ↗</a>
+    </div>
+
+    <div style="background:#fff;border-radius:16px;padding:28px;margin:0 0 14px;border:1.5px solid #cde8e8;">
+      <div style="display:flex;align-items:center;gap:14px;margin:0 0 14px;"><div style="background:#066664;color:#fff;font-size:16px;font-weight:700;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div><h3 style="font-size:18px;font-weight:700;color:#066664;margin:0;">Filter your tap water</h3></div>
+      <p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0 0 10px;">The right filter depends on your specific contaminants. Look up your zip above, then match the filter to what is actually in your water.</p>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;"><strong>Chlorine and taste:</strong> activated carbon block filter</p></div>
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;"><strong>Lead, PFAS, nitrates, arsenic:</strong> reverse osmosis removes 95%+</p></div>
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;"><strong>Heavy contamination:</strong> multi-stage RO plus carbon block plus sediment pre-filter</p></div>
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;"><strong>Well water:</strong> annual testing plus filtration matched to your specific results</p></div>
+      </div>
+    </div>
+
+    <div style="background:#e6f7f7;border-radius:16px;padding:28px;border:2px solid #066664;">
+      <div style="display:flex;align-items:center;gap:14px;margin:0 0 14px;"><div style="background:#FDBB89;color:#066664;font-size:16px;font-weight:700;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div><h3 style="font-size:18px;font-weight:700;color:#066664;margin:0;">Add molecular hydrogen once the foundation is clean</h3></div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin:0 0 16px;">
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">H₂ crosses cell membranes and the blood-brain barrier — the most bioavailable antioxidant known</p></div>
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">Selectively neutralizes the most damaging free radicals without disrupting your immune system</p></div>
+        <div style="display:flex;gap:10px;"><span style="color:#066664;font-weight:700;flex-shrink:0;">→</span><p style="font-size:13px;color:#2a4a49;line-height:1.65;margin:0;">One ionizer serves your whole household for 15 to 20 years — Maddie will match you to the right setup for your specific water</p></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button onclick="openBook()" style="background:#066664;color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:13px;font-weight:700;padding:11px 20px;border-radius:100px;border:none;cursor:pointer;">Book a free call with Maddie →</button>
+        <a href="https://maddiegalloway.yourbodyiswater.info/en_US/products?tab=tabk8" style="display:inline-block;background:#fff;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:13px;font-weight:700;padding:11px 20px;border-radius:100px;border:1.5px solid #066664;text-decoration:none;">See machine options →</a>
+      </div>
+      <p style="font-size:11px;color:#50A19F;margin:10px 0 0;">Zero down and financing questions welcome on the call</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 7 — MYTH BUSTER -->
+<section style="background:#f4fafa;padding:64px 24px;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:680px;margin:0 auto;">
+    <span style="display:inline-block;background:#FDBB89;color:#066664;font-size:11px;font-weight:700;padding:5px 16px;border-radius:100px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;">Myth busted</span>
+    <h2 style="font-size:24px;font-weight:700;color:#066664;line-height:1.35;margin:0 0 18px;">Won't high-pH water neutralize my stomach acid?</h2>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.9;margin:0 0 14px;">This comes from a marketing translation problem. When Japanese manufacturers first brought electrolyzed water to Western markets the shorthand became "alkaline water" — a description of a byproduct, not the actual mechanism. The therapeutic agent is dissolved molecular hydrogen gas, not the pH number.</p>
+    <p style="font-size:15px;color:#2a4a49;line-height:1.9;margin:0 0 16px;">H₂ is an electrically neutral gas molecule. It does not interact with your stomach acid at all. It passes directly through cell membranes and is absorbed before it ever reaches the stomach. Your body buffers any pH shift instantly, the same way it does when you eat a lemon. The high pH is a side effect of electrolysis. The H₂ is the medicine.</p>
+    <div style="background:#fff;border-radius:12px;padding:18px 22px;border:1.5px solid #cde8e8;">
+      <p style="font-size:13px;color:#2a4a49;line-height:1.75;margin:0;">When you hear ionized or alkaline water from quality machines, look for dissolved H₂ concentration in ppm — that is the number that tells you something. A water with pH 9.5 and zero dissolved H₂ does nothing therapeutic. A water with 1.0+ ppm dissolved H₂ can measurably reduce oxidative stress regardless of pH.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 8 — COMBINED CTA + PERSONALIZED REPORT -->
+<section style="background:#066664;padding:72px 24px;text-align:center;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:600px;margin:0 auto;">
+    <span style="display:inline-block;background:rgba(177,233,232,.15);color:#B1E9E8;font-size:11px;font-weight:700;padding:4px 16px;border-radius:100px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:20px;border:1px solid rgba(177,233,232,.3);">Your path to clean water — free</span>
+    <h2 style="font-size:28px;font-weight:700;color:#fff;line-height:1.3;margin:0 0 12px;">Ready to find out what upgrade makes sense for your water and your life?</h2>
+    <p style="font-size:15px;color:rgba(177,233,232,.85);margin:0 0 6px;line-height:1.7;">Tell Maddie your zip code and your biggest health concerns and she will email you a personalized filter recommendation matched to what is actually in your water. No generic advice — just exactly what makes sense for your situation.</p>
+    <p style="font-size:13px;color:rgba(177,233,232,.5);margin:0 0 32px;">Maddie also does free calls to walk you through options in real time. Zero down and financing questions welcome.</p>
+    <div style="margin-bottom:12px;">
+      <button onclick="document.getElementById('filterFormModal').style.display='flex';document.body.style.overflow='hidden';" style="background:#FDBB89;color:#066664;font-family:'Lato',Helvetica,sans-serif;font-size:16px;font-weight:700;padding:16px 36px;border-radius:100px;border:none;cursor:pointer;">Get my free water report →</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px;">
+      <button onclick="openBook()" style="background:transparent;color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:100px;border:1.5px solid rgba(255,255,255,.45);cursor:pointer;">Book a free call with Maddie</button>
+      <a href="https://www.findaspring.com" target="_blank" style="display:inline-block;background:transparent;color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:100px;border:1.5px solid rgba(255,255,255,.45);text-decoration:none;">Find a spring near me ↗</a>
+    </div>
+    <p style="font-size:11px;color:rgba(177,233,232,.4);margin:0;">Zero down and financing questions welcome on the call</p>
+  </div>
+</section>
+
+<!-- PERSONALIZED FILTER REPORT MODAL -->
+<div id="filterFormModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(26,34,64,.93);z-index:99999;justify-content:center;align-items:center;padding:20px;overflow:hidden;flex-direction:column;box-sizing:border-box;">
+  <div style="width:100%;max-width:580px;margin:20px auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);">
+    <div style="background:#066664;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;">
+      <div><div style="color:#fff;font-family:'Lato',Helvetica,sans-serif;font-size:15px;font-weight:700;">Your personalized filter report</div><div style="color:rgba(177,233,232,.7);font-family:'Lato',Helvetica,sans-serif;font-size:11px;margin-top:2px;">Maddie responds personally within 48 hours</div></div>
+      <button onclick="document.getElementById('filterFormModal').style.display='none';document.body.style.overflow='';" style="background:rgba(255,255,255,.18);border:none;color:#fff;font-size:22px;font-weight:700;width:36px;height:36px;border-radius:50%;cursor:pointer;line-height:1;flex-shrink:0;">×</button>
+    </div>
+    <div style="padding:6px 6px 20px;background:#fff;max-height:75vh;overflow-y:auto;">
+      <p style="font-size:12px;text-align:center;color:#85C7C7;padding:10px 16px 4px;font-family:'Lato',Helvetica,sans-serif;margin:0;">Your zip code and main concerns are all we need.</p>
+      <form id="reportForm" style="display:flex;flex-direction:column;gap:10px;font-family:'Lato',Helvetica,sans-serif;">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <input name="name" type="text" placeholder="First name" autocomplete="given-name" style="padding:13px 16px;border:2px solid #cde8e8;border-radius:12px;font:15px Lato,Helvetica,sans-serif;">
+        <input name="email" type="email" required placeholder="Email" autocomplete="email" style="padding:13px 16px;border:2px solid #cde8e8;border-radius:12px;font:15px Lato,Helvetica,sans-serif;">
+        <input name="zip" type="text" inputmode="numeric" maxlength="5" required placeholder="Zip code" style="padding:13px 16px;border:2px solid #cde8e8;border-radius:12px;font:15px Lato,Helvetica,sans-serif;">
+        <textarea name="concerns" rows="3" placeholder="Your biggest health or water concerns (optional)" style="padding:13px 16px;border:2px solid #cde8e8;border-radius:12px;font:15px Lato,Helvetica,sans-serif;resize:vertical;"></textarea>
+        <button type="submit" style="background:#FDBB89;color:#066664;border:none;border-radius:100px;padding:14px 24px;font:700 15px Lato,Helvetica,sans-serif;cursor:pointer;">Send me my water report →</button>
+        <p style="font-size:11px;color:#85C7C7;margin:0;text-align:center;">Educational only · No spam · Maddie replies personally</p>
+      </form>
+      <p id="reportDone" style="display:none;font-family:'Lato',Helvetica,sans-serif;font-size:15px;font-weight:700;color:#066664;text-align:center;padding:20px 10px;">Got it! Maddie will look up your water and email you within 48 hours.</p>
+      
+    </div>
+  </div>
+</div>
+
+
+<!-- BRANCH NAV + DISCLAIMER + FOOTER -->
+<section style="background:#fff;padding:36px 24px;text-align:center;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:760px;margin:0 auto;">
+    <h3 style="font-size:18px;font-weight:700;color:#066664;margin:0 0 16px;">Explore the branches</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+      <a href="../learn/athletes.html" style="background:#fff;border:1.5px solid #b0dcdc;color:#066664;font-size:13px;font-weight:700;padding:9px 18px;border-radius:100px;text-decoration:none;"><i class=ei-run></i> Athletes</a>
+      <a href="../learn/fertility.html" style="background:#fff;border:1.5px solid #b0dcdc;color:#066664;font-size:13px;font-weight:700;padding:9px 18px;border-radius:100px;text-decoration:none;"><i class=ei-flower></i> Hormonal and fertility</a>
+      <a href="../learn/gut-skin.html" style="background:#fff;border:1.5px solid #b0dcdc;color:#066664;font-size:13px;font-weight:700;padding:9px 18px;border-radius:100px;text-decoration:none;"><i class=ei-leaf></i> Gut and skin</a>
+      <a href="../learn/inflammation.html" style="background:#fff;border:1.5px solid #b0dcdc;color:#066664;font-size:13px;font-weight:700;padding:9px 18px;border-radius:100px;text-decoration:none;"><i class=ei-shield></i> Inflammation</a>
+      <a href="../learn/energy.html" style="background:#fff;border:1.5px solid #b0dcdc;color:#066664;font-size:13px;font-weight:700;padding:9px 18px;border-radius:100px;text-decoration:none;"><i class=ei-bolt></i> Energy</a>
+      <a href="../learn/index.html#cells-compare" style="background:#fff;border:1.5px solid #b0dcdc;color:#066664;font-size:13px;font-weight:700;padding:9px 18px;border-radius:100px;text-decoration:none;"><i class=ei-heart></i> Cancer support</a>
+      <a href="../learn/planet.html" style="background:#fff;border:1.5px solid #b0dcdc;color:#066664;font-size:13px;font-weight:700;padding:9px 18px;border-radius:100px;text-decoration:none;"><i class=ei-globe></i> Planet</a>
+      <a href="../index.html" style="background:#e6f7f7;border:1.5px solid #85C7C7;color:#066664;font-size:13px;font-weight:700;padding:9px 18px;border-radius:100px;text-decoration:none;"><i class=ei-home></i> Back to home</a>
+    </div>
+  </div>
+</section>
+<section style="background:#f4fafa;border-top:1px solid #d8eeee;padding:24px;font-family:'Lato',Helvetica,sans-serif;">
+  <div style="max-width:760px;margin:0 auto;text-align:center;">
+    <div style="width:40px;height:1px;background:#85C7C7;margin:0 auto 14px;"></div>
+    <p style="font-size:11px;color:#7a9a9a;line-height:1.8;margin:0;"><strong style="color:#50A19F;">Educational purposes only.</strong> The information on this website is intended for general educational and informational purposes only and does not constitute medical advice, diagnosis or treatment. Individual results vary. Always consult a qualified and licensed healthcare professional before making any changes to your health regimen or if you have or suspect a medical condition.</p>
+  </div>
+</section>
+
+</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="../index.html"><img src="../img/logo.png" alt="">H2Eau</a>
+      <div class="foot-links">
+        <a href="../learn/index.html">Learn</a><a href="../uses/index.html">Uses</a><a href="../calculator/index.html">Water Calculator</a><a href="../whats-in-my-tap/index.html">What's In My Tap</a><a href="../water.html">Your Water</a><a href="../home.html">Healthier Home</a><a href="../business.html">For Business</a><a href="../earn.html">Earn With It</a>
+        <a href="https://maddiegalloway.buysite.cc" target="_blank" rel="noopener">Shop</a><a href="https://ig.me/m/h2eau.co" target="_blank" rel="noopener">Message me</a>
+        <a href="mailto:maddie@elevatealign.com">Email</a>
+      </div>
+    </div>
+    <p class="disclaim">These statements have not been evaluated by the FDA. Products and information on this site are not intended to diagnose, treat, cure, or prevent any disease. This site is for education only and isn't medical advice. Talk to your healthcare provider about your own health. Results and experiences are individual.<br><br>Maddie Galloway / ElevateAlign is an independent distributor of Enagic USA, Inc. and is not employed by or acting on behalf of Enagic USA, Inc. © 2026 Eau Co · Elevate. Align. Unlock.</p>
+  </div>
+</footer>
+<script>
+function openBook(){window.open('https://calendar.app.google/dQDghh8oNdiUKoUd8','_blank','noopener');}
+function closeModal(id){var m=document.getElementById(id);if(m){m.style.display='none';document.body.style.overflow='';}}
+document.addEventListener('DOMContentLoaded',function(){
+  var f=document.getElementById('reportForm');if(!f)return;
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var d=new FormData(f),zip=(d.get('zip')||'').trim();
+    var interest='WATER REPORT REQUEST | zip: '+zip+' | concerns: '+((d.get('concerns')||'').trim()||'none given');
+    var body=new URLSearchParams({email:(d.get('email')||'').trim(),name:(d.get('name')||'').trim(),page:document.title,interest:interest,website:d.get('website')||''});
+    var finish=function(){f.style.display='none';document.getElementById('reportDone').style.display='block';};
+    if(typeof SUBSCRIBE_URL!=='undefined'&&SUBSCRIBE_URL){fetch(SUBSCRIBE_URL,{method:'POST',mode:'no-cors',body:body}).finally(finish);}
+    else{location.href='mailto:maddie@elevatealign.com?subject='+encodeURIComponent('Water report request')+'&body='+encodeURIComponent(interest+'\n'+body.get('name')+' '+body.get('email'));finish();}
+  });
+});
+</script>
+</body>
+</html>

@@ -3,11 +3,10 @@ ROOT='/Users/maddiegalloway/living-water-pages/h2eau/'
 LIVE='/private/tmp/claude-501/s/148488046041/scratchpad/live/'
 CAL='https://calendar.app.google/dQDghh8oNdiUKoUd8'
 SHOP='https://maddiegalloway.buysite.cc'
-NAV=[('Start Here','index.html'),('Learn','learn/index.html'),('Uses','uses/index.html'),
-     ('Water Calculator','calculator/index.html'),("What's In My Tap",'whats-in-my-tap/index.html'),
-     ('For Business','business.html'),('Earn With It','earn.html')]
+NAV=[('Start Here','index.html'),("Check Your Water",'whats-in-my-tap/index.html'),
+     ('Learn','learn/index.html'),('Business','business.html')]
 def nav(p,cur):
-    return '<nav class="nav">\n'+'\n'.join('      <a href="%s%s"%s>%s</a>'%(p,u,' aria-current="page"' if n==cur else '',n) for n,u in NAV)+'\n    </nav>'
+    return '<nav class="nav">\n'+'\n'.join('      <a href="%s%s"%s>%s</a>'%(p,u,' aria-current="page"' if n==cur else '',n) for n,u in NAV)+'\n      <a class="nav-cta" href="%s" target="_blank" rel="noopener">Talk with me</a>\n    </nav>'%CAL
 def header(p,cur):
     return '''<header class="site-head">
   <div class="wrap">
@@ -17,7 +16,7 @@ def header(p,cur):
   </div>
 </header>'''%(p,p,nav(p,cur))
 def footlinks(p):
-    L=[('Learn','learn/index.html'),('Uses','uses/index.html'),('Water Calculator','calculator/index.html'),("What's In My Tap",'whats-in-my-tap/index.html'),('Your Water','water.html'),('Healthier Home','home.html'),('For Business','business.html'),('Earn With It','earn.html')]
+    L=[("What's In My Tap",'whats-in-my-tap/index.html'),('Water Calculator','calculator/index.html'),('Learn','learn/index.html'),('Science, Simplified','learn/science-simplified.html'),('Guided Walk','learn/walk.html'),('Topics','learn/topics.html'),('Your Water','water.html'),('Healthier Home','home.html'),('Uses (for owners)','uses/index.html'),('Business','business.html'),('Earn With It','earn.html')]
     return ''.join('<a href="%s%s">%s</a>'%(p,u,n) for n,u in L)+'\n        <a href="%s" target="_blank" rel="noopener">Shop</a><a href="https://ig.me/m/h2eau.co" target="_blank" rel="noopener">Message me</a>\n        <a href="mailto:maddie@elevatealign.com">Email</a>'%SHOP
 def footer(p):
     return '''<footer class="site-foot">

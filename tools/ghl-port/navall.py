@@ -1,6 +1,6 @@
 from common import *
 import glob,os
-CUR={'index.html':'Start Here','business.html':'For Business','earn.html':'Earn With It','uses/index.html':'Uses','calculator/index.html':'Water Calculator','whats-in-my-tap/index.html':"What's In My Tap"}
+CUR={'index.html':'Start Here','business.html':'Business','earn.html':'Business','whats-in-my-tap/index.html':'Check Your Water'}
 for f in sorted(glob.glob(ROOT+'*.html')+glob.glob(ROOT+'*/*.html')):
     rel=f[len(ROOT):]
     s=open(f).read()
